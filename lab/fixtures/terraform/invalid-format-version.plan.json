@@ -2106,6 +2106,6 @@
    "type": "aws_s3_bucket"
   }
  ],
- "terraform_version": "1.9.8",
+ "terraform_version": "1.17.3",
  "timestamp": "2026-12-01T10:00:00Z"
 }

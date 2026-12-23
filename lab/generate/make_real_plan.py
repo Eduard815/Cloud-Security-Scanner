@@ -8,7 +8,7 @@ backend, and a placeholder for the one sensitive input (db_password), which the
 importer drops. The timestamp is fixed and relevant_attributes sorted, so the file is reproducible.
 Nothing is ever applied.
 
-Needs terraform 1.9.8 on PATH (or TERRAFORM) and CSPM_TF_PROVIDER_MIRROR pointing to
+Needs terraform 1.17.3 on PATH (or TERRAFORM) and CSPM_TF_PROVIDER_MIRROR pointing to
 a filesystem mirror with hashicorp/aws 5.80.0 (TF_PLUGIN_CACHE_DIR optional).
 Run: python lab/generate/make_real_plan.py
 """

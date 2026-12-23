@@ -384,3 +384,32 @@ Bugs found and fixed (the independent labels found most of them):
 46. While writing the C1 rules, the file of the existing EC2-06 (owner tag on instances) was overwritten by a new rule with
     the same id. Found by the golden test, restored byte for byte from the previous build's embedded bundle (every other rule
     file compared identical), and the new rule renumbered EC2-08.
+
+## 2026-12-23: first run on GitHub Actions (evidence)
+
+Commit a989951, times UTC. Passed: go, web, integration, kubernetes-lab. Failed: secrets, e2e, images. Causes and fixes:
+
+47. secrets: gitleaks-action ran its default gitleaks 8.24.3, which reports two fake values in
+    `internal/redact/redact_test.go` (the test inputs of the redactor); the pre-commit hook and the local runs use 8.28.0,
+    which reports none. No real secret was involved → `GITLEAKS_VERSION` pinned to the pre-commit version.
+48. e2e: `cspm bootstrap` wrote the Neo4j secret files with mode 0600. Compose bind-mounts them with their host mode, so on
+    Linux the worker (uid 10001, no capabilities) and Neo4j could not read them and stopped; Docker Desktop on Windows does
+    not enforce those modes, so local runs never showed it. Reproduced on a Linux volume → the files are 0644 inside a 0700
+    directory, with a unit test for the modes.
+49. images: packages with fixed critical advisories. Web: OpenSSL of the pinned Alpine base and `tar` bundled with npm →
+    `apk upgrade`, and npm, yarn and corepack are no longer shipped. Worker: Debian updates → `apt-get upgrade`.
+    Worker, the Terraform 1.9.8 binary (Go 1.22.7, x/crypto 0.21.0): fixed critical advisories, e.g. CVE-2024-45337 →
+    Terraform 1.17.3 everywhere it is pinned (image, `scripts/fetch_terraform.py`, lab code, fixtures).
+
+Terraform 1.17.3, checked locally: both archives match HashiCorp's SHA256SUMS. The regenerated real plan of the lab differs
+from the previous one only in the version field; Checkov's test cases give the same verdicts (145/180); unit tests pass;
+integration 10/10 (remediation with real Terraform included); the deterministic lab commit is now `590c10a`.
+
+Compose stack, checked locally: with secrets and clone on Linux volumes owned by another uid it starts healthy (before the
+Terraform upgrade); with the images built after it, E2E 9/9 in one run with VALIDATED required and an empty provider cache
+(first proposal 23 s). An earlier run on the same machine, in parallel with the integration tests and the Checkov
+comparison, exceeded the 120 s limit in one remediation test (99 s for the proposal alone).
+
+Advisories (OSV, GitHub, NVD): none critical for the web image's Alpine and npm packages, none critical with a Debian 12 fix
+that applies to the worker's packages; for the modules of Terraform 1.17.3 the highest rating is high (7.5, denial of
+service in Go 1.26.11 and x/net, published 2026-12-08, no newer Terraform release yet). Trivy itself was not run locally.

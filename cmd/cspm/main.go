@@ -92,7 +92,7 @@ Commands against the local API (token from CSPM_API_TOKEN):
 
 Setup:
   cspm doctor                                   check local tools (offline work needs only Go)
-  cspm bootstrap --dir infra/compose            create .env and secrets for Compose (random, 0600, never overwritten)
+  cspm bootstrap --dir infra/compose            create .env (0600) and secrets/ (0700) for Compose (random, never overwritten)
   cspm seed-demo                                create a DEMO source and start a scan through the API
 
   cspm version

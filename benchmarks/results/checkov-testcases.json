@@ -27,7 +27,7 @@
    "fn": 1,
    "not_modelled": 4,
    "unknown": 2,
-   "method": "static plan (terraform: terraform plan: \"instance_type\": one of `instance_type,launc)"
+   "method": "static plan (terraform: terraform plan: specified)"
   },
   {
    "policy": "EC2-03",
@@ -531,7 +531,7 @@
    "fn": 0,
    "not_modelled": 0,
    "unknown": 0,
-   "method": "static plan of the synthesized cases (terraform: terraform plan: \"subnet_mapping\": one of `subnet_mapping,sub)"
+   "method": "static plan of the synthesized cases (terraform: terraform plan: \"subnets\": one of `subnet_mapping,subnets` m)"
   }
  ],
  "disagreements": [

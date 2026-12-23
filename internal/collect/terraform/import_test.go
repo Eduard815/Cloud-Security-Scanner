@@ -176,7 +176,7 @@ func TestStripIndexes(t *testing.T) {
 // 0.0.0.0/0: the rule set stays UNKNOWN, but the known CIDRs are recorded, so a
 // known exposure is not lost (EC2-04 v2 decides FAIL on them).
 func TestKnownIngressCIDRsNextToUnknownParts(t *testing.T) {
-	body := `{"format_version":"1.2","terraform_version":"1.9.8",
+	body := `{"format_version":"1.2","terraform_version":"1.17.3",
 	"planned_values":{"root_module":{"resources":[
 	 {"address":"aws_security_group.web","mode":"managed","type":"aws_security_group","name":"web","provider_name":"registry.terraform.io/hashicorp/aws",
 	  "values":{"name":"web","ingress":[{"from_port":22,"to_port":22,"protocol":"tcp","cidr_blocks":["0.0.0.0/0"],"description":"ssh","security_groups":null,"ipv6_cidr_blocks":[]}],"egress":[]}},

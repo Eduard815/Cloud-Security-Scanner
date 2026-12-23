@@ -97,13 +97,19 @@ func cmdBootstrap(_ context.Context, args []string, stdout io.Writer) error {
 		if err := os.MkdirAll(sec, 0o700); err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(sec, "neo4j_password"), []byte(neo), 0o600); err != nil {
-			return err
+		// Compose bind-mounts these files with their host mode, and the containers read them as
+		// other users (the worker is uid 10001 without capabilities), so on Linux they must be
+		// readable by others. The 0700 directory keeps other host users out.
+		for name, body := range map[string]string{"neo4j_password": neo, "neo4j_auth": "neo4j/" + neo} {
+			f := filepath.Join(sec, name)
+			if err := os.WriteFile(f, []byte(body), 0o600); err != nil {
+				return err
+			}
+			if err := os.Chmod(f, 0o644); err != nil { //nolint:gosec // see above: protected by the 0700 directory
+				return err
+			}
 		}
-		if err := os.WriteFile(filepath.Join(sec, "neo4j_auth"), []byte("neo4j/"+neo), 0o600); err != nil {
-			return err
-		}
-		fmt.Fprintln(stdout, "wrote", env, "and", sec, "(mode 0600). The operator token is CSPM_OPERATOR_TOKEN in .env.")
+		fmt.Fprintln(stdout, "wrote", env, "(mode 0600) and", sec, "(mode 0700). The operator token is CSPM_OPERATOR_TOKEN in .env.")
 	}
 	return nil
 }

@@ -370,7 +370,7 @@ json.dump(report, open(OUT + ".json", "w", encoding="utf-8", newline="\n"), inde
 f = lambda a, b: "N/A" if b == 0 else f"{a / b:.3f}"
 lines = ["# cspm AWS rules against Checkov's own test cases\n",
          "Independent labels: the passing/failing resources of Checkov's tests (bridgecrewio/checkov@cff67cf3, release 3.4.15),",
-         "planned offline with terraform 1.9.8 and hashicorp/aws 5.80.0 from the local mirror, scanned with",
+         "planned offline with terraform 1.17.3 and hashicorp/aws 5.80.0 from the local mirror, scanned with",
          "`benchmarks/checkov-comparison-baseline.json` (everything declared private, deletion protection everywhere).\n",
          f"Overall: {tot['labelled']} labelled resources, {tot['evaluated']} evaluated by the equivalent cspm rule, "
          f"agreement {tot['agree']}/{tot['evaluated']}, TP {tot['tp']}, FP {tot['fp']}, FN {tot['fn']}, "

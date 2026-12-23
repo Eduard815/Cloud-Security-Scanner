@@ -1,6 +1,6 @@
 """Fetch Terraform and the AWS provider for the remediation runner, verified.
 
-Downloads, from releases.hashicorp.com, terraform 1.9.8 for this machine (and for
+Downloads, from releases.hashicorp.com, terraform 1.17.3 for this machine (and for
 linux_amd64, the worker image's platform) plus hashicorp/aws 5.80.0, checks every
 archive against HashiCorp's SHA256SUMS, unpacks terraform into .tools/terraform/<os>
 and lays the provider zips out as a filesystem mirror in .tools/tf-mirror. Archives
@@ -23,7 +23,7 @@ TOOLS = os.path.join(ROOT, ".tools")
 DL = os.path.join(TOOLS, "dl")
 MIRROR = os.path.join(TOOLS, "tf-mirror", "registry.terraform.io", "hashicorp", "aws")
 BASE = "https://releases.hashicorp.com"
-TERRAFORM, PROVIDER = "1.9.8", "5.80.0"
+TERRAFORM, PROVIDER = "1.17.3", "5.80.0"
 
 
 def host_target():

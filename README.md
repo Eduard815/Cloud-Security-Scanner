@@ -39,7 +39,7 @@ Go · AWS SDK v2 · client-go · Azure SDK · Terraform plan JSON · OPA/Rego (e
 How to read the evaluation: the frozen set was labelled by an independent Python oracle **before** the
 first run, but the oracle and the rules share an author and the same rule text. The agreement measures
 consistency with the specification, not detection quality on real configurations (see
-`benchmarks/README.md`). Against a **real** `terraform plan` of the lab code (terraform 1.9.8, offline), the
+`benchmarks/README.md`). Against a **real** `terraform plan` of the lab code (terraform 1.17.3, offline), the
 scanner gives the same 61 results as on the synthetic plan except one, by design: a trust policy that is known
 only after apply is UNKNOWN, never guessed (`internal/scan/realplan_test.go`). The Kubernetes Goat labels were
 written from Goat's own manifests, but by the author of the rules; Kubescape is the independent reference there.
@@ -147,10 +147,10 @@ Remediation proposals need a clone of the Terraform repository inside the worker
 temporary worktree at the base commit, with the clone's hooks disabled; it never pushes, and a draft PR needs the
 GitHub App and a separate approval. On Linux the clone must be writable by the worker's uid 10001 (`git worktree add`
 writes into `.git`). For the lab: `python lab/generate/make_lab_repo.py` creates `infra/compose/repos/golden-web`
-(one deterministic commit, `8d13636…`) for `lab/golden-web`.
+(one deterministic commit, `590c10a…`) for `lab/golden-web`.
 
 Terraform validation of proposals needs a provider mirror: `python scripts/fetch_terraform.py` downloads terraform
-1.9.8 and hashicorp/aws 5.80.0 from releases.hashicorp.com, checks them against HashiCorp's SHA256SUMS and lays out
+1.17.3 and hashicorp/aws 5.80.0 from releases.hashicorp.com, checks them against HashiCorp's SHA256SUMS and lays out
 `.tools/tf-mirror`; set `CSPM_TF_MIRROR_DIR` to its absolute path. The worker image carries terraform; providers come
 only from the mirror (mounted read-only), so the runner never downloads anything. Without a mirror, validate and
 re-evaluation are SKIPPED and proposals end `INCOMPLETE`.

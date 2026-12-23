@@ -85,7 +85,7 @@ def main(src, out):
                                                "before_sensitive": False, "after_sensitive": {}}})
                     config.append({"address": addr, "mode": "managed", "type": rtype, "name": name,
                                    "provider_config_key": "aws", "expressions": exprs, "schema_version": 0})
-    plan = {"format_version": "1.2", "terraform_version": "1.9.8",
+    plan = {"format_version": "1.2", "terraform_version": "1.17.3",
             "planned_values": {"root_module": {"resources": resources}}, "resource_changes": changes,
             "configuration": {"provider_config": {"aws": {"name": "aws", "full_name": "registry.terraform.io/hashicorp/aws",
                                                           "expressions": {"region": {"constant_value": "eu-central-1"}}}},

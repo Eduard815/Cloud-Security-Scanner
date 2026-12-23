@@ -73,7 +73,7 @@ labelled set had the same author as the rules.
   own resource-check tests (checkov `cff67cf3`, release 3.4.15), and TerraGoat (`729f8da6`) labelled from its
   code before cspm or Checkov ran on it, compared with the Checkov CLI 3.4.15 (private Python venv in `.tools/`,
   benchmark only). Sources are fetched at pinned commits by `scripts/fetch_lab_tools.py`.
-- Harness rules: Checkov's Terraform cases are planned offline with terraform 1.9.8 (fake credentials, skip
+- Harness rules: Checkov's Terraform cases are planned offline with terraform 1.9.8, and since 2026-12-23 with 1.17.3 (same verdicts) (fake credentials, skip
   validation, nothing applied); a case terraform cannot plan falls back to a static plan of its HCL
   (`benchmarks/hcl_to_plan.py`); a child resource (queue policy, Lambda permission…) gets its own parent stub so
   it is judged alone; Checkov has no declared intent, so the comparison baseline declares everything private.

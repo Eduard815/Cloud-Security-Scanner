@@ -1725,7 +1725,7 @@
  },
  "prior_state": {
   "format_version": "1.0",
-  "terraform_version": "1.9.8",
+  "terraform_version": "1.17.3",
   "values": {
    "root_module": {
     "resources": [
@@ -3437,7 +3437,7 @@
    "type": "aws_security_group"
   }
  ],
- "terraform_version": "1.9.8",
+ "terraform_version": "1.17.3",
  "timestamp": "2026-12-01T09:00:00Z",
  "variables": {
   "db_password": {

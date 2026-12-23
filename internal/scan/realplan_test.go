@@ -1,7 +1,7 @@
 package scan_test
 
 // The synthetic golden plan against a real `terraform plan` of the same lab code
-// (lab/generate/make_real_plan.py, terraform 1.9.8, hashicorp/aws 5.80.0, offline).
+// (lab/generate/make_real_plan.py, terraform 1.17.3, hashicorp/aws 5.80.0, offline).
 // The synthetic plan models existing infrastructure (resources no-op, ARNs known);
 // the real plan is a first plan, where an ARN is known only after apply. The only
 // accepted difference is that one: the auditor role trusts aws_iam_role.web.arn, so

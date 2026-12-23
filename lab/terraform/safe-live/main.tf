@@ -3,7 +3,7 @@
 # Apply manually, from your own machine, with your own sandbox credentials.
 # The scanner never runs terraform apply.
 terraform {
-  required_version = "= 1.9.8"
+  required_version = "= 1.17.3"
   required_providers {
     aws = {
       source  = "hashicorp/aws"

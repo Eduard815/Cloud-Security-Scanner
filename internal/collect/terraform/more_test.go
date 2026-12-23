@@ -37,7 +37,7 @@ func planOf(t *testing.T, rs ...tfRes) *Plan {
 		}
 		planned, changes, conf = append(planned, pv), append(changes, ch), append(conf, cf)
 	}
-	body, _ := json.Marshal(map[string]any{"format_version": "1.2", "terraform_version": "1.9.8",
+	body, _ := json.Marshal(map[string]any{"format_version": "1.2", "terraform_version": "1.17.3",
 		"planned_values": map[string]any{"root_module": map[string]any{"resources": planned}}, "resource_changes": changes,
 		"configuration": map[string]any{"provider_config": map[string]any{"aws": map[string]any{"name": "aws", "expressions": map[string]any{"region": map[string]any{"constant_value": "eu-central-1"}}}},
 			"root_module": map[string]any{"resources": conf}}})
@@ -94,7 +94,7 @@ func TestCoverageExtensionTypes(t *testing.T) {
 func mustJSON(v any) string { b, _ := json.Marshal(v); return string(b) }
 
 func TestComputedDefaultsWhenNotConfigured(t *testing.T) {
-	body := `{"format_version":"1.2","terraform_version":"1.9.8",
+	body := `{"format_version":"1.2","terraform_version":"1.17.3",
 	"planned_values":{"root_module":{"resources":[
 	 {"address":"aws_iam_account_password_policy.p","mode":"managed","type":"aws_iam_account_password_policy","name":"p","provider_name":"registry.terraform.io/hashicorp/aws","values":{"minimum_password_length":8}},
 	 {"address":"aws_iam_account_password_policy.q","mode":"managed","type":"aws_iam_account_password_policy","name":"q","provider_name":"registry.terraform.io/hashicorp/aws","values":{"minimum_password_length":14}}]}},

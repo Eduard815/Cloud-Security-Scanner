@@ -1,7 +1,7 @@
 # OFFLINE ONLY. This configuration is deliberately insecure and must never be
 # applied. It documents the lab scenario behind lab/fixtures/terraform/golden-web.plan.json.
 terraform {
-  required_version = "= 1.9.8"
+  required_version = "= 1.17.3"
   required_providers {
     aws = {
       source  = "hashicorp/aws"

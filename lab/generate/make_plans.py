@@ -48,7 +48,7 @@ def plan(root, children, config_root, module_calls, deleted=()):
         changes.append({"address": addr, "mode": "managed", "type": typ, "name": name, "provider_name": AWS,
                         "change": {"actions": ["delete"], "before": {}, "after": None, "after_unknown": {}, "before_sensitive": {}, "after_sensitive": False}})
     return {
-        "format_version": "1.2", "terraform_version": "1.9.8",
+        "format_version": "1.2", "terraform_version": "1.17.3",
         "planned_values": {"root_module": {"resources": [pv(r) for r in root],
                                            "child_modules": [{"address": m, "resources": [pv(r) for r in rs]} for m, rs in children]}},
         "resource_changes": changes,
