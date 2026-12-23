@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "min_backup_retention_days": 7,
+     "source": "aws"
+    },
+    "field_states": {
+     "backup_retention_period": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "backup_retention_period": 1
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "min_backup_retention_days": 7,
+     "source": "aws"
+    },
+    "field_states": {
+     "backup_retention_period": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "backup_retention_period": 7
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "min_backup_retention_days": 7,
+     "source": "aws"
+    },
+    "field_states": {
+     "backup_retention_period": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "backup_retention_period": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "backup_retention_period": 0
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.rds.rds_03",
+ "policy_id": "RDS-03"
+}

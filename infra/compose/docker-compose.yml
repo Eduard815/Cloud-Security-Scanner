@@ -1,0 +1,196 @@
+# Local-first stack. Every published port is bound to 127.0.0.1.
+# Profiles: core (default services below without a profile) and graph (Neo4j).
+#   make bootstrap            # creates infra/compose/.env and secrets (random, gitignored)
+#   docker compose -f infra/compose/docker-compose.yml up -d --wait
+#   docker compose -f infra/compose/docker-compose.yml --profile graph up -d --wait
+# Images cspm/* come only from this checkout. pull_policy never: Compose builds a
+# missing image and never pulls one (by default it first tries Docker Hub, where an
+# image with the same name would not be this code); --build rebuilds. Each built
+# image has its own tag, so two services never overwrite one tag.
+name: cspm
+
+x-go-env: &go-env
+  CSPM_DATABASE_URL: postgres://cspm:${POSTGRES_PASSWORD:?run make bootstrap}@postgres:5432/cspm?sslmode=disable
+  CSPM_RETENTION_DAYS: "30"
+  CSPM_ALLOW_REMOTE: "true" # inside the compose network only; ports are published on loopback
+  CSPM_OPERATOR_TOKEN: ${CSPM_OPERATOR_TOKEN:?run make bootstrap}
+  CSPM_VIEWER_TOKEN: ${CSPM_VIEWER_TOKEN:-}
+  CSPM_MCP_TOKEN: ${CSPM_MCP_TOKEN:-}
+  CSPM_ALLOWED_REPOS: ${CSPM_ALLOWED_REPOS:-}
+  # Remediation: owner/name=clone path inside the worker, e.g. lab/golden-web=/repos/golden-web
+  CSPM_REPOS: ${CSPM_REPOS:-}
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: cspm
+      POSTGRES_USER: cspm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make bootstrap}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      # TCP on purpose: during the first initialization the image runs a temporary server on
+      # the unix socket only; "healthy" must mean the real server accepts connections.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U cspm -d cspm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  migrator:
+    build: {context: ../.., dockerfile: infra/docker/go.Dockerfile, args: {BIN: api}}
+    image: cspm/migrator:${CSPM_VERSION:-dev} # the api binary, run with "migrate"
+    pull_policy: never
+    command: ["migrate"]
+    environment: *go-env
+    depends_on: {postgres: {condition: service_healthy}}
+    restart: "no"
+    networks: [backend]
+
+  api:
+    build: {context: ../.., dockerfile: infra/docker/go.Dockerfile, args: {BIN: api}}
+    image: cspm/api:${CSPM_VERSION:-dev}
+    pull_policy: never
+    environment:
+      <<: *go-env
+      CSPM_LISTEN: 0.0.0.0:8080
+      CSPM_METRICS_LISTEN: 0.0.0.0:9090
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "/app", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [backend, frontend]
+
+  # Read-only MCP server for AI agents (stdio; no port). Agents start it with
+  #   docker compose -f infra/compose/docker-compose.yml --profile mcp run --rm -T mcp
+  # The token has role "mcp" (CSPM_MCP_TOKEN in .env); see docs/mcp.md.
+  mcp:
+    build: {context: ../.., dockerfile: infra/docker/go.Dockerfile, args: {BIN: mcp}}
+    image: cspm/mcp:${CSPM_VERSION:-dev}
+    pull_policy: never
+    profiles: [mcp]
+    environment:
+      <<: *go-env
+      CSPM_MCP_TOKEN: ${CSPM_MCP_TOKEN:-}
+    stdin_open: true
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [backend]
+
+  worker:
+    build: {context: ../.., dockerfile: infra/docker/worker.Dockerfile}
+    image: cspm/worker:${CSPM_VERSION:-dev}
+    pull_policy: never
+    environment:
+      <<: *go-env
+      CSPM_METRICS_LISTEN: 0.0.0.0:9091
+      CSPM_WORKER_SLOTS: "2"
+      CSPM_NEO4J_URL: ${CSPM_NEO4J_URL:-}
+      CSPM_NEO4J_PASSWORD_FILE: /run/secrets/neo4j_password
+      # LIVE collection is off by default. To enable it on your own sandbox, set CSPM_AWS_LIVE=true
+      # and mount a read-only AWS config with an SSO/CLI profile (see docs/aws-coverage.md).
+      CSPM_AWS_LIVE: ${CSPM_AWS_LIVE:-false}
+      CSPM_AWS_PROFILE: ${CSPM_AWS_PROFILE:-}
+      # Remediation runner: Terraform providers only from this read-only mirror (an empty
+      # mirror leaves validate and re-evaluation SKIPPED); unpacked providers cached in a volume.
+      CSPM_TF_PROVIDER_MIRROR: /tf-mirror
+      TF_PLUGIN_CACHE_DIR: /tf-cache
+    secrets: [neo4j_password]
+    # Clones for remediation proposals (CSPM_REPOS). Writable: `git worktree add` records the
+    # worktree in the clone; the worktree itself is created under /tmp.
+    volumes: ["${CSPM_REPOS_DIR:-./repos}:/repos", "${CSPM_TF_MIRROR_DIR:-./tf-mirror}:/tf-mirror:ro", "tfcache:/tf-cache"]
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 2g # the Terraform AWS provider needs a few hundred MB during a plan
+    cpus: 2
+    networks: [backend]
+
+  web:
+    build: {context: ../.., dockerfile: infra/docker/web.Dockerfile, args: {CSPM_API_URL: "http://api:8080"}}
+    image: cspm/web:${CSPM_VERSION:-dev}
+    pull_policy: never
+    depends_on: {api: {condition: service_healthy}}
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    read_only: true
+    tmpfs: [/tmp, /web/.next/cache]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [frontend]
+
+  prometheus:
+    image: prom/prometheus:v3.5.5
+    volumes: ["./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9095:9090"]
+    networks: [backend]
+
+  grafana:
+    image: grafana/grafana:12.2.10
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run make bootstrap}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: [prometheus]
+    networks: [backend]
+
+  neo4j:
+    profiles: [graph]
+    image: neo4j:5.26.35-community
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/neo4j_auth
+      NEO4J_server_memory_heap_max__size: 1G
+    secrets: [neo4j_auth]
+    volumes: [neo4jdata:/data]
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [backend]
+
+  seed-demo:
+    profiles: [demo]
+    image: cspm/cspm:${CSPM_VERSION:-dev}
+    build: {context: ../.., dockerfile: infra/docker/go.Dockerfile, args: {BIN: cspm}}
+    pull_policy: never
+    command: ["seed-demo"]
+    environment:
+      CSPM_API_URL: http://api:8080
+      CSPM_API_TOKEN: ${CSPM_OPERATOR_TOKEN:?run make bootstrap}
+    depends_on: {api: {condition: service_healthy}}
+    restart: "no"
+    networks: [backend]
+
+secrets:
+  neo4j_password: {file: ./secrets/neo4j_password}
+  neo4j_auth: {file: ./secrets/neo4j_auth}
+
+volumes:
+  pgdata: {}
+  tfcache: {}
+  neo4jdata: {}
+
+networks:
+  backend: {}
+  frontend: {}

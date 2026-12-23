@@ -1,0 +1,819 @@
+{
+ "schema_version": "1",
+ "kind": "aws-collection",
+ "label": "DEMO fixture (fictitious account, not live data)",
+ "account_id": "111122223333",
+ "regions": [
+  "eu-central-1"
+ ],
+ "recorded_at": "2026-12-01T09:00:00Z",
+ "records": [
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.s3.account_public_access_block",
+   "native_id": "111122223333",
+   "name": "account",
+   "data": {
+    "block_public_acls": true,
+    "ignore_public_acls": true,
+    "block_public_policy": false,
+    "restrict_public_buckets": false
+   },
+   "collector": "aws.s3",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.s3.bucket",
+   "native_id": "cspm-lab-customer-data",
+   "name": "cspm-lab-customer-data",
+   "data": {
+    "name": "cspm-lab-customer-data",
+    "arn": "arn:aws:s3:::cspm-lab-customer-data",
+    "public_access_block": {
+     "block_public_acls": false,
+     "ignore_public_acls": true,
+     "block_public_policy": false,
+     "restrict_public_buckets": false
+    },
+    "policy_status": {
+     "is_public": false
+    },
+    "versioning": {
+     "status": "Suspended"
+    },
+    "encryption": {
+     "sse_algorithm": "AES256",
+     "source": "aws_default"
+    },
+    "ownership": {
+     "object_ownership": "BucketOwnerEnforced"
+    },
+    "tags": {
+     "owner": "data-team",
+     "cspm:visibility": "private",
+     "cspm:classification": "sensitive",
+     "cspm:criticality": "critical"
+    }
+   },
+   "collector": "aws.s3",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.s3.bucket",
+   "native_id": "cspm-lab-public-assets",
+   "name": "cspm-lab-public-assets",
+   "data": {
+    "name": "cspm-lab-public-assets",
+    "arn": "arn:aws:s3:::cspm-lab-public-assets",
+    "public_access_block": {
+     "block_public_acls": false,
+     "ignore_public_acls": false,
+     "block_public_policy": false,
+     "restrict_public_buckets": false
+    },
+    "policy_status": {
+     "is_public": true
+    },
+    "versioning": {
+     "status": "Disabled"
+    },
+    "encryption": {
+     "sse_algorithm": "AES256",
+     "source": "aws_default"
+    },
+    "ownership": {
+     "object_ownership": "ObjectWriter"
+    },
+    "tags": {
+     "owner": "web-team",
+     "cspm:visibility": "public"
+    }
+   },
+   "collector": "aws.s3",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.s3.bucket",
+   "native_id": "cspm-lab-exports",
+   "name": "cspm-lab-exports",
+   "data": {
+    "name": "cspm-lab-exports",
+    "arn": "arn:aws:s3:::cspm-lab-exports",
+    "public_access_block": {
+     "block_public_acls": false,
+     "ignore_public_acls": false,
+     "block_public_policy": false,
+     "restrict_public_buckets": false
+    },
+    "policy_status": {
+     "is_public": true
+    },
+    "versioning": {
+     "status": "Enabled"
+    },
+    "encryption": {
+     "sse_algorithm": "aws:kms",
+     "source": "explicit"
+    },
+    "ownership": {
+     "object_ownership": "BucketOwnerEnforced"
+    },
+    "tags": {
+     "owner": "analytics",
+     "cspm:visibility": "private",
+     "cspm:classification": "sensitive"
+    }
+   },
+   "collector": "aws.s3",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.vpc",
+   "native_id": "vpc-0a1b2c3d",
+   "name": "vpc-0a1b2c3d",
+   "data": {
+    "vpc_id": "vpc-0a1b2c3d",
+    "is_default": false,
+    "tags": {
+     "owner": "net-team"
+    }
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.subnet",
+   "native_id": "subnet-0pub",
+   "name": "subnet-0pub",
+   "data": {
+    "subnet_id": "subnet-0pub",
+    "links": {
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d"
+    },
+    "map_public_ip_on_launch": true,
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.subnet",
+   "native_id": "subnet-0priv",
+   "name": "subnet-0priv",
+   "data": {
+    "subnet_id": "subnet-0priv",
+    "links": {
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d"
+    },
+    "map_public_ip_on_launch": false,
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.internet_gateway",
+   "native_id": "igw-0main",
+   "name": "igw-0main",
+   "data": {
+    "internet_gateway_id": "igw-0main",
+    "links": {
+     "vpcs": [
+      "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d"
+     ]
+    },
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.route_table",
+   "native_id": "rtb-0pub",
+   "name": "rtb-0pub",
+   "data": {
+    "route_table_id": "rtb-0pub",
+    "links": {
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d",
+     "subnets": [
+      "aws:111122223333:eu-central-1:aws.ec2.subnet:subnet-0pub"
+     ]
+    },
+    "routes": [
+     {
+      "destination": "0.0.0.0/0",
+      "target_type": "internet_gateway"
+     },
+     {
+      "destination": "10.20.0.0/16",
+      "target_type": "local"
+     }
+    ],
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.security_group",
+   "native_id": "sg-0web",
+   "name": "sg-0web",
+   "data": {
+    "group_id": "sg-0web",
+    "group_name": "web",
+    "links": {
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d"
+    },
+    "ingress": [
+     {
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr_ipv4": [
+       "0.0.0.0/0"
+      ],
+      "cidr_ipv6": [],
+      "source_security_group_ids": [],
+      "description": "https from internet"
+     },
+     {
+      "protocol": "tcp",
+      "from_port": 22,
+      "to_port": 22,
+      "cidr_ipv4": [
+       "0.0.0.0/0"
+      ],
+      "cidr_ipv6": [],
+      "source_security_group_ids": [],
+      "description": ""
+     }
+    ],
+    "egress": [
+     {
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr_ipv4": [
+       "0.0.0.0/0"
+      ],
+      "cidr_ipv6": [],
+      "source_security_group_ids": [],
+      "description": "updates"
+     }
+    ],
+    "tags": {
+     "owner": "web-team"
+    }
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.security_group",
+   "native_id": "sg-0int",
+   "name": "sg-0int",
+   "data": {
+    "group_id": "sg-0int",
+    "group_name": "internal",
+    "links": {
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d"
+    },
+    "ingress": [
+     {
+      "protocol": "tcp",
+      "from_port": 8443,
+      "to_port": 8443,
+      "cidr_ipv4": [
+       "10.20.0.0/16"
+      ],
+      "cidr_ipv6": [],
+      "source_security_group_ids": [],
+      "description": "service mesh"
+     }
+    ],
+    "egress": [],
+    "tags": {
+     "owner": "net-team"
+    }
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.instance",
+   "native_id": "i-web01",
+   "name": "web-1",
+   "data": {
+    "instance_id": "i-web01",
+    "state": "running",
+    "network": {
+     "public_ip": true
+    },
+    "metadata_options": {
+     "http_tokens": "optional",
+     "http_endpoint": "enabled"
+    },
+    "links": {
+     "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:subnet-0pub",
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d",
+     "security_groups": [
+      "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-0web"
+     ],
+     "instance_profile": "aws:111122223333:global:aws.iam.instance_profile:web-profile"
+    },
+    "tags": {
+     "Name": "web-1",
+     "owner": "web-team"
+    }
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.instance",
+   "native_id": "i-batch01",
+   "name": "batch-1",
+   "data": {
+    "instance_id": "i-batch01",
+    "state": "running",
+    "network": {
+     "public_ip": false
+    },
+    "metadata_options": {
+     "http_tokens": "required",
+     "http_endpoint": "enabled"
+    },
+    "links": {
+     "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:subnet-0priv",
+     "vpc": "aws:111122223333:eu-central-1:aws.ec2.vpc:vpc-0a1b2c3d",
+     "security_groups": [
+      "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-0int",
+      "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-0gone"
+     ],
+     "instance_profile": "aws:111122223333:global:aws.iam.instance_profile:batch-profile"
+    },
+    "tags": {
+     "Name": "batch-1",
+     "cspm:visibility": "private"
+    }
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.volume",
+   "native_id": "vol-0web",
+   "name": "vol-0web",
+   "data": {
+    "volume_id": "vol-0web",
+    "encrypted": false,
+    "links": {
+     "instances": [
+      "aws:111122223333:eu-central-1:aws.ec2.instance:i-web01"
+     ]
+    },
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.ec2.volume",
+   "native_id": "vol-0batch",
+   "name": "vol-0batch",
+   "data": {
+    "volume_id": "vol-0batch",
+    "encrypted": true,
+    "links": {
+     "instances": [
+      "aws:111122223333:eu-central-1:aws.ec2.instance:i-batch01"
+     ]
+    },
+    "tags": {}
+   },
+   "collector": "aws.ec2",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.role",
+   "native_id": "web-role",
+   "name": "web-role",
+   "data": {
+    "role_name": "web-role",
+    "arn": "arn:aws:iam::111122223333:role/workload/web-role",
+    "path": "/workload/",
+    "trust_policy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ec2.amazonaws.com"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    },
+    "permissions_boundary_arn": "",
+    "attached_policy_arns": [],
+    "links": {
+     "attached_policies": []
+    },
+    "inline_policies": [
+     {
+      "name": "read-customer-data",
+      "document": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "s3:GetObject",
+         "Resource": "arn:aws:s3:::cspm-lab-customer-data/*"
+        }
+       ]
+      }
+     }
+    ],
+    "tags": {}
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.role",
+   "native_id": "auditor",
+   "name": "auditor",
+   "data": {
+    "role_name": "auditor",
+    "arn": "arn:aws:iam::111122223333:role/auditor",
+    "path": "/",
+    "trust_policy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/workload/web-role"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    },
+    "permissions_boundary_arn": "",
+    "attached_policy_arns": [
+     "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+    ],
+    "links": {
+     "attached_policies": []
+    },
+    "inline_policies": [],
+    "tags": {
+     "owner": "security"
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.role",
+   "native_id": "batch-role",
+   "name": "batch-role",
+   "data": {
+    "role_name": "batch-role",
+    "arn": "arn:aws:iam::111122223333:role/workload/batch-role",
+    "path": "/workload/",
+    "trust_policy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ec2.amazonaws.com"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    },
+    "permissions_boundary_arn": "arn:aws:iam::111122223333:policy/workload-boundary",
+    "attached_policy_arns": [
+     "arn:aws:iam::111122223333:policy/ops-admin"
+    ],
+    "links": {
+     "attached_policies": [
+      "aws:111122223333:global:aws.iam.policy:arn:aws:iam::111122223333:policy/ops-admin"
+     ]
+    },
+    "inline_policies": [
+     {
+      "name": "exports",
+      "document": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "s3:GetObject",
+         "Resource": "arn:aws:s3:::cspm-lab-exports/*",
+         "Condition": {
+          "IpAddress": {
+           "aws:SourceIp": "10.20.0.0/16"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "tags": {
+     "owner": "data-team"
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.role",
+   "native_id": "legacy-ci",
+   "name": "legacy-ci",
+   "data": {
+    "role_name": "legacy-ci",
+    "arn": "arn:aws:iam::111122223333:role/legacy-ci",
+    "path": "/",
+    "trust_policy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+       },
+       "Action": "sts:AssumeRoleWithWebIdentity",
+       "Condition": {
+        "StringLike": {
+         "token.actions.githubusercontent.com:sub": "repo:lab-org/*"
+        }
+       }
+      }
+     ]
+    },
+    "permissions_boundary_arn": "",
+    "attached_policy_arns": [],
+    "links": {
+     "attached_policies": []
+    },
+    "tags": {
+     "owner": "platform"
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z",
+   "field_errors": {
+    "inline_policies": "AccessDenied"
+   }
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.policy",
+   "native_id": "arn:aws:iam::111122223333:policy/ops-admin",
+   "name": "ops-admin",
+   "data": {
+    "policy_name": "ops-admin",
+    "arn": "arn:aws:iam::111122223333:policy/ops-admin",
+    "aws_managed": false,
+    "default_version_id": "v1",
+    "document": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Action": "*",
+       "Resource": "*"
+      }
+     ]
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.instance_profile",
+   "native_id": "web-profile",
+   "name": "web-profile",
+   "data": {
+    "name": "web-profile",
+    "arn": "arn:aws:iam::111122223333:instance-profile/web-profile",
+    "links": {
+     "roles": [
+      "aws:111122223333:global:aws.iam.role:web-role"
+     ]
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "global",
+   "type": "aws.iam.instance_profile",
+   "native_id": "batch-profile",
+   "name": "batch-profile",
+   "data": {
+    "name": "batch-profile",
+    "arn": "arn:aws:iam::111122223333:instance-profile/batch-profile",
+    "links": {
+     "roles": [
+      "aws:111122223333:global:aws.iam.role:batch-role"
+     ]
+    }
+   },
+   "collector": "aws.iam",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.rds.instance",
+   "native_id": "orders-db",
+   "name": "orders-db",
+   "data": {
+    "identifier": "orders-db",
+    "arn": "arn:aws:rds:eu-central-1:111122223333:db:orders-db",
+    "engine": "postgres",
+    "publicly_accessible": false,
+    "storage_encrypted": true,
+    "backup_retention_period": 1,
+    "deletion_protection": false,
+    "links": {
+     "security_groups": [
+      "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-0int"
+     ]
+    },
+    "tags": {
+     "owner": "data-team",
+     "cspm:criticality": "critical",
+     "cspm:classification": "sensitive",
+     "cspm:visibility": "private"
+    }
+   },
+   "collector": "aws.rds",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "provider": "aws",
+   "scope_id": "111122223333",
+   "region": "eu-central-1",
+   "type": "aws.cloudtrail.trail",
+   "native_id": "org-trail",
+   "name": "org-trail",
+   "data": {
+    "name": "org-trail",
+    "arn": "arn:aws:cloudtrail:eu-central-1:111122223333:trail/org-trail",
+    "is_logging": true,
+    "is_multi_region_trail": false,
+    "log_file_validation_enabled": true,
+    "home_region": "eu-central-1"
+   },
+   "collector": "aws.cloudtrail",
+   "operation": "describe",
+   "observed_at": "2026-12-01T09:00:00Z",
+   "unknown": [
+    "tags"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "collector": "aws.s3",
+   "region": "global",
+   "status": "COMPLETE",
+   "pages": 1,
+   "count": 3,
+   "required": true
+  },
+  {
+   "collector": "aws.s3",
+   "region": "eu-central-1",
+   "status": "COMPLETE",
+   "pages": 1,
+   "count": 3,
+   "required": true
+  },
+  {
+   "collector": "aws.ec2",
+   "region": "eu-central-1",
+   "status": "COMPLETE",
+   "pages": 8,
+   "count": 11,
+   "required": true
+  },
+  {
+   "collector": "aws.iam",
+   "region": "global",
+   "status": "PARTIAL",
+   "pages": 3,
+   "count": 7,
+   "error_code": "AccessDenied",
+   "detail": "iam:ListRolePolicies denied for one role",
+   "required": true
+  },
+  {
+   "collector": "aws.rds",
+   "region": "eu-central-1",
+   "status": "COMPLETE",
+   "pages": 1,
+   "count": 1
+  },
+  {
+   "collector": "aws.cloudtrail",
+   "region": "eu-central-1",
+   "status": "COMPLETE",
+   "pages": 1,
+   "count": 1
+  }
+ ]
+}

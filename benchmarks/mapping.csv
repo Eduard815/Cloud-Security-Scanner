@@ -1,0 +1,89 @@
+cspm_rule,checkov_check,prowler_check,kubescape_control,equivalence,comparison_status,note
+S3-01,CKV_AWS_53+CKV_AWS_54+CKV_AWS_55+CKV_AWS_56,s3_bucket_level_public_access_block,,partial (cspm applies only to buckets declared private),N/C,baselines not run on the same input yet
+S3-02,,s3_account_level_public_access_blocks,,equivalent,N/C,
+S3-03,,s3_bucket_public_access,,partial (policy status only),N/C,
+S3-04,CKV_AWS_21,s3_bucket_object_versioning,,partial (cspm: critical buckets only),N/C,
+S3-05,CKV_AWS_19/CKV_AWS_145,s3_bucket_default_encryption,,different (cspm treats AWS default SSE-S3 as encryption; baseline decides),N/C,
+S3-06,,s3_bucket_acl_prohibited,,equivalent,N/C,
+S3-07,,,,none (organization tag policy),N/C,
+EC2-01,,ec2_instance_public_ip,,partial (cspm: declared-private instances),N/C,
+EC2-02,CKV_AWS_79,ec2_instance_imdsv2_enabled,,equivalent,N/C,
+EC2-03,CKV_AWS_3/CKV_AWS_8,ec2_ebs_volume_encryption,,equivalent,N/C,
+EC2-04,CKV_AWS_24/CKV_AWS_25/CKV_AWS_260,ec2_securitygroup_allow_ingress_from_internet_to_any_port,,partial (cspm: any CIDR outside the approved list),N/C,
+EC2-05,CKV_AWS_23,,,equivalent,N/C,
+EC2-06,,,,none (organization tag policy),N/C,
+EC2-07,,,,none (inventory consistency),N/C,
+IAM-01,CKV_AWS_62/CKV_AWS_1,iam_customer_attached_policy_no_administrative_privileges/iam_aws_attached_policy_no_administrative_privileges,,partial,N/C,
+IAM-02,,,,none (organization boundary policy),N/C,
+IAM-03,,iam_role_cross_account_readonlyaccess_policy,,different,N/C,
+IAM-04,,,,none,N/C,
+IAM-05,,,,none (metadata availability),N/C,
+IAM-06,,,,coverage evaluation (excluded),N/A,
+RDS-01,CKV_AWS_17,rds_instance_no_public_access,,equivalent,N/C,
+RDS-02,CKV_AWS_16,rds_instance_storage_encrypted,,equivalent,N/C,
+RDS-03,CKV_AWS_133,rds_instance_backup_enabled,,partial (cspm: minimum days from baseline),N/C,
+RDS-04,CKV_AWS_293,rds_instance_deletion_protection,,partial (cspm: where required),N/C,
+RDS-05,,,,none,N/C,
+CT-01,,cloudtrail_multi_region_enabled_logging_management_events,,partial,N/C,
+CT-02,CKV_AWS_67,cloudtrail_multi_region_enabled,,equivalent,N/C,
+CT-03,CKV_AWS_36,cloudtrail_log_file_validation_enabled,,equivalent,N/C,
+DRIFT-01,,,,none,N/A,
+COVER-01,,,,coverage evaluation (excluded),N/A,
+K8S-01,,,C-0057,equivalent,compared,"Kubernetes Goat manifests, same 11 files"
+K8S-02,,,C-0016,equivalent,compared,
+K8S-03,,,C-0013,equivalent,compared,
+K8S-04,,,C-0270+C-0271,equivalent (CPU and memory limits),compared,init containers exempt in cspm
+K8S-05,,,C-0038+C-0041,equivalent (host PID/IPC and host network),compared,
+K8S-06,,,C-0046,partial (capability lists differ),compared,
+K8S-07,,,C-0256,partial (C-0256 needs a cluster),N/C,no C-0256 result on manifest input
+K8S-08,,,C-0187,partial,compared,
+K8S-09,,,C-0185,partial,N/C,no C-0185 result on manifest input
+K8S-10,,,C-0206,partial (cspm requires a default-deny policy; C-0206 any policy; only declared Namespace objects),compared,
+AZ-STG-01,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-STG-02,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-STG-03,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-STG-04,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-STG-05,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-NSG-01,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-NSG-02,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-VM-01,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-VM-02,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+AZ-VM-03,,,,,N/C,no Azure subscription: no baseline run on the same input (LIVE_NOT_VALIDATED)
+KMS-01,CKV_AWS_7,kms_cmk_rotation_enabled,,equivalent (enabled customer symmetric keys),compared (Checkov tests 6/6; TerraGoat),
+KMS-02,CKV_AWS_33,kms_key_not_publicly_accessible,,partial (S3 definition of public; invalid JSON is UNKNOWN),compared (Checkov tests 7/10: 3 invalid fixtures),
+LAMBDA-01,CKV_AWS_301,awslambda_function_not_publicly_accessible,,partial (a source ARN/account/org restricts),compared (Checkov tests 1/2: Checkov fails any *),
+LAMBDA-02,CKV_AWS_258,awslambda_function_url_public,,equivalent,compared (Checkov tests 2/2),
+DDB-01,CKV_AWS_28,dynamodb_tables_pitr_enabled,,equivalent,compared (Checkov tests 2/2),
+SQS-01,CKV_AWS_168,sqs_queues_not_publicly_accessible,,partial (policy known only after apply is UNKNOWN),compared (Checkov tests),
+SQS-02,CKV_AWS_27,sqs_queues_server_side_encryption_enabled,,partial (cspm applies the SSE-SQS default),compared (Checkov tests 4/6: documented default),
+SNS-01,CKV_AWS_26,sns_topics_kms_encryption_at_rest_enabled,,equivalent,compared (Checkov tests 2/2),
+SNS-02,CKV_AWS_169,sns_topics_not_publicly_accessible,,partial (policy known only after apply is UNKNOWN),compared (Checkov tests),
+ELB-01,CKV_AWS_2,,,partial (cspm: HTTP without redirect on ALBs),compared (Checkov tests 8/8),
+ELB-02,CKV_AWS_131,,,equivalent,compared (Checkov tests 6/6),
+ELB-03,CKV_AWS_91,elbv2_logging_enabled,,equivalent,compared (Checkov tests 8/8),
+ECR-01,CKV_AWS_163,ecr_repositories_scan_images_on_push_enabled,,equivalent (repository setting),compared (Checkov tests 2/2; TerraGoat),
+ECR-02,CKV_AWS_51,,,equivalent,compared (Checkov tests 3/3; TerraGoat),
+ECR-03,CKV_AWS_32,ecr_repositories_not_publicly_accessible,,partial (ForAllValues conditions restrict nothing),compared (Checkov tests),
+EKS-01,CKV_AWS_38+CKV_AWS_39,,,partial (cspm: public and open to 0.0.0.0/0),compared (Checkov tests; TerraGoat),
+EKS-02,CKV_AWS_58,eks_cluster_kms_cmk_encryption_in_secrets_enabled,,partial (customer-managed key; EKS encrypts API data by default),compared (Checkov tests 2/3),
+EKS-03,CKV_AWS_37,eks_control_plane_logging_all_types_enabled,,configurable (baseline log types),compared (Checkov tests 4/4 with all five types; TerraGoat),
+IAM-07,CKV_AWS_10+CKV_AWS_13,iam_password_policy_minimum_length_14+iam_password_policy_reuse_24,,partial (both length and reuse in one rule),compared (Checkov tests),
+IAM-08,,iam_root_mfa_enabled,,equivalent,emulator only,live only (no Terraform form)
+IAM-09,,iam_no_root_access_key,,equivalent,emulator only,live only
+IAM-10,,iam_user_mfa_enabled_console_access,,equivalent,emulator only,live only
+IAM-11,,iam_rotate_access_key_90_days,,equivalent (configurable age),emulator only,age at observation
+EC2-08,CKV_AWS_106,ec2_ebs_default_encryption,,equivalent,compared (Checkov tests 4/4),
+GD-01,,guardduty_is_enabled,,equivalent,emulator only,
+CFG-01,,config_recorder_all_regions_enabled,,equivalent,emulator only,
+CF-01,CKV_AWS_34,cloudfront_distributions_https_enabled,,equivalent,compared (Checkov tests 2/2),
+K8S-11,,,C-0048,equivalent,compared (Kubescape tests 8/8),
+K8S-12,,,C-0044,equivalent,compared (Kubescape tests 6/6),
+K8S-13,,,C-0210,partial (Localhost allowed as in PSS restricted),compared (Kubescape tests 11/13: definition),
+K8S-14,,,C-0017,equivalent,compared (Kubescape tests 12/12),
+K8S-15,,,,none,N/C,no equivalent control (C-0075 checks pull policy)
+K8S-16,,,C-0263,equivalent,compared (Kubescape tests 3/3),
+AZ-KV-01,,keyvault_recoverable,,equivalent,N/C,offline only
+AZ-KV-02,,,,partial,N/C,offline only
+AZ-SQL-01,,,,equivalent,N/C,offline only
+AZ-SQL-02,,,,equivalent,N/C,offline only
+AZ-APP-01,,app_ensure_http_is_redirected_to_https,,equivalent,N/C,offline only

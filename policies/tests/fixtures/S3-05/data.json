@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "allowed_s3_encryption": [
+      "aws:kms",
+      "aws:kms:dsse"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "encryption.source": "KNOWN",
+     "encryption.sse_algorithm": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption": {
+       "source": "aws_default",
+       "sse_algorithm": "AES256"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "allowed_s3_encryption": [
+      "aws:kms",
+      "aws:kms:dsse"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "encryption.source": "KNOWN",
+     "encryption.sse_algorithm": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption": {
+       "source": "explicit",
+       "sse_algorithm": "aws:kms"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "allowed_s3_encryption": [
+      "aws:kms",
+      "aws:kms:dsse"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "encryption.source": "KNOWN",
+     "encryption.sse_algorithm": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption": {
+       "source": "explicit"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "encryption.source": "KNOWN",
+     "encryption.sse_algorithm": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption": {
+       "source": "aws_default",
+       "sse_algorithm": "AES256"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_05",
+ "policy_id": "S3-05"
+}

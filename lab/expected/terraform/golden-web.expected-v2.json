@@ -1,0 +1,407 @@
+{
+ "case_id": "tf-golden-web-v2",
+ "fixture": "lab/fixtures/terraform/golden-web.plan.json",
+ "workspace": "lab/golden-web",
+ "baseline": "default",
+ "labelled_from": "scenario description in lab/generate/make_plans.py and docs/lab-guide.md (rule text, not scanner output). Version 2 (2026-12-16): aws_lambda_function became a supported type (ADR-0011); the two Lambda verdicts were written from the rule text before the run (the plan holds no aws_lambda_permission or aws_lambda_function_url, and both may be managed outside it, so UNKNOWN); every version 1 label is unchanged.",
+ "expected_resources": 22,
+ "expected_evaluations": [
+  {
+   "address": "aws_cloudtrail.org",
+   "policy_id": "CT-01",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_cloudtrail.org",
+   "policy_id": "CT-02",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_cloudtrail.org",
+   "policy_id": "CT-03",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_ebs_volume.data",
+   "policy_id": "EC2-03",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_policy.admin",
+   "policy_id": "IAM-01",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_iam_policy.admin",
+   "policy_id": "IAM-05",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "policy_id": "IAM-01",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "policy_id": "IAM-02",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "policy_id": "IAM-03",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "policy_id": "IAM-04",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "policy_id": "IAM-06",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "policy_id": "IAM-01",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "policy_id": "IAM-02",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "policy_id": "IAM-03",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "policy_id": "IAM-04",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "policy_id": "IAM-06",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "policy_id": "IAM-01",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "policy_id": "IAM-02",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "policy_id": "IAM-03",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "policy_id": "IAM-04",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "policy_id": "IAM-06",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_instance.web[0]",
+   "policy_id": "EC2-01",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_instance.web[0]",
+   "policy_id": "EC2-02",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_instance.web[0]",
+   "policy_id": "EC2-06",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_instance.web[0]",
+   "policy_id": "EC2-07",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_instance.web[0].root_block_device[0]",
+   "policy_id": "EC2-03",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_instance.web[1]",
+   "policy_id": "EC2-01",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_instance.web[1]",
+   "policy_id": "EC2-02",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_instance.web[1]",
+   "policy_id": "EC2-06",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_instance.web[1]",
+   "policy_id": "EC2-07",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_instance.web[1].root_block_device[0]",
+   "policy_id": "EC2-03",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_lambda_function.thumbnailer",
+   "policy_id": "LAMBDA-01",
+   "status": "UNKNOWN"
+  },
+  {
+   "address": "aws_lambda_function.thumbnailer",
+   "policy_id": "LAMBDA-02",
+   "status": "UNKNOWN"
+  },
+  {
+   "address": "aws_s3_account_public_access_block.this",
+   "policy_id": "S3-02",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-01",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-03",
+   "status": "UNKNOWN"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-04",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-05",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-06",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "policy_id": "S3-07",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-01",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-03",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-04",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-05",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-06",
+   "status": "UNKNOWN"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "policy_id": "S3-07",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-01",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-03",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-04",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-05",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-06",
+   "status": "UNKNOWN"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "policy_id": "S3-07",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_security_group.internal",
+   "policy_id": "EC2-04",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_security_group.internal",
+   "policy_id": "EC2-05",
+   "status": "PASS"
+  },
+  {
+   "address": "aws_security_group.web",
+   "policy_id": "EC2-04",
+   "status": "FAIL"
+  },
+  {
+   "address": "aws_security_group.web",
+   "policy_id": "EC2-05",
+   "status": "FAIL"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "policy_id": "RDS-01",
+   "status": "PASS"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "policy_id": "RDS-02",
+   "status": "PASS"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "policy_id": "RDS-03",
+   "status": "FAIL"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "policy_id": "RDS-04",
+   "status": "FAIL"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "policy_id": "RDS-05",
+   "status": "PASS"
+  },
+  {
+   "address": "module.database.aws_security_group.db",
+   "policy_id": "EC2-04",
+   "status": "PASS"
+  },
+  {
+   "address": "module.database.aws_security_group.db",
+   "policy_id": "EC2-05",
+   "status": "PASS"
+  }
+ ],
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "aws_instance.web[0]",
+    "aws_iam_role.web",
+    "aws_s3_bucket.customer_data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "aws_instance.web[1]",
+    "aws_iam_role.web",
+    "aws_s3_bucket.customer_data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "aws_instance.web[0]",
+    "aws_iam_role.web",
+    "aws_iam_role.auditor",
+    "aws_s3_bucket.customer_data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "MAY_ASSUME",
+    "POLICY_GRANTS"
+   ],
+   "confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "aws_instance.web[1]",
+    "aws_iam_role.web",
+    "aws_iam_role.auditor",
+    "aws_s3_bucket.customer_data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "MAY_ASSUME",
+    "POLICY_GRANTS"
+   ],
+   "confidence": "MEDIUM"
+  }
+ ],
+ "expected_top_choke_point": "aws_iam_role.web",
+ "must_not_find_paths_to": [
+  "aws_s3_bucket.public_assets",
+  "module.database.aws_db_instance.orders"
+ ],
+ "must_not_contain": [
+  "CSPM-CANARY",
+  "DB_PASSWORD",
+  "user_data"
+ ],
+ "expected_summary": {
+  "delete_only": [
+   "aws_s3_bucket.old_backups"
+  ],
+  "replaced": [
+   "module.database.aws_db_instance.orders"
+  ],
+  "unsupported": [],
+  "data_sources": 1
+ }
+}

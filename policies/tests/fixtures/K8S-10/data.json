@@ -1,0 +1,123 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "network_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "name": "shop",
+      "network_policies": [
+       {
+        "egress_rules": 0,
+        "ingress_rules": 1,
+        "name": "allow-web",
+        "policy_types": [
+         "Ingress"
+        ],
+        "selects_all_pods": false
+       }
+      ]
+     },
+     "key": "fixture:k8s.namespace",
+     "type": "k8s.namespace"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "network_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "name": "shop",
+      "network_policies": [
+       {
+        "egress_rules": 0,
+        "ingress_rules": 0,
+        "name": "default-deny",
+        "policy_types": [
+         "Ingress"
+        ],
+        "selects_all_pods": true
+       },
+       {
+        "egress_rules": 0,
+        "ingress_rules": 1,
+        "name": "allow-web",
+        "policy_types": [
+         "Ingress"
+        ],
+        "selects_all_pods": false
+       }
+      ]
+     },
+     "key": "fixture:k8s.namespace",
+     "type": "k8s.namespace"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "network_policies": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "name": "shop",
+      "network_policies": []
+     },
+     "key": "fixture:k8s.namespace",
+     "type": "k8s.namespace"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": true
+    },
+    "field_states": {
+     "network_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "name": "shop",
+      "network_policies": []
+     },
+     "key": "fixture:k8s.namespace",
+     "type": "k8s.namespace"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.network.k8s_10",
+ "policy_id": "K8S-10"
+}

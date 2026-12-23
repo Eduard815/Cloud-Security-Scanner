@@ -1,0 +1,154 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8",
+      "192.168.0.0/16"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ingress": [
+       {
+        "cidr_ipv4": [
+         "10.1.0.0/16"
+        ],
+        "cidr_ipv6": [],
+        "description": "d",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       },
+       {
+        "cidr_ipv4": [
+         "0.0.0.0/0"
+        ],
+        "cidr_ipv6": [],
+        "description": "d",
+        "from_port": 22,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 22
+       }
+      ]
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8",
+      "192.168.0.0/16"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ingress": [
+       {
+        "cidr_ipv4": [
+         "10.1.0.0/16"
+        ],
+        "cidr_ipv6": [],
+        "description": "d",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       },
+       {
+        "cidr_ipv4": [
+         "192.168.10.0/24"
+        ],
+        "cidr_ipv6": [],
+        "description": "d",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       }
+      ]
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8",
+      "192.168.0.0/16"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "ingress": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ingress": [
+       {
+        "cidr_ipv4": [
+         "0.0.0.0/0"
+        ],
+        "cidr_ipv6": [],
+        "description": "d",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       }
+      ]
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_04",
+ "policy_id": "EC2-04"
+}

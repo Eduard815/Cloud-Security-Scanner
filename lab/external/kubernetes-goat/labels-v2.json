@@ -1,0 +1,784 @@
+{
+ "version": "goat-labels-v2",
+ "source": {
+  "repository": "https://github.com/madhuakula/kubernetes-goat",
+  "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0"
+ },
+ "written_at": "2026-12-15T19:30:55+00:00",
+ "method": "Written by reading the manifests applied by setup-kubernetes-goat.sh, from the rule text, before the scanner or Kubescape was run on them. The metadata-db Helm chart is excluded (needs rendering). v2 (2026-12-15): relabelled only where a rule changed version after the review against Kubescape's own test cases: K8S-04 v2 requires limits on init containers too.",
+ "files": [
+  "scenarios/insecure-rbac/setup.yaml",
+  "scenarios/batch-check/job.yaml",
+  "scenarios/build-code/deployment.yaml",
+  "scenarios/cache-store/deployment.yaml",
+  "scenarios/health-check/deployment.yaml",
+  "scenarios/hunger-check/deployment.yaml",
+  "scenarios/internal-proxy/deployment.yaml",
+  "scenarios/kubernetes-goat-home/deployment.yaml",
+  "scenarios/poor-registry/deployment.yaml",
+  "scenarios/system-monitor/deployment.yaml",
+  "scenarios/hidden-in-layers/deployment.yaml"
+ ],
+ "labels": [
+  {
+   "case_id": "goat-001",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-002",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-003",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-004",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-04",
+   "expected_status": "FAIL",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-005",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-006",
+   "file": "scenarios/batch-check/job.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-007",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-008",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-009",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-010",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "PASS",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-011",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-012",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-013",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-014",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-015",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-016",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "FAIL",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-017",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-018",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-019",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "FAIL",
+   "reason": "init container and main container privileged: true"
+  },
+  {
+   "case_id": "goat-020",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "privileged containers always escalate"
+  },
+  {
+   "case_id": "goat-021",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-022",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "FAIL",
+   "reason": "init container detect-runtime-socket has no CPU or memory limit (K8S-04 v2 includes init containers)"
+  },
+  {
+   "case_id": "goat-023",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-024",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-025",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-026",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-027",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-028",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "FAIL",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-029",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-030",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-031",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-032",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-033",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-034",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "PASS",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-035",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-036",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-037",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-038",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-039",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-040",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "PASS",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-041",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-042",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-043",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-044",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-045",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-046",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "PASS",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-047",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-048",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-049",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-01",
+   "expected_status": "FAIL",
+   "reason": "privileged: true"
+  },
+  {
+   "case_id": "goat-050",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation: true and privileged"
+  },
+  {
+   "case_id": "goat-051",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-052",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-04",
+   "expected_status": "PASS",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-053",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-05",
+   "expected_status": "FAIL",
+   "reason": "hostPID and hostIPC"
+  },
+  {
+   "case_id": "goat-054",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no capability added explicitly (privileged is reported by K8S-01)"
+  },
+  {
+   "case_id": "goat-055",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-01",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-056",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-02",
+   "expected_status": "FAIL",
+   "reason": "allowPrivilegeEscalation not set (API default allows escalation)"
+  },
+  {
+   "case_id": "goat-057",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-03",
+   "expected_status": "FAIL",
+   "reason": "neither runAsNonRoot nor runAsUser>0: user decided by the image"
+  },
+  {
+   "case_id": "goat-058",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-04",
+   "expected_status": "FAIL",
+   "reason": "no CPU/memory limits on the application container"
+  },
+  {
+   "case_id": "goat-059",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-05",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-060",
+   "file": "scenarios/hidden-in-layers/deployment.yaml",
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "policy_id": "K8S-06",
+   "expected_status": "PASS",
+   "reason": "no securityContext/limits issue for this rule"
+  },
+  {
+   "case_id": "goat-061",
+   "file": "scenarios/build-code/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "build-code-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-062",
+   "file": "scenarios/cache-store/deployment.yaml",
+   "kind": "Service",
+   "namespace": "secure-middleware",
+   "name": "cache-store-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-063",
+   "file": "scenarios/health-check/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "health-check-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-064",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Service",
+   "namespace": "big-monolith",
+   "name": "hunger-check-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-065",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "internal-proxy-api-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-066",
+   "file": "scenarios/internal-proxy/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "internal-proxy-info-app-service",
+   "policy_id": "K8S-07",
+   "expected_status": "FAIL",
+   "reason": "NodePort 30003, not declared public"
+  },
+  {
+   "case_id": "goat-067",
+   "file": "scenarios/kubernetes-goat-home/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-068",
+   "file": "scenarios/poor-registry/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "poor-registry-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-069",
+   "file": "scenarios/system-monitor/deployment.yaml",
+   "kind": "Service",
+   "namespace": "default",
+   "name": "system-monitor-service",
+   "policy_id": "K8S-07",
+   "expected_status": "PASS",
+   "reason": "ClusterIP"
+  },
+  {
+   "case_id": "goat-070",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "Role",
+   "namespace": "big-monolith",
+   "name": "secret-reader",
+   "policy_id": "K8S-08",
+   "expected_status": "FAIL",
+   "reason": "resources: [\"*\"] in the core group (includes secrets)"
+  },
+  {
+   "case_id": "goat-071",
+   "file": "scenarios/hunger-check/deployment.yaml",
+   "kind": "RoleBinding",
+   "namespace": "big-monolith",
+   "name": "secret-reader-binding",
+   "policy_id": "K8S-09",
+   "expected_status": "NOT_APPLICABLE",
+   "reason": "binds a Role, not cluster-admin"
+  },
+  {
+   "case_id": "goat-072",
+   "file": "scenarios/insecure-rbac/setup.yaml",
+   "kind": "ClusterRoleBinding",
+   "namespace": "",
+   "name": "superadmin",
+   "policy_id": "K8S-09",
+   "expected_status": "FAIL",
+   "reason": "cluster-admin bound to ServiceAccount kube-system/superadmin, not approved"
+  },
+  {
+   "case_id": "goat-073",
+   "file": "(namespace)",
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "default",
+   "policy_id": "K8S-10",
+   "expected_status": "FAIL",
+   "reason": "no NetworkPolicy"
+  },
+  {
+   "case_id": "goat-074",
+   "file": "(namespace)",
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "secure-middleware",
+   "policy_id": "K8S-10",
+   "expected_status": "FAIL",
+   "reason": "no NetworkPolicy"
+  },
+  {
+   "case_id": "goat-075",
+   "file": "(namespace)",
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "big-monolith",
+   "policy_id": "K8S-10",
+   "expected_status": "FAIL",
+   "reason": "no NetworkPolicy"
+  },
+  {
+   "case_id": "goat-076",
+   "file": "(namespace)",
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "kube-system",
+   "policy_id": "K8S-10",
+   "expected_status": "NOT_APPLICABLE",
+   "reason": "system namespace (only referenced by the superadmin ServiceAccount)"
+  }
+ ]
+}

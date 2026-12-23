@@ -1,0 +1,488 @@
+{
+ "kind": "azure-resource-graph",
+ "label": "DEMO subscription (fictitious, recorded Resource Graph rows)",
+ "recorded_at": "2026-12-14T09:00:00Z",
+ "results": {
+  "keyvault": {
+   "pages": 1,
+   "rows": [
+    {
+     "defaultAction": "Allow",
+     "enablePurgeProtection": null,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-data/providers/Microsoft.KeyVault/vaults/cspm-lab-kv",
+     "location": "westeurope",
+     "name": "cspm-lab-kv",
+     "publicNetworkAccess": "Enabled",
+     "resourceGroup": "rg-data",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.keyvault/vaults"
+    },
+    {
+     "defaultAction": "Deny",
+     "enablePurgeProtection": true,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-data/providers/Microsoft.KeyVault/vaults/cspm-lab-kv-secure",
+     "location": "westeurope",
+     "name": "cspm-lab-kv-secure",
+     "publicNetworkAccess": "Disabled",
+     "resourceGroup": "rg-data",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.keyvault/vaults"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "nic": {
+   "pages": 1,
+   "rows": [
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/web-vm-nic",
+     "ipConfigurations": [
+      {
+       "name": "ipconfig1",
+       "properties": {
+        "privateIPAddress": "10.0.0.10",
+        "publicIPAddress": {
+         "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/publicIPAddresses/web-vm-nic-pip"
+        },
+        "subnet": {
+         "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/lab-vnet/subnets/web"
+        }
+       }
+      }
+     ],
+     "location": "westeurope",
+     "name": "web-vm-nic",
+     "nsgId": "",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "app-team"
+     },
+     "type": "microsoft.network/networkinterfaces",
+     "vmId": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/web-vm"
+    },
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/jump-vm-nic",
+     "ipConfigurations": [
+      {
+       "name": "ipconfig1",
+       "properties": {
+        "privateIPAddress": "10.0.0.10",
+        "publicIPAddress": {
+         "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/publicIPAddresses/jump-vm-nic-pip"
+        },
+        "subnet": {
+         "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/lab-vnet/subnets/mgmt"
+        }
+       }
+      }
+     ],
+     "location": "westeurope",
+     "name": "jump-vm-nic",
+     "nsgId": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/admin-nsg",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "app-team"
+     },
+     "type": "microsoft.network/networkinterfaces",
+     "vmId": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/jump-vm"
+    },
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/db-vm-nic",
+     "ipConfigurations": [
+      {
+       "name": "ipconfig1",
+       "properties": {
+        "privateIPAddress": "10.0.0.10",
+        "subnet": {
+         "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/lab-vnet/subnets/db"
+        }
+       }
+      }
+     ],
+     "location": "westeurope",
+     "name": "db-vm-nic",
+     "nsgId": "",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "app-team"
+     },
+     "type": "microsoft.network/networkinterfaces",
+     "vmId": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/db-vm"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "nsg": {
+   "pages": 1,
+   "rows": [
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/web-nsg",
+     "location": "westeurope",
+     "name": "web-nsg",
+     "resourceGroup": "rg-net",
+     "securityRules": [
+      {
+       "id": "/x/securityRules/https",
+       "name": "https",
+       "properties": {
+        "access": "Allow",
+        "description": "fictitious rule",
+        "destinationPortRange": "443",
+        "direction": "Inbound",
+        "priority": 100,
+        "protocol": "Tcp",
+        "sourceAddressPrefix": "Internet",
+        "sourcePortRange": "*"
+       }
+      },
+      {
+       "id": "/x/securityRules/ssh-anywhere",
+       "name": "ssh-anywhere",
+       "properties": {
+        "access": "Allow",
+        "description": "fictitious rule",
+        "destinationPortRange": "22",
+        "direction": "Inbound",
+        "priority": 110,
+        "protocol": "Tcp",
+        "sourceAddressPrefix": "*",
+        "sourcePortRange": "*"
+       }
+      }
+     ],
+     "subnets": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/lab-vnet/subnets/web"
+      }
+     ],
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "net-team"
+     },
+     "type": "microsoft.network/networksecuritygroups"
+    },
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/admin-nsg",
+     "location": "westeurope",
+     "name": "admin-nsg",
+     "resourceGroup": "rg-net",
+     "securityRules": [
+      {
+       "id": "/x/securityRules/allow-all",
+       "name": "allow-all",
+       "properties": {
+        "access": "Allow",
+        "description": "fictitious rule",
+        "destinationPortRange": "*",
+        "direction": "Inbound",
+        "priority": 100,
+        "protocol": "*",
+        "sourceAddressPrefix": "0.0.0.0/0",
+        "sourcePortRange": "*"
+       }
+      }
+     ],
+     "subnets": [],
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "net-team"
+     },
+     "type": "microsoft.network/networksecuritygroups"
+    },
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/db-nsg",
+     "location": "westeurope",
+     "name": "db-nsg",
+     "resourceGroup": "rg-net",
+     "securityRules": [
+      {
+       "id": "/x/securityRules/postgres-from-vnet",
+       "name": "postgres-from-vnet",
+       "properties": {
+        "access": "Allow",
+        "description": "fictitious rule",
+        "destinationPortRange": "5432",
+        "direction": "Inbound",
+        "priority": 100,
+        "protocol": "Tcp",
+        "sourceAddressPrefix": "10.0.0.0/16",
+        "sourcePortRange": "*"
+       }
+      },
+      {
+       "id": "/x/securityRules/deny-rest",
+       "name": "deny-rest",
+       "properties": {
+        "access": "Deny",
+        "description": "fictitious rule",
+        "destinationPortRange": "*",
+        "direction": "Inbound",
+        "priority": 4000,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourcePortRange": "*"
+       }
+      }
+     ],
+     "subnets": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/lab-vnet/subnets/db"
+      }
+     ],
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "net-team"
+     },
+     "type": "microsoft.network/networksecuritygroups"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "sql": {
+   "pages": 1,
+   "rows": [
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-data/providers/Microsoft.Sql/servers/cspm-lab-sql",
+     "location": "westeurope",
+     "minimalTlsVersion": "1.0",
+     "name": "cspm-lab-sql",
+     "publicNetworkAccess": "Enabled",
+     "resourceGroup": "rg-data",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.sql/servers"
+    },
+    {
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-legacy/providers/Microsoft.Sql/servers/cspm-lab-sql-legacy",
+     "location": "westeurope",
+     "minimalTlsVersion": null,
+     "name": "cspm-lab-sql-legacy",
+     "publicNetworkAccess": "Disabled",
+     "resourceGroup": "rg-legacy",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "owner": "platform"
+     },
+     "type": "microsoft.sql/servers"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "storage": {
+   "pages": 1,
+   "rows": [
+    {
+     "allowBlobPublicAccess": true,
+     "allowSharedKeyAccess": null,
+     "defaultAction": "Allow",
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/cspmlabdata",
+     "location": "westeurope",
+     "minimumTlsVersion": "TLS1_2",
+     "name": "cspmlabdata",
+     "publicNetworkAccess": "Enabled",
+     "resourceGroup": "rg-data",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "supportsHttpsTrafficOnly": true,
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.storage/storageaccounts"
+    },
+    {
+     "allowBlobPublicAccess": true,
+     "allowSharedKeyAccess": false,
+     "defaultAction": "Allow",
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-web/providers/Microsoft.Storage/storageAccounts/cspmlabweb",
+     "location": "westeurope",
+     "minimumTlsVersion": null,
+     "name": "cspmlabweb",
+     "publicNetworkAccess": "Enabled",
+     "resourceGroup": "rg-web",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "supportsHttpsTrafficOnly": true,
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "type": "microsoft.storage/storageaccounts"
+    },
+    {
+     "allowBlobPublicAccess": null,
+     "allowSharedKeyAccess": true,
+     "defaultAction": "Deny",
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-legacy/providers/Microsoft.Storage/storageAccounts/cspmlablegacy",
+     "location": "westeurope",
+     "minimumTlsVersion": "TLS1_0",
+     "name": "cspmlablegacy",
+     "publicNetworkAccess": "Disabled",
+     "resourceGroup": "rg-legacy",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "supportsHttpsTrafficOnly": false,
+     "tags": {
+      "owner": "platform"
+     },
+     "type": "microsoft.storage/storageaccounts"
+    },
+    {
+     "allowBlobPublicAccess": false,
+     "allowSharedKeyAccess": false,
+     "defaultAction": "Deny",
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/cspmlabsecure",
+     "location": "westeurope",
+     "minimumTlsVersion": "TLS1_2",
+     "name": "cspmlabsecure",
+     "publicNetworkAccess": "Disabled",
+     "resourceGroup": "rg-data",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "supportsHttpsTrafficOnly": true,
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.storage/storageaccounts"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "vm": {
+   "pages": 1,
+   "rows": [
+    {
+     "disablePasswordAuthentication": true,
+     "encryptionAtHost": null,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/web-vm",
+     "location": "westeurope",
+     "name": "web-vm",
+     "nics": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/web-vm-nic"
+      }
+     ],
+     "osType": "Linux",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "type": "microsoft.compute/virtualmachines"
+    },
+    {
+     "disablePasswordAuthentication": false,
+     "encryptionAtHost": true,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/jump-vm",
+     "location": "westeurope",
+     "name": "jump-vm",
+     "nics": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/jump-vm-nic"
+      }
+     ],
+     "osType": "Linux",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "ops"
+     },
+     "type": "microsoft.compute/virtualmachines"
+    },
+    {
+     "disablePasswordAuthentication": true,
+     "encryptionAtHost": true,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Compute/virtualMachines/db-vm",
+     "location": "westeurope",
+     "name": "db-vm",
+     "nics": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-app/providers/Microsoft.Network/networkInterfaces/db-vm-nic"
+      }
+     ],
+     "osType": "Linux",
+     "resourceGroup": "rg-app",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "type": "microsoft.compute/virtualmachines"
+    },
+    {
+     "disablePasswordAuthentication": null,
+     "encryptionAtHost": null,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-build/providers/Microsoft.Compute/virtualMachines/win-build",
+     "location": "westeurope",
+     "name": "win-build",
+     "nics": [
+      {
+       "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-build-net/providers/Microsoft.Network/networkInterfaces/win-build-nic"
+      }
+     ],
+     "osType": "Windows",
+     "resourceGroup": "rg-build",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "ci"
+     },
+     "type": "microsoft.compute/virtualmachines"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "web": {
+   "pages": 1,
+   "rows": [
+    {
+     "httpsOnly": null,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-web/providers/Microsoft.Web/sites/cspm-lab-app",
+     "location": "westeurope",
+     "name": "cspm-lab-app",
+     "resourceGroup": "rg-web",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "type": "microsoft.web/sites"
+    },
+    {
+     "httpsOnly": true,
+     "id": "/subscriptions/00000000-0000-4000-8000-0000000000e2/resourceGroups/rg-web/providers/Microsoft.Web/sites/cspm-lab-app-secure",
+     "location": "westeurope",
+     "name": "cspm-lab-app-secure",
+     "resourceGroup": "rg-web",
+     "subscriptionId": "00000000-0000-4000-8000-0000000000e2",
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "type": "microsoft.web/sites"
+    }
+   ],
+   "status": "COMPLETE"
+  }
+ },
+ "schema_version": "1",
+ "subscription_id": "00000000-0000-4000-8000-0000000000e2"
+}

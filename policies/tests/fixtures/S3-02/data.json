@@ -1,0 +1,109 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "account_bpa_required": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "block_public_acls": "KNOWN",
+     "block_public_policy": "KNOWN",
+     "ignore_public_acls": "KNOWN",
+     "restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": false,
+      "restrict_public_buckets": true
+     },
+     "key": "fixture:aws.s3.account_public_access_block",
+     "type": "aws.s3.account_public_access_block"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "account_bpa_required": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "block_public_acls": "KNOWN",
+     "block_public_policy": "KNOWN",
+     "ignore_public_acls": "KNOWN",
+     "restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "key": "fixture:aws.s3.account_public_access_block",
+     "type": "aws.s3.account_public_access_block"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "account_bpa_required": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "block_public_acls": "KNOWN",
+     "ignore_public_acls": "ERROR"
+    },
+    "resource": {
+     "attributes": {
+      "block_public_acls": true
+     },
+     "key": "fixture:aws.s3.account_public_access_block",
+     "type": "aws.s3.account_public_access_block"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "account_bpa_required": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "block_public_acls": "KNOWN",
+     "block_public_policy": "KNOWN",
+     "ignore_public_acls": "KNOWN",
+     "restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "block_public_acls": false,
+      "block_public_policy": false,
+      "ignore_public_acls": false,
+      "restrict_public_buckets": false
+     },
+     "key": "fixture:aws.s3.account_public_access_block",
+     "type": "aws.s3.account_public_access_block"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_02",
+ "policy_id": "S3-02"
+}

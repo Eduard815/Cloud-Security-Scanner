@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "require_deletion_protection": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "deletion_protection": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "deletion_protection": false
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "require_deletion_protection": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "deletion_protection": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "deletion_protection": true
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_deletion_protection": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "deletion_protection": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_deletion_protection": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "deletion_protection": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "deletion_protection": false
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.rds.rds_04",
+ "policy_id": "RDS-04"
+}

@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "console_access": "KNOWN",
+     "mfa_device_count": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "console_access": true,
+      "mfa_device_count": 0
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "console_access": "KNOWN",
+     "mfa_device_count": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "console_access": true,
+      "mfa_device_count": 1
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "console_access": "KNOWN",
+     "mfa_device_count": "ERROR"
+    },
+    "resource": {
+     "attributes": {
+      "console_access": true
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "console_access": "KNOWN",
+     "mfa_device_count": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "console_access": false
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_10",
+ "policy_id": "IAM-10"
+}

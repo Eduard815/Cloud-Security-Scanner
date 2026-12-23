@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "key_manager": "KNOWN",
+     "key_spec": "KNOWN",
+     "key_state": "KNOWN",
+     "rotation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "key_manager": "CUSTOMER",
+      "key_spec": "SYMMETRIC_DEFAULT",
+      "key_state": "Enabled",
+      "rotation_enabled": false
+     },
+     "key": "fixture:aws.kms.key",
+     "type": "aws.kms.key"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "key_manager": "KNOWN",
+     "key_spec": "KNOWN",
+     "key_state": "KNOWN",
+     "rotation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "key_manager": "CUSTOMER",
+      "key_spec": "SYMMETRIC_DEFAULT",
+      "key_state": "Enabled",
+      "rotation_enabled": true
+     },
+     "key": "fixture:aws.kms.key",
+     "type": "aws.kms.key"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "key_manager": "KNOWN",
+     "key_spec": "KNOWN",
+     "key_state": "KNOWN",
+     "rotation_enabled": "ERROR"
+    },
+    "resource": {
+     "attributes": {
+      "key_manager": "CUSTOMER",
+      "key_spec": "SYMMETRIC_DEFAULT",
+      "key_state": "Enabled",
+      "rotation_enabled": null
+     },
+     "key": "fixture:aws.kms.key",
+     "type": "aws.kms.key"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "key_manager": "KNOWN",
+     "key_spec": "KNOWN",
+     "key_state": "KNOWN",
+     "rotation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "key_manager": "CUSTOMER",
+      "key_spec": "RSA_2048",
+      "key_state": "Enabled",
+      "rotation_enabled": false
+     },
+     "key": "fixture:aws.kms.key",
+     "type": "aws.kms.key"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.kms.kms_01",
+ "policy_id": "KMS-01"
+}

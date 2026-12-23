@@ -1,0 +1,121 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "listeners": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "listeners": [
+       {
+        "port": 443,
+        "protocol": "HTTPS",
+        "redirects_to_https": false
+       },
+       {
+        "port": 80,
+        "protocol": "HTTP",
+        "redirects_to_https": false
+       }
+      ],
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "listeners": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "listeners": [
+       {
+        "port": 443,
+        "protocol": "HTTPS",
+        "redirects_to_https": false
+       },
+       {
+        "port": 80,
+        "protocol": "HTTP",
+        "redirects_to_https": true
+       }
+      ],
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "listeners": "UNKNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "listeners": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "listeners": [
+       {
+        "port": 80,
+        "protocol": "TCP",
+        "redirects_to_https": false
+       }
+      ],
+      "type": "network"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.elb.elb_01",
+ "policy_id": "ELB-01"
+}

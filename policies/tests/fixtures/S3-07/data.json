@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "owner_tag_key": "owner",
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {
+       "env": "lab"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "owner_tag_key": "owner",
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {
+       "owner": "team-a"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_owner_tag": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {}
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_07",
+ "policy_id": "S3-07"
+}

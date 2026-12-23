@@ -1,0 +1,12 @@
+{
+ "case_id": "path-006",
+ "snapshot_fixture": "lab/fixtures/paths/missing-node.json",
+ "expected_paths": [],
+ "expected_choke_points": [],
+ "must_not_find": [
+  {
+   "any_path_to": "s3:secret"
+  }
+ ],
+ "expect_truncated": false
+}

@@ -1,0 +1,61 @@
+{
+ "case_id": "path-014",
+ "description": "A direct observed exposure (HIGH) and an IAM route (MEDIUM) to the same sensitive bucket.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "s3:reports",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:reports",
+   "classification": "sensitive"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "iam-role:r",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "s3:reports",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->s3:reports"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "iam-role:r",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->iam-role:r"
+  },
+  {
+   "from_key": "iam-role:r",
+   "to_key": "s3:reports",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r->s3:reports"
+  }
+ ]
+}

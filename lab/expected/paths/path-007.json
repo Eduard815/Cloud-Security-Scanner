@@ -1,0 +1,12 @@
+{
+ "case_id": "path-007",
+ "snapshot_fixture": "lab/fixtures/paths/too-long.json",
+ "expected_paths": [],
+ "expected_choke_points": [],
+ "must_not_find": [
+  {
+   "any_path_to": "s3:deep"
+  }
+ ],
+ "expect_truncated": false
+}

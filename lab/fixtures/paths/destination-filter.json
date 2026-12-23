@@ -1,0 +1,42 @@
+{
+ "case_id": "path-013",
+ "description": "Query restricted to one destination returns only paths to it.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "s3:x",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:x",
+   "classification": "sensitive"
+  },
+  {
+   "key": "s3:y",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:y",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "s3:x",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->s3:x"
+  },
+  {
+   "from_key": "external",
+   "to_key": "s3:y",
+   "kind": "EXPOSED_TO",
+   "state": "UNKNOWN",
+   "evidence_ref": "external->s3:y"
+  }
+ ]
+}

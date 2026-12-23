@@ -1,0 +1,32 @@
+{
+ "case_id": "path-008",
+ "snapshot_fixture": "lab/fixtures/paths/exactly-five.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "iam-role:r1",
+    "iam-role:r2",
+    "iam-role:r3",
+    "iam-role:r4",
+    "s3:edge"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "MAY_ASSUME",
+    "MAY_ASSUME",
+    "MAY_ASSUME",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "LOW"
+  }
+ ],
+ "expected_choke_points": [
+  "iam-role:r1",
+  "iam-role:r2",
+  "iam-role:r3",
+  "iam-role:r4"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "access_logs_enabled": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_logs_enabled": false,
+      "type": "network"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "access_logs_enabled": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_logs_enabled": true,
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "access_logs_enabled": "UNKNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "access_logs_enabled": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_logs_enabled": false,
+      "type": "gateway"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.elb.elb_03",
+ "policy_id": "ELB-03"
+}

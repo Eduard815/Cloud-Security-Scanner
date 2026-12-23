@@ -1,0 +1,19 @@
+title = "cloud-security-scanner"
+
+[extend]
+useDefault = true
+
+# Deliberate test values: the secret canary used by leak tests and fake tokens in unit tests.
+[allowlist]
+description = "lab canary and unit-test placeholders"
+regexes = [
+  '''CSPM-CANARY-[0-9a-f]+''',
+  '''(op|viewer|mcp)-token-1234567890''',
+  '''AKIAABCDEFGHIJKLMNOP''',
+  '''integration-test-only''',
+]
+paths = [
+  '''web/package-lock\.json''',
+  '''web/node_modules/''',
+  '''web/\.next/''',
+]

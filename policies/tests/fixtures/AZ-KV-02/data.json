@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Allow",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Deny",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "UNKNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Allow",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.keyvault.az_kv_02",
+ "policy_id": "AZ-KV-02"
+}

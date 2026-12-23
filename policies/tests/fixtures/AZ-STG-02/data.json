@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "https_only": false
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "https_only": true
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.network.nsg",
+     "type": "azure.network.nsg"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.storage.az_stg_02",
+ "policy_id": "AZ-STG-02"
+}

@@ -1,0 +1,142 @@
+{
+ "CKV_AWS_79 aws_instance.defaults": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "no metadata_options: IMDSv2 is then decided by the AMI (ImdsSupport) and the account-level IMDS default, not by the code"
+ },
+ "CKV_AWS_3 aws_ebs_volume.default": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "no `encrypted`: the result depends on the account-level EBS encryption-by-default setting"
+ },
+ "CKV_AWS_3 aws_ebs_volume.disabled": {
+  "category": "invalid fixture",
+  "reason": "fixture is not valid Terraform: `False` is not an HCL literal (terraform rejects it); Checkov reads it as false, cspm cannot know the value"
+ },
+ "CKV_AWS_24 aws_security_group.not_self": {
+  "category": "Checkov judgement",
+  "reason": "the ingress rule has no source (no CIDR, no group, self = false), so it admits no traffic; Checkov counts it as open"
+ },
+ "CKV_AWS_24 aws_security_group.pass": {
+  "category": "cspm stricter",
+  "reason": "0.0.0.0/0 on port 222: EC2-04 flags any port open to a CIDR outside the approved list; CKV_AWS_24 checks port 22 only"
+ },
+ "CKV_AWS_25 aws_security_group.pass": {
+  "category": "cspm stricter",
+  "reason": "0.0.0.0/0 on another port: EC2-04 flags any port; CKV_AWS_25 checks 3389 only"
+ },
+ "CKV_AWS_260 aws_security_group.pass": {
+  "category": "cspm stricter",
+  "reason": "0.0.0.0/0 on another port: EC2-04 flags any port; CKV_AWS_260 checks 80 only"
+ },
+ "CKV_AWS_24 aws_security_group.pass_self2": {
+  "category": "Checkov judgement",
+  "reason": "the rule admits 0.0.0.0/0 on every port and also sets self = true; Checkov passes it because of self, cspm fails it on the open CIDR"
+ },
+ "CKV_AWS_16 aws_db_instance.default": {
+  "category": "static plan",
+  "reason": "static plan: the attribute is absent from the code and no provider schema is applied; a real terraform plan would carry the provider default (false), which cspm would read"
+ },
+ "CKV_AWS_16 aws_db_instance.disabled": {
+  "category": "invalid fixture",
+  "reason": "fixture is not valid Terraform: `False` is not an HCL literal (terraform rejects it); Checkov reads it as false, cspm cannot know the value"
+ },
+ "CKV_AWS_133 aws_db_instance.fail": {
+  "category": "definition",
+  "reason": "36 days is above the AWS maximum of 35 (an invalid value); cspm checks only the baseline minimum"
+ },
+ "CKV_AWS_293 aws_db_instance.fail2": {
+  "category": "static plan",
+  "reason": "static plan: the attribute is absent from the code and no provider schema is applied; a real terraform plan would carry the provider default (false), which cspm would read"
+ },
+ "CKV_AWS_62 aws_iam_policy.fail4": {
+  "category": "invalid fixture",
+  "reason": "the statement has no Effect, which IAM rejects; Checkov treats it as Allow (its own comment: 'not actually valid')"
+ },
+ "CKV_AWS_33 aws_kms_key.fail_0": {
+  "category": "invalid fixture",
+  "reason": "the key policy is not valid JSON (trailing comma before ]); KMS rejects it, cspm records a parse error and stays UNKNOWN"
+ },
+ "CKV_AWS_33 aws_kms_key.fail_1": {
+  "category": "invalid fixture",
+  "reason": "\"Principal\": [\"foo\",\"*\"] is not valid policy grammar (Principal is \"*\" or an object); KMS rejects it, cspm finds no principal"
+ },
+ "CKV_AWS_33 aws_kms_key.fail_3": {
+  "category": "invalid fixture",
+  "reason": "same invalid Principal list as fail_1"
+ },
+ "CKV_AWS_301 aws_lambda_permission.fail": {
+  "category": "Checkov judgement",
+  "reason": "principal \"*\" limited by source_arn: only that event rule can invoke, which AWS (IAM Access Analyzer) does not count as public; Checkov fails any \"*\""
+ },
+ "CKV_AWS_27 aws_sqs_queue.fail": {
+  "category": "documented default",
+  "reason": "no encryption argument: SQS enables SSE-SQS by default for new queues (since 2022), which cspm records as derived (MEDIUM); Checkov assumes no encryption"
+ },
+ "CKV_AWS_27 aws_sqs_queue.fail2": {
+  "category": "documented default",
+  "reason": "kms_master_key_id = \"\" and no SSE setting: SSE-SQS default applies, as for fail"
+ },
+ "CKV_AWS_32 aws_ecr_repository_policy.pass_conditional": {
+  "category": "cspm stricter",
+  "reason": "ForAllValues:StringEquals on the single-valued aws:PrincipalOrgID is true when the key is absent, so an anonymous caller passes it (IAM User Guide); Checkov counts it as a restriction"
+ },
+ "CKV_AWS_39 aws_eks_cluster.enabled": {
+  "category": "invalid fixture",
+  "reason": "endpoint_public_access = True: `True` is not an HCL literal, cspm cannot know the value"
+ },
+ "CKV_AWS_10 aws_iam_account_password_policy.test_success": {
+  "category": "definition",
+  "reason": "IAM-07 also requires reuse prevention (24, CIS 1.9), unset here (IAM default 0); CKV_AWS_10 checks the length only"
+ },
+ "CKV_AWS_168 aws_sqs_queue.aq2": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue.aq3": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue.aq4": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue.aq5": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue_policy.q2": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue_policy.q3": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue_policy.q4": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_168 aws_sqs_queue_policy.q5": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_169 aws_sns_topic_policy.sns_tp2": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_169 aws_sns_topic_policy.sns_tp3": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_169 aws_sns_topic_policy.sns_tp4": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_169 aws_sns_topic_policy.sns_tp5": {
+  "category": "cspm UNKNOWN by design",
+  "reason": "the policy interpolates another resource's attribute (${...arn}), so the whole policy text is known only after apply; cspm does not guess it, Checkov reads the template"
+ },
+ "CKV_AWS_58 aws_eks_cluster.test_failure": {
+  "category": "definition",
+  "reason": "a customer-managed KMS key is configured but resources is empty: EKS now encrypts all Kubernetes API data, so the resources list no longer selects what is encrypted (AWS SDK deprecation note); Checkov still requires \"secrets\" in it"
+ }
+}

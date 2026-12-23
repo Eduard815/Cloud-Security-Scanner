@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "https_only": false
+     },
+     "key": "fixture:azure.web.site",
+     "type": "azure.web.site"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "https_only": true
+     },
+     "key": "fixture:azure.web.site",
+     "type": "azure.web.site"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "https_only": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.web.site",
+     "type": "azure.web.site"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.web.az_app_01",
+ "policy_id": "AZ-APP-01"
+}

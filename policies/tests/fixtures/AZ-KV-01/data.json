@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "purge_protection": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "purge_protection": false
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "purge_protection": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "purge_protection": true
+     },
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "purge_protection": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.keyvault.az_kv_01",
+ "policy_id": "AZ-KV-01"
+}

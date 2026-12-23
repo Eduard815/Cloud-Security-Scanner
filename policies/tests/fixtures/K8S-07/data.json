@@ -1,0 +1,121 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "external_ips": "KNOWN",
+     "load_balancer_source_ranges": "KNOWN",
+     "service_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "external_ips": [],
+      "load_balancer_source_ranges": [],
+      "service_type": "NodePort"
+     },
+     "key": "fixture:k8s.service",
+     "type": "k8s.service"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "external_ips": "KNOWN",
+     "load_balancer_source_ranges": "KNOWN",
+     "service_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "external_ips": [],
+      "load_balancer_source_ranges": [
+       "10.20.0.0/16"
+      ],
+      "service_type": "LoadBalancer"
+     },
+     "key": "fixture:k8s.service",
+     "type": "k8s.service"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "external_ips": "KNOWN",
+     "load_balancer_source_ranges": "UNKNOWN",
+     "service_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "external_ips": [],
+      "load_balancer_source_ranges": [],
+      "service_type": "LoadBalancer"
+     },
+     "key": "fixture:k8s.service",
+     "type": "k8s.service"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "approved_ingress_cidrs": [
+      "10.0.0.0/8"
+     ],
+     "declared_public": true,
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "external_ips": "KNOWN",
+     "load_balancer_source_ranges": "KNOWN",
+     "service_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "external_ips": [],
+      "load_balancer_source_ranges": [],
+      "service_type": "NodePort"
+     },
+     "key": "fixture:k8s.service",
+     "type": "k8s.service"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.network.k8s_07",
+ "policy_id": "K8S-07"
+}

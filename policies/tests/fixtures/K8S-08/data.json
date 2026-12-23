@@ -1,0 +1,151 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "rules": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRole",
+      "rules": [
+       {
+        "api_groups": [
+         ""
+        ],
+        "resources": [
+         "pods"
+        ],
+        "verbs": [
+         "get"
+        ]
+       },
+       {
+        "api_groups": [
+         "*"
+        ],
+        "resources": [
+         "*"
+        ],
+        "verbs": [
+         "*"
+        ]
+       }
+      ]
+     },
+     "key": "fixture:k8s.role",
+     "type": "k8s.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "rules": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRole",
+      "rules": [
+       {
+        "api_groups": [
+         ""
+        ],
+        "resources": [
+         "pods",
+         "services"
+        ],
+        "verbs": [
+         "get",
+         "list"
+        ]
+       }
+      ]
+     },
+     "key": "fixture:k8s.role",
+     "type": "k8s.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "rules": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRole",
+      "rules": []
+     },
+     "key": "fixture:k8s.role",
+     "type": "k8s.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "rules": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": true,
+      "kind": "ClusterRole",
+      "rules": [
+       {
+        "api_groups": [
+         "*"
+        ],
+        "resources": [
+         "*"
+        ],
+        "verbs": [
+         "*"
+        ]
+       }
+      ]
+     },
+     "key": "fixture:k8s.role",
+     "type": "k8s.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.rbac.k8s_08",
+ "policy_id": "K8S-08"
+}

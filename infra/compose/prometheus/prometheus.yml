@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: cspm-api
+    static_configs: [{targets: ["api:9090"]}]
+  - job_name: cspm-worker
+    static_configs: [{targets: ["worker:9091"]}]

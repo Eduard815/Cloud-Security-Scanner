@@ -1,0 +1,77 @@
+# Test manifests for the importer (not a lab: never applied anywhere).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  labels:
+    owner: team-shop
+    pod-security.kubernetes.io/enforce: baseline
+  annotations:
+    cspm.io/criticality: critical
+    kubectl.kubernetes.io/last-applied-configuration: '{"note":"LAST_APPLIED_MUST_NOT_LEAK"}'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: shop
+  labels: {owner: team-shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web, tier: front}}
+    spec:
+      serviceAccountName: web
+      hostPID: true
+      securityContext: {runAsUser: 1000}
+      initContainers:
+        - name: migrate
+          image: registry.local/migrate:1.0
+      containers:
+        - name: app
+          image: registry.local/web:1.0
+          env:
+            - {name: DB_PASSWORD, value: ENV_VALUE_MUST_NOT_LEAK}
+          args: ["--token", "ARG_VALUE_MUST_NOT_LEAK"]
+          securityContext:
+            privileged: true
+            capabilities: {add: ["SYS_ADMIN", "cap_net_raw"], drop: ["ALL"]}
+          resources:
+            limits: {cpu: 500m}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: shop}
+spec:
+  type: NodePort
+  selector: {app: web}
+  ports: [{port: 80, nodePort: 30080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-web, namespace: shop}
+spec:
+  podSelector: {matchLabels: {app: web}}
+  ingress: [{}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: web, namespace: shop}
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: report}
+spec:
+  schedule: "0 1 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: report
+              image: registry.local/report:1.0
+              securityContext: {allowPrivilegeEscalation: false, runAsNonRoot: true}
+              resources: {limits: {cpu: 100m, memory: 64Mi}}

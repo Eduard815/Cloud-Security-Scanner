@@ -1,0 +1,118 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "refs_inventory_complete": true,
+     "source": "aws",
+     "unresolved_refs": [
+      "aws:1:eu-central-1:aws.ec2.subnet:subnet-1"
+     ]
+    },
+    "field_states": {
+     "links.security_groups": "KNOWN",
+     "links.subnet": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "links": {
+       "security_groups": [
+        "aws:1:eu-central-1:aws.ec2.security_group:sg-1"
+       ],
+       "subnet": "aws:1:eu-central-1:aws.ec2.subnet:subnet-1"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "refs_inventory_complete": true,
+     "source": "aws",
+     "unresolved_refs": []
+    },
+    "field_states": {
+     "links.security_groups": "KNOWN",
+     "links.subnet": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "links": {
+       "security_groups": [
+        "aws:1:eu-central-1:aws.ec2.security_group:sg-1"
+       ],
+       "subnet": "aws:1:eu-central-1:aws.ec2.subnet:subnet-1"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "refs_inventory_complete": false,
+     "source": "aws",
+     "unresolved_refs": []
+    },
+    "field_states": {
+     "links.security_groups": "KNOWN",
+     "links.subnet": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "links": {
+       "security_groups": [
+        "aws:1:eu-central-1:aws.ec2.security_group:sg-1"
+       ],
+       "subnet": "aws:1:eu-central-1:aws.ec2.subnet:subnet-1"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "terraform"
+    },
+    "field_states": {
+     "links.security_groups": "KNOWN",
+     "links.subnet": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "links": {
+       "security_groups": [
+        "aws:1:eu-central-1:aws.ec2.security_group:sg-1"
+       ],
+       "subnet": "aws:1:eu-central-1:aws.ec2.subnet:subnet-1"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_07",
+ "policy_id": "EC2-07"
+}

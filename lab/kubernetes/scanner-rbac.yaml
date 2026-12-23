@@ -1,0 +1,58 @@
+# Least-privilege identity of the cspm Kubernetes collector (E1, ADR-0010).
+# Namespaced reads are granted per allowed namespace with RoleBindings; the only
+# cluster-wide grant is get on namespaces and list on ClusterRoles/ClusterRoleBindings.
+# No Secrets, ConfigMaps, pods/log, pods/exec, pods/attach, pods/portforward, proxy,
+# and no write verb. scripts/kind_lab.py adds one RoleBinding per lab namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cspm-system
+  labels: {owner: security}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cspm-scanner
+  namespace: cspm-system
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cspm-namespaced-reader
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "serviceaccounts"]
+    verbs: ["list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["list"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["list"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles", "rolebindings"]
+    verbs: ["list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies", "ingresses"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cspm-cluster-reader
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["clusterroles", "clusterrolebindings"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cspm-cluster-reader
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cspm-cluster-reader}
+subjects:
+  - {kind: ServiceAccount, name: cspm-scanner, namespace: cspm-system}

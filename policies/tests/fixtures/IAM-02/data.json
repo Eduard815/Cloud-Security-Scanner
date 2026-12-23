@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "require_boundary": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "permissions_boundary_arn": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "permissions_boundary_arn": ""
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "require_boundary": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "permissions_boundary_arn": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "permissions_boundary_arn": "arn:aws:iam::111122223333:policy/boundary"
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_boundary": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "permissions_boundary_arn": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_boundary": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "permissions_boundary_arn": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "permissions_boundary_arn": ""
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_02",
+ "policy_id": "IAM-02"
+}

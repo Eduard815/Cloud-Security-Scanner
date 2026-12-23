@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "endpoint_public_access": "KNOWN",
+     "public_access_cidrs": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "endpoint_public_access": true,
+      "public_access_cidrs": [
+       "0.0.0.0/0"
+      ]
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "endpoint_public_access": "KNOWN",
+     "public_access_cidrs": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "endpoint_public_access": true,
+      "public_access_cidrs": [
+       "203.0.113.0/24"
+      ]
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "endpoint_public_access": "KNOWN",
+     "public_access_cidrs": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "endpoint_public_access": true
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ecr.repository",
+     "type": "aws.ecr.repository"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.eks.eks_01",
+ "policy_id": "EKS-01"
+}

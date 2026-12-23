@@ -1,0 +1,54 @@
+{
+ "case_id": "path-015",
+ "description": "A grant limited by an unevaluated condition is UNKNOWN, so the path is LOW.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "iam-role:r",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r"
+  },
+  {
+   "key": "s3:pii",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:pii",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "iam-role:r",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->iam-role:r"
+  },
+  {
+   "from_key": "iam-role:r",
+   "to_key": "s3:pii",
+   "kind": "POLICY_GRANTS",
+   "state": "UNKNOWN",
+   "evidence_ref": "iam-role:r->s3:pii"
+  }
+ ]
+}

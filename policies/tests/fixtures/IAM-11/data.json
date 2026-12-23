@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "max_access_key_age_days": 90,
+     "source": "aws"
+    },
+    "field_states": {
+     "access_keys": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_keys": [
+       {
+        "age_days": 120,
+        "status": "Active"
+       },
+       {
+        "age_days": 400,
+        "status": "Inactive"
+       }
+      ]
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "max_access_key_age_days": 90,
+     "source": "aws"
+    },
+    "field_states": {
+     "access_keys": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_keys": [
+       {
+        "age_days": 30,
+        "status": "Active"
+       },
+       {
+        "age_days": 400,
+        "status": "Inactive"
+       }
+      ]
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "max_access_key_age_days": 90,
+     "source": "aws"
+    },
+    "field_states": {
+     "access_keys": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "max_access_key_age_days": 90,
+     "source": "aws"
+    },
+    "field_states": {
+     "access_keys": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "access_keys": [
+       {
+        "age_days": 400,
+        "status": "Inactive"
+       }
+      ]
+     },
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_11",
+ "policy_id": "IAM-11"
+}

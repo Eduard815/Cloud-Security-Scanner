@@ -1,0 +1,84 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "attached_policy_arns": "KNOWN",
+     "inline_policies": "ERROR"
+    },
+    "resource": {
+     "attributes": {
+      "attached_policy_arns": []
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "attached_policy_arns": "KNOWN",
+     "inline_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "attached_policy_arns": [],
+      "inline_policies": []
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "attached_policy_arns": "UNKNOWN",
+     "inline_policies": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown_is_coverage_fail"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "terraform"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_06",
+ "policy_id": "IAM-06"
+}

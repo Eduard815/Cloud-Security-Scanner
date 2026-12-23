@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "critical": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "versioning.status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "versioning": {
+       "status": "Suspended"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "critical": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "versioning.status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "versioning": {
+       "status": "Enabled"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "critical": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "versioning.status": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "critical": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "versioning.status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "versioning": {
+       "status": "Disabled"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_04",
+ "policy_id": "S3-04"
+}

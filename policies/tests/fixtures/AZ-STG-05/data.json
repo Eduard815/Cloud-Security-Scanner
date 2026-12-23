@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_shared_key_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "allow_shared_key_access": true
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_shared_key_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "allow_shared_key_access": false
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_shared_key_access": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.storage.az_stg_05",
+ "policy_id": "AZ-STG-05"
+}

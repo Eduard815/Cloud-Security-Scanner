@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "root_access_keys_present": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "root_access_keys_present": true
+     },
+     "key": "fixture:aws.iam.account_summary",
+     "type": "aws.iam.account_summary"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "root_access_keys_present": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "root_access_keys_present": false
+     },
+     "key": "fixture:aws.iam.account_summary",
+     "type": "aws.iam.account_summary"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "root_access_keys_present": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.account_summary",
+     "type": "aws.iam.account_summary"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.user",
+     "type": "aws.iam.user"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_09",
+ "policy_id": "IAM-09"
+}

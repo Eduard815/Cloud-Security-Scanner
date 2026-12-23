@@ -1,0 +1,4 @@
+# LF everywhere: the policy bundle hash, fixture hashes and gofmt depend on exact bytes.
+* text=auto eol=lf
+*.png binary
+*.ico binary

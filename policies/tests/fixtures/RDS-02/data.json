@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "storage_encrypted": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "storage_encrypted": false
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "storage_encrypted": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "storage_encrypted": true
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "storage_encrypted": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.volume",
+     "type": "aws.ec2.volume"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.rds.rds_02",
+ "policy_id": "RDS-02"
+}

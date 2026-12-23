@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "require_log_file_validation": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "log_file_validation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "log_file_validation_enabled": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "require_log_file_validation": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "log_file_validation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "log_file_validation_enabled": true
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_log_file_validation": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "log_file_validation_enabled": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_log_file_validation": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "log_file_validation_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "log_file_validation_enabled": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.cloudtrail.ct_03",
+ "policy_id": "CT-03"
+}

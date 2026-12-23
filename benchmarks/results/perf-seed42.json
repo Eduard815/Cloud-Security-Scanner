@@ -1,0 +1,270 @@
+{
+  "cpu_model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpus": 16,
+  "date": "2026-12-16T01:07:24Z",
+  "go": "go1.26.12",
+  "goarch": "amd64",
+  "goos": "windows",
+  "note": "In-memory projection and path analysis (Neo4j not used). p95 with 5 runs equals the maximum.",
+  "path_limits": {
+    "max_hops": 5,
+    "max_visited": 200,
+    "max_paths": 1000
+  },
+  "policy_bundle": "bundle-e0dd0f2ade8b",
+  "results": [
+    {
+      "resources": 1000,
+      "evaluations": 3200,
+      "relations": 911,
+      "paths": 0,
+      "paths_truncated": false,
+      "phases": {
+        "graph_projection": {
+          "median_ms": 8.733,
+          "p95_ms": 9.545,
+          "max_ms": 9.545,
+          "runs_ms": [
+            5.916,
+            6.732,
+            8.733,
+            8.886,
+            9.545
+          ]
+        },
+        "ingest_normalize": {
+          "median_ms": 44.04,
+          "p95_ms": 48.303,
+          "max_ms": 48.303,
+          "runs_ms": [
+            34.535,
+            40.383,
+            44.04,
+            45.8,
+            48.303
+          ]
+        },
+        "paths": {
+          "median_ms": 0,
+          "p95_ms": 0,
+          "max_ms": 0,
+          "runs_ms": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rules": {
+          "median_ms": 60.349,
+          "p95_ms": 69.501,
+          "max_ms": 69.501,
+          "runs_ms": [
+            47.715,
+            57.104,
+            60.349,
+            65.912,
+            69.501
+          ]
+        },
+        "subgraph_200": {
+          "median_ms": 1.082,
+          "p95_ms": 1.116,
+          "max_ms": 1.116,
+          "runs_ms": [
+            1.071,
+            1.079,
+            1.082,
+            1.091,
+            1.116
+          ]
+        },
+        "total_pipeline": {
+          "median_ms": 121.283,
+          "p95_ms": 128.892,
+          "max_ms": 128.892,
+          "runs_ms": [
+            100.399,
+            120.901,
+            121.283,
+            121.537,
+            128.892
+          ]
+        }
+      },
+      "peak_heap_mb": 98.66879272460938,
+      "peak_sys_mb": 138.16015625
+    },
+    {
+      "resources": 5000,
+      "evaluations": 16000,
+      "relations": 4510,
+      "paths": 5,
+      "paths_truncated": false,
+      "phases": {
+        "graph_projection": {
+          "median_ms": 42.729,
+          "p95_ms": 46.634,
+          "max_ms": 46.634,
+          "runs_ms": [
+            37.823,
+            42.435,
+            42.729,
+            45.175,
+            46.634
+          ]
+        },
+        "ingest_normalize": {
+          "median_ms": 258.231,
+          "p95_ms": 266.958,
+          "max_ms": 266.958,
+          "runs_ms": [
+            256.768,
+            257.048,
+            258.231,
+            264.607,
+            266.958
+          ]
+        },
+        "paths": {
+          "median_ms": 0,
+          "p95_ms": 0.775,
+          "max_ms": 0.775,
+          "runs_ms": [
+            0,
+            0,
+            0,
+            0.507,
+            0.775
+          ]
+        },
+        "rules": {
+          "median_ms": 278.639,
+          "p95_ms": 300.121,
+          "max_ms": 300.121,
+          "runs_ms": [
+            272.128,
+            275.424,
+            278.639,
+            282.569,
+            300.121
+          ]
+        },
+        "subgraph_200": {
+          "median_ms": 7.339,
+          "p95_ms": 8.464,
+          "max_ms": 8.464,
+          "runs_ms": [
+            6.274,
+            6.676,
+            7.339,
+            7.943,
+            8.464
+          ]
+        },
+        "total_pipeline": {
+          "median_ms": 631.99,
+          "p95_ms": 659.727,
+          "max_ms": 659.727,
+          "runs_ms": [
+            620.629,
+            625.958,
+            631.99,
+            632.782,
+            659.727
+          ]
+        }
+      },
+      "peak_heap_mb": 200.56855010986328,
+      "peak_sys_mb": 278.3671875
+    },
+    {
+      "resources": 20000,
+      "evaluations": 64000,
+      "relations": 18112,
+      "paths": 21,
+      "paths_truncated": false,
+      "phases": {
+        "graph_projection": {
+          "median_ms": 197.194,
+          "p95_ms": 206.533,
+          "max_ms": 206.533,
+          "runs_ms": [
+            182.618,
+            197.045,
+            197.194,
+            197.392,
+            206.533
+          ]
+        },
+        "ingest_normalize": {
+          "median_ms": 844.794,
+          "p95_ms": 909.214,
+          "max_ms": 909.214,
+          "runs_ms": [
+            822.466,
+            834.161,
+            844.794,
+            859.952,
+            909.214
+          ]
+        },
+        "paths": {
+          "median_ms": 1.872,
+          "p95_ms": 2.053,
+          "max_ms": 2.053,
+          "runs_ms": [
+            1.003,
+            1.088,
+            1.872,
+            2.014,
+            2.053
+          ]
+        },
+        "rules": {
+          "median_ms": 1058.765,
+          "p95_ms": 1129.905,
+          "max_ms": 1129.905,
+          "runs_ms": [
+            1051.074,
+            1058.672,
+            1058.765,
+            1119.327,
+            1129.905
+          ]
+        },
+        "subgraph_200": {
+          "median_ms": 38.56,
+          "p95_ms": 39.492,
+          "max_ms": 39.492,
+          "runs_ms": [
+            35.421,
+            38.07,
+            38.56,
+            38.608,
+            39.492
+          ]
+        },
+        "total_pipeline": {
+          "median_ms": 2180.809,
+          "p95_ms": 2312.456,
+          "max_ms": 2312.456,
+          "runs_ms": [
+            2128.883,
+            2169.075,
+            2180.809,
+            2198.343,
+            2312.456
+          ]
+        }
+      },
+      "peak_heap_mb": 474.0600280761719,
+      "peak_sys_mb": 663.9501953125
+    }
+  ],
+  "runs": 5,
+  "seed": 42,
+  "tool": "cspm bench",
+  "warmup_runs": 1
+}

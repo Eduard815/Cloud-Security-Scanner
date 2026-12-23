@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_blob_public_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "allow_blob_public_access": true
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_blob_public_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "allow_blob_public_access": false
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_blob_public_access": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "allow_blob_public_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "allow_blob_public_access": true
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.storage.az_stg_01",
+ "policy_id": "AZ-STG-01"
+}

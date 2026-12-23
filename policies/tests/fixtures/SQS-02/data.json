@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "KNOWN",
+     "sse_sqs_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "kms_master_key_id": "",
+      "sse_sqs_enabled": false
+     },
+     "key": "fixture:aws.sqs.queue",
+     "type": "aws.sqs.queue"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "KNOWN",
+     "sse_sqs_enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "kms_master_key_id": "alias/queues",
+      "sse_sqs_enabled": false
+     },
+     "key": "fixture:aws.sqs.queue",
+     "type": "aws.sqs.queue"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "KNOWN",
+     "sse_sqs_enabled": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "kms_master_key_id": ""
+     },
+     "key": "fixture:aws.sqs.queue",
+     "type": "aws.sqs.queue"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.sns.topic",
+     "type": "aws.sns.topic"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.sqs.sqs_02",
+ "policy_id": "SQS-02"
+}

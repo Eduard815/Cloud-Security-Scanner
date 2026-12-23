@@ -1,0 +1,35 @@
+# local secrets and state (never commit)
+.env
+infra/compose/.env
+infra/compose/secrets/
+# repository clones mounted into the worker (lab/generate/make_lab_repo.py writes golden-web here)
+infra/compose/repos/*
+!infra/compose/repos/.gitkeep
+# Terraform provider mirror mounted into the worker (see README)
+infra/compose/tf-mirror/*
+!infra/compose/tf-mirror/.gitkeep
+.cspm/
+*.pem
+*.tfplan
+*.tfstate
+*.tfstate.*
+.terraform/
+lab.plan.json
+# build output
+/bin/
+/dist/
+*.exe
+*.test
+coverage.out
+# web
+web/node_modules/
+web/.next/
+web/test-results/
+web/playwright-report/
+web/*.tsbuildinfo
+web/.api-types.check.ts
+# editors
+.idea/
+.vscode/
+# local tools downloaded on demand (terraform, provider mirror)
+.tools/

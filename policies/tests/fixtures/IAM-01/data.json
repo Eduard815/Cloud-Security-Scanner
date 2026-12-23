@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "attached_policy_arns": "KNOWN",
+     "inline_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "attached_policy_arns": [],
+      "inline_policies": [
+       {
+        "document": {
+         "Statement": [
+          {
+           "Action": "*",
+           "Effect": "Allow",
+           "Resource": "*"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "name": "all"
+       }
+      ]
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "aws_managed": "KNOWN",
+     "document": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "aws_managed": false,
+      "document": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Effect": "Allow",
+         "Resource": "arn:aws:s3:::data/*"
+        }
+       ],
+       "Version": "2012-10-17"
+      }
+     },
+     "key": "fixture:aws.iam.policy",
+     "type": "aws.iam.policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "attached_policy_arns": "KNOWN",
+     "inline_policies": "ERROR"
+    },
+    "resource": {
+     "attributes": {
+      "attached_policy_arns": []
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "aws_managed": "KNOWN",
+     "document": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "aws_managed": true,
+      "document": {
+       "Statement": [
+        {
+         "Action": "*",
+         "Effect": "Allow",
+         "Resource": "*"
+        }
+       ],
+       "Version": "2012-10-17"
+      }
+     },
+     "key": "fixture:aws.iam.policy",
+     "type": "aws.iam.policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_01",
+ "policy_id": "IAM-01"
+}

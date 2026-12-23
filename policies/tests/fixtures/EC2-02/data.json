@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "metadata_options.http_endpoint": "KNOWN",
+     "metadata_options.http_tokens": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "metadata_options": {
+       "http_endpoint": "enabled",
+       "http_tokens": "optional"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "metadata_options.http_endpoint": "KNOWN",
+     "metadata_options.http_tokens": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "metadata_options": {
+       "http_endpoint": "enabled",
+       "http_tokens": "required"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "metadata_options.http_endpoint": "KNOWN",
+     "metadata_options.http_tokens": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "metadata_options": {
+       "http_endpoint": "enabled"
+      }
+     },
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.volume",
+     "type": "aws.ec2.volume"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_02",
+ "policy_id": "EC2-02"
+}

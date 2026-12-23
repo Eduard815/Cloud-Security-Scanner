@@ -1,0 +1,60 @@
+{
+ "case_id": "path-004",
+ "description": "The exposed instance's role has no data grants; the sensitive bucket is unreachable.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-web",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-web"
+  },
+  {
+   "key": "iam-role:web",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:web"
+  },
+  {
+   "key": "s3:hr",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:hr",
+   "classification": "sensitive"
+  },
+  {
+   "key": "iam-role:hr-batch",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:hr-batch"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-web",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-web"
+  },
+  {
+   "from_key": "ec2:i-web",
+   "to_key": "iam-role:web",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-web->iam-role:web"
+  },
+  {
+   "from_key": "iam-role:hr-batch",
+   "to_key": "s3:hr",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:hr-batch->s3:hr"
+  }
+ ]
+}

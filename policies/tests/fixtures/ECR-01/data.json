@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "scan_on_push": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "scan_on_push": false
+     },
+     "key": "fixture:aws.ecr.repository",
+     "type": "aws.ecr.repository"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "scan_on_push": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "scan_on_push": true
+     },
+     "key": "fixture:aws.ecr.repository",
+     "type": "aws.ecr.repository"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "scan_on_push": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ecr.repository",
+     "type": "aws.ecr.repository"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.vpc",
+     "type": "aws.ec2.vpc"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ecr.ecr_01",
+ "policy_id": "ECR-01"
+}

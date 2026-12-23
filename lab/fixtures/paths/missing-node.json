@@ -1,0 +1,48 @@
+{
+ "case_id": "path-006",
+ "description": "A relation points to a role that is not in the snapshot (inventory gap); it is not traversed.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "s3:secret",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:secret",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "iam-role:ghost",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->iam-role:ghost"
+  },
+  {
+   "from_key": "iam-role:ghost",
+   "to_key": "s3:secret",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:ghost->s3:secret"
+  }
+ ]
+}

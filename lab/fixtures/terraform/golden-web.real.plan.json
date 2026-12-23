@@ -1,0 +1,3450 @@
+{
+ "applyable": true,
+ "complete": true,
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "expressions": {
+     "region": {
+      "constant_value": "eu-central-1"
+     },
+     "skip_credentials_validation": {
+      "constant_value": true
+     },
+     "skip_metadata_api_check": {
+      "constant_value": true
+     },
+     "skip_requesting_account_id": {
+      "constant_value": true
+     }
+    },
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "name": "aws",
+    "version_constraint": "5.80.0"
+   }
+  },
+  "root_module": {
+   "module_calls": {
+    "database": {
+     "expressions": {
+      "db_password": {
+       "references": [
+        "var.db_password"
+       ]
+      }
+     },
+     "module": {
+      "resources": [
+       {
+        "address": "aws_db_instance.orders",
+        "expressions": {
+         "allocated_storage": {
+          "constant_value": 20
+         },
+         "backup_retention_period": {
+          "constant_value": 1
+         },
+         "deletion_protection": {
+          "constant_value": false
+         },
+         "engine": {
+          "constant_value": "postgres"
+         },
+         "identifier": {
+          "constant_value": "orders-db"
+         },
+         "instance_class": {
+          "constant_value": "db.t4g.micro"
+         },
+         "password": {
+          "references": [
+           "var.db_password"
+          ]
+         },
+         "publicly_accessible": {
+          "constant_value": false
+         },
+         "storage_encrypted": {
+          "constant_value": true
+         },
+         "tags": {
+          "constant_value": {
+           "cspm:classification": "sensitive",
+           "cspm:criticality": "critical",
+           "cspm:visibility": "private",
+           "owner": "data-team"
+          }
+         },
+         "username": {
+          "constant_value": "lab"
+         },
+         "vpc_security_group_ids": {
+          "references": [
+           "aws_security_group.db.id",
+           "aws_security_group.db"
+          ]
+         }
+        },
+        "mode": "managed",
+        "name": "orders",
+        "provider_config_key": "aws",
+        "schema_version": 2,
+        "type": "aws_db_instance"
+       },
+       {
+        "address": "aws_security_group.db",
+        "expressions": {
+         "description": {
+          "constant_value": "db"
+         },
+         "name": {
+          "constant_value": "db"
+         }
+        },
+        "mode": "managed",
+        "name": "db",
+        "provider_config_key": "aws",
+        "schema_version": 1,
+        "type": "aws_security_group"
+       }
+      ],
+      "variables": {
+       "db_password": {
+        "sensitive": true
+       }
+      }
+     },
+     "source": "./modules/database"
+    }
+   },
+   "resources": [
+    {
+     "address": "aws_cloudtrail.org",
+     "expressions": {
+      "enable_log_file_validation": {
+       "constant_value": true
+      },
+      "enable_logging": {
+       "constant_value": true
+      },
+      "is_multi_region_trail": {
+       "constant_value": false
+      },
+      "name": {
+       "constant_value": "org-trail"
+      },
+      "s3_bucket_name": {
+       "constant_value": "cspm-lab-trail"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "security"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "org",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_cloudtrail"
+    },
+    {
+     "address": "aws_ebs_volume.data",
+     "expressions": {
+      "availability_zone": {
+       "constant_value": "eu-central-1a"
+      },
+      "encrypted": {
+       "constant_value": true
+      },
+      "size": {
+       "constant_value": 20
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "web-team"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "data",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_ebs_volume"
+    },
+    {
+     "address": "aws_iam_instance_profile.web",
+     "expressions": {
+      "name": {
+       "constant_value": "web-profile"
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.web.name",
+        "aws_iam_role.web"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "web",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_instance_profile"
+    },
+    {
+     "address": "aws_iam_policy.admin",
+     "expressions": {
+      "name": {
+       "constant_value": "ops-admin"
+      },
+      "policy": {}
+     },
+     "mode": "managed",
+     "name": "admin",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy"
+    },
+    {
+     "address": "aws_iam_role.auditor",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "aws_iam_role.web.arn",
+        "aws_iam_role.web"
+       ]
+      },
+      "name": {
+       "constant_value": "auditor"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "security"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "auditor",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role.ops",
+     "expressions": {
+      "assume_role_policy": {},
+      "name": {
+       "constant_value": "ops"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "ops"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "ops",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role.web",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "data.aws_iam_policy_document.ec2_trust.json",
+        "data.aws_iam_policy_document.ec2_trust"
+       ]
+      },
+      "name": {
+       "constant_value": "web-role"
+      },
+      "path": {
+       "constant_value": "/workload/"
+      }
+     },
+     "mode": "managed",
+     "name": "web",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role_policy.web_read",
+     "expressions": {
+      "name": {
+       "constant_value": "read-customer-data"
+      },
+      "policy": {},
+      "role": {
+       "references": [
+        "aws_iam_role.web.id",
+        "aws_iam_role.web"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "web_read",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy"
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.auditor_s3",
+     "expressions": {
+      "policy_arn": {
+       "constant_value": "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.auditor.name",
+        "aws_iam_role.auditor"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "auditor_s3",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy_attachment"
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.ops_admin",
+     "expressions": {
+      "policy_arn": {
+       "references": [
+        "aws_iam_policy.admin.arn",
+        "aws_iam_policy.admin"
+       ]
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.ops.name",
+        "aws_iam_role.ops"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "ops_admin",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy_attachment"
+    },
+    {
+     "address": "aws_instance.web",
+     "count_expression": {
+      "constant_value": 2
+     },
+     "expressions": {
+      "ami": {
+       "constant_value": "ami-0123456789abcdef0"
+      },
+      "associate_public_ip_address": {
+       "constant_value": true
+      },
+      "iam_instance_profile": {
+       "references": [
+        "aws_iam_instance_profile.web.name",
+        "aws_iam_instance_profile.web"
+       ]
+      },
+      "instance_type": {
+       "constant_value": "t3.micro"
+      },
+      "metadata_options": [
+       {
+        "http_endpoint": {
+         "constant_value": "enabled"
+        },
+        "http_tokens": {
+         "references": [
+          "count.index",
+          "var.http_tokens"
+         ]
+        }
+       }
+      ],
+      "root_block_device": [
+       {
+        "encrypted": {
+         "references": [
+          "count.index"
+         ]
+        },
+        "volume_size": {
+         "constant_value": 8
+        },
+        "volume_type": {
+         "constant_value": "gp3"
+        }
+       }
+      ],
+      "subnet_id": {
+       "references": [
+        "aws_subnet.public.id",
+        "aws_subnet.public"
+       ]
+      },
+      "tags": {
+       "references": [
+        "count.index"
+       ]
+      },
+      "user_data": {
+       "references": [
+        "local.user_data"
+       ]
+      },
+      "vpc_security_group_ids": {
+       "references": [
+        "aws_security_group.web.id",
+        "aws_security_group.web"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "web",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_instance"
+    },
+    {
+     "address": "aws_lambda_function.thumbnailer",
+     "expressions": {
+      "filename": {
+       "constant_value": "thumbnailer.zip"
+      },
+      "function_name": {
+       "constant_value": "thumbnailer"
+      },
+      "handler": {
+       "constant_value": "app.handler"
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.web.arn",
+        "aws_iam_role.web"
+       ]
+      },
+      "runtime": {
+       "constant_value": "python3.12"
+      }
+     },
+     "mode": "managed",
+     "name": "thumbnailer",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_lambda_function"
+    },
+    {
+     "address": "aws_s3_account_public_access_block.this",
+     "expressions": {
+      "block_public_acls": {
+       "constant_value": true
+      },
+      "block_public_policy": {
+       "constant_value": true
+      },
+      "ignore_public_acls": {
+       "constant_value": true
+      },
+      "restrict_public_buckets": {
+       "constant_value": true
+      }
+     },
+     "mode": "managed",
+     "name": "this",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_account_public_access_block"
+    },
+    {
+     "address": "aws_s3_bucket.customer_data",
+     "expressions": {
+      "bucket": {
+       "constant_value": "cspm-lab-customer-data"
+      },
+      "tags": {
+       "constant_value": {
+        "cspm:classification": "sensitive",
+        "cspm:criticality": "critical",
+        "cspm:visibility": "private",
+        "owner": "data-team"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket"
+    },
+    {
+     "address": "aws_s3_bucket.logs",
+     "expressions": {
+      "bucket_prefix": {
+       "constant_value": "cspm-lab-logs-"
+      }
+     },
+     "mode": "managed",
+     "name": "logs",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket"
+    },
+    {
+     "address": "aws_s3_bucket.public_assets",
+     "expressions": {
+      "bucket": {
+       "constant_value": "cspm-lab-public-assets"
+      },
+      "tags": {
+       "constant_value": {
+        "cspm:visibility": "public",
+        "owner": "web-team"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "public_assets",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket"
+    },
+    {
+     "address": "aws_s3_bucket_ownership_controls.customer_data",
+     "expressions": {
+      "bucket": {
+       "references": [
+        "aws_s3_bucket.customer_data.id",
+        "aws_s3_bucket.customer_data"
+       ]
+      },
+      "rule": [
+       {
+        "object_ownership": {
+         "constant_value": "BucketOwnerEnforced"
+        }
+       }
+      ]
+     },
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket_ownership_controls"
+    },
+    {
+     "address": "aws_s3_bucket_policy.public_assets",
+     "expressions": {
+      "bucket": {
+       "references": [
+        "aws_s3_bucket.public_assets.id",
+        "aws_s3_bucket.public_assets"
+       ]
+      },
+      "policy": {}
+     },
+     "mode": "managed",
+     "name": "public_assets",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket_policy"
+    },
+    {
+     "address": "aws_s3_bucket_public_access_block.customer_data",
+     "expressions": {
+      "block_public_acls": {
+       "constant_value": true
+      },
+      "block_public_policy": {
+       "constant_value": false
+      },
+      "bucket": {
+       "references": [
+        "aws_s3_bucket.customer_data.id",
+        "aws_s3_bucket.customer_data"
+       ]
+      },
+      "ignore_public_acls": {
+       "constant_value": true
+      },
+      "restrict_public_buckets": {
+       "constant_value": false
+      }
+     },
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket_public_access_block"
+    },
+    {
+     "address": "aws_s3_bucket_versioning.customer_data",
+     "expressions": {
+      "bucket": {
+       "references": [
+        "aws_s3_bucket.customer_data.id",
+        "aws_s3_bucket.customer_data"
+       ]
+      },
+      "versioning_configuration": [
+       {
+        "status": {
+         "constant_value": "Suspended"
+        }
+       }
+      ]
+     },
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_s3_bucket_versioning"
+    },
+    {
+     "address": "aws_security_group.internal",
+     "expressions": {
+      "description": {
+       "constant_value": "internal"
+      },
+      "name": {
+       "constant_value": "internal"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "net-team"
+       }
+      },
+      "vpc_id": {
+       "references": [
+        "aws_vpc.main.id",
+        "aws_vpc.main"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "internal",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_security_group"
+    },
+    {
+     "address": "aws_security_group.web",
+     "expressions": {
+      "description": {
+       "constant_value": "web tier"
+      },
+      "egress": {
+       "constant_value": [
+        {
+         "cidr_blocks": [
+          "0.0.0.0/0"
+         ],
+         "description": "all outbound",
+         "from_port": 0,
+         "ipv6_cidr_blocks": null,
+         "prefix_list_ids": null,
+         "protocol": "-1",
+         "security_groups": null,
+         "self": null,
+         "to_port": 0
+        }
+       ]
+      },
+      "ingress": {
+       "constant_value": [
+        {
+         "cidr_blocks": [
+          "0.0.0.0/0"
+         ],
+         "description": "https from internet",
+         "from_port": 443,
+         "ipv6_cidr_blocks": null,
+         "prefix_list_ids": null,
+         "protocol": "tcp",
+         "security_groups": null,
+         "self": null,
+         "to_port": 443
+        },
+        {
+         "cidr_blocks": [
+          "0.0.0.0/0"
+         ],
+         "description": null,
+         "from_port": 22,
+         "ipv6_cidr_blocks": null,
+         "prefix_list_ids": null,
+         "protocol": "tcp",
+         "security_groups": null,
+         "self": null,
+         "to_port": 22
+        }
+       ]
+      },
+      "name": {
+       "constant_value": "web"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "web-team"
+       }
+      },
+      "vpc_id": {
+       "references": [
+        "aws_vpc.main.id",
+        "aws_vpc.main"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "web",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_security_group"
+    },
+    {
+     "address": "aws_subnet.public",
+     "expressions": {
+      "cidr_block": {
+       "constant_value": "10.20.1.0/24"
+      },
+      "map_public_ip_on_launch": {
+       "constant_value": true
+      },
+      "vpc_id": {
+       "references": [
+        "aws_vpc.main.id",
+        "aws_vpc.main"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "public",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_subnet"
+    },
+    {
+     "address": "aws_vpc.main",
+     "expressions": {
+      "cidr_block": {
+       "constant_value": "10.20.0.0/16"
+      },
+      "tags": {
+       "constant_value": {
+        "owner": "net-team"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "main",
+     "provider_config_key": "aws",
+     "schema_version": 1,
+     "type": "aws_vpc"
+    },
+    {
+     "address": "aws_vpc_security_group_ingress_rule.internal_https",
+     "expressions": {
+      "cidr_ipv4": {
+       "constant_value": "10.20.0.0/16"
+      },
+      "description": {
+       "constant_value": "https from vpc"
+      },
+      "from_port": {
+       "constant_value": 443
+      },
+      "ip_protocol": {
+       "constant_value": "tcp"
+      },
+      "security_group_id": {
+       "references": [
+        "aws_security_group.internal.id",
+        "aws_security_group.internal"
+       ]
+      },
+      "to_port": {
+       "constant_value": 443
+      }
+     },
+     "mode": "managed",
+     "name": "internal_https",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_vpc_security_group_ingress_rule"
+    },
+    {
+     "address": "data.aws_iam_policy_document.ec2_trust",
+     "expressions": {
+      "statement": [
+       {
+        "actions": {
+         "constant_value": [
+          "sts:AssumeRole"
+         ]
+        },
+        "principals": [
+         {
+          "identifiers": {
+           "constant_value": [
+            "ec2.amazonaws.com"
+           ]
+          },
+          "type": {
+           "constant_value": "Service"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "mode": "data",
+     "name": "ec2_trust",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy_document"
+    }
+   ],
+   "variables": {
+    "db_password": {
+     "sensitive": true
+    },
+    "http_tokens": {
+     "default": "optional"
+    }
+   }
+  }
+ },
+ "errored": false,
+ "format_version": "1.2",
+ "planned_values": {
+  "root_module": {
+   "child_modules": [
+    {
+     "address": "module.database",
+     "resources": [
+      {
+       "address": "module.database.aws_db_instance.orders",
+       "mode": "managed",
+       "name": "orders",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 2,
+       "sensitive_values": {
+        "blue_green_update": [],
+        "listener_endpoint": [],
+        "master_user_secret": [],
+        "password": true,
+        "replicas": [],
+        "restore_to_point_in_time": [],
+        "s3_import": [],
+        "tags": {},
+        "tags_all": {},
+        "vpc_security_group_ids": []
+       },
+       "type": "aws_db_instance",
+       "values": {
+        "allocated_storage": 20,
+        "allow_major_version_upgrade": null,
+        "apply_immediately": false,
+        "auto_minor_version_upgrade": true,
+        "backup_retention_period": 1,
+        "blue_green_update": [],
+        "copy_tags_to_snapshot": false,
+        "custom_iam_instance_profile": null,
+        "customer_owned_ip_enabled": null,
+        "dedicated_log_volume": false,
+        "delete_automated_backups": true,
+        "deletion_protection": false,
+        "domain": null,
+        "domain_auth_secret_arn": null,
+        "domain_dns_ips": null,
+        "domain_iam_role_name": null,
+        "domain_ou": null,
+        "enabled_cloudwatch_logs_exports": null,
+        "engine": "postgres",
+        "final_snapshot_identifier": null,
+        "iam_database_authentication_enabled": null,
+        "identifier": "orders-db",
+        "instance_class": "db.t4g.micro",
+        "manage_master_user_password": null,
+        "max_allocated_storage": null,
+        "monitoring_interval": 0,
+        "password": "cspm-placeholder-for-a-sensitive-input",
+        "performance_insights_enabled": false,
+        "publicly_accessible": false,
+        "replicate_source_db": null,
+        "restore_to_point_in_time": [],
+        "s3_import": [],
+        "skip_final_snapshot": false,
+        "storage_encrypted": true,
+        "tags": {
+         "cspm:classification": "sensitive",
+         "cspm:criticality": "critical",
+         "cspm:visibility": "private",
+         "owner": "data-team"
+        },
+        "tags_all": {
+         "cspm:classification": "sensitive",
+         "cspm:criticality": "critical",
+         "cspm:visibility": "private",
+         "owner": "data-team"
+        },
+        "timeouts": null,
+        "upgrade_storage_config": null,
+        "username": "lab"
+       }
+      },
+      {
+       "address": "module.database.aws_security_group.db",
+       "mode": "managed",
+       "name": "db",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 1,
+       "sensitive_values": {
+        "egress": [],
+        "ingress": [],
+        "tags_all": {}
+       },
+       "type": "aws_security_group",
+       "values": {
+        "description": "db",
+        "name": "db",
+        "revoke_rules_on_delete": false,
+        "tags": null,
+        "timeouts": null
+       }
+      }
+     ]
+    }
+   ],
+   "resources": [
+    {
+     "address": "aws_cloudtrail.org",
+     "mode": "managed",
+     "name": "org",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "advanced_event_selector": [],
+      "event_selector": [],
+      "insight_selector": [],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_cloudtrail",
+     "values": {
+      "advanced_event_selector": [],
+      "cloud_watch_logs_group_arn": null,
+      "cloud_watch_logs_role_arn": null,
+      "enable_log_file_validation": true,
+      "enable_logging": true,
+      "event_selector": [],
+      "include_global_service_events": true,
+      "insight_selector": [],
+      "is_multi_region_trail": false,
+      "is_organization_trail": false,
+      "kms_key_id": null,
+      "name": "org-trail",
+      "s3_bucket_name": "cspm-lab-trail",
+      "s3_key_prefix": null,
+      "sns_topic_name": null,
+      "tags": {
+       "owner": "security"
+      },
+      "tags_all": {
+       "owner": "security"
+      }
+     }
+    },
+    {
+     "address": "aws_ebs_volume.data",
+     "mode": "managed",
+     "name": "data",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_ebs_volume",
+     "values": {
+      "availability_zone": "eu-central-1a",
+      "encrypted": true,
+      "final_snapshot": false,
+      "multi_attach_enabled": null,
+      "outpost_arn": null,
+      "size": 20,
+      "tags": {
+       "owner": "web-team"
+      },
+      "tags_all": {
+       "owner": "web-team"
+      },
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_iam_instance_profile.web",
+     "mode": "managed",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_instance_profile",
+     "values": {
+      "name": "web-profile",
+      "path": "/",
+      "role": "web-role",
+      "tags": null
+     }
+    },
+    {
+     "address": "aws_iam_policy.admin",
+     "mode": "managed",
+     "name": "admin",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_policy",
+     "values": {
+      "description": null,
+      "name": "ops-admin",
+      "path": "/",
+      "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+      "tags": null
+     }
+    },
+    {
+     "address": "aws_iam_role.auditor",
+     "mode": "managed",
+     "name": "auditor",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "auditor",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": {
+       "owner": "security"
+      },
+      "tags_all": {
+       "owner": "security"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role.ops",
+     "mode": "managed",
+     "name": "ops",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::999988887777:root\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "ops",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": {
+       "owner": "ops"
+      },
+      "tags_all": {
+       "owner": "ops"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role.web",
+     "mode": "managed",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "web-role",
+      "path": "/workload/",
+      "permissions_boundary": null,
+      "tags": null
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.web_read",
+     "mode": "managed",
+     "name": "web_read",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy",
+     "values": {
+      "name": "read-customer-data",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::cspm-lab-customer-data/*\"}]}"
+     }
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.auditor_s3",
+     "mode": "managed",
+     "name": "auditor_s3",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy_attachment",
+     "values": {
+      "policy_arn": "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess",
+      "role": "auditor"
+     }
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.ops_admin",
+     "mode": "managed",
+     "name": "ops_admin",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy_attachment",
+     "values": {
+      "role": "ops"
+     }
+    },
+    {
+     "address": "aws_instance.web[0]",
+     "index": 0,
+     "mode": "managed",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "capacity_reservation_specification": [],
+      "cpu_options": [],
+      "credit_specification": [],
+      "ebs_block_device": [],
+      "enclave_options": [],
+      "ephemeral_block_device": [],
+      "instance_market_options": [],
+      "ipv6_addresses": [],
+      "launch_template": [],
+      "maintenance_options": [],
+      "metadata_options": [
+       {}
+      ],
+      "network_interface": [],
+      "private_dns_name_options": [],
+      "root_block_device": [
+       {
+        "tags_all": {}
+       }
+      ],
+      "secondary_private_ips": [],
+      "security_groups": [],
+      "tags": {},
+      "tags_all": {},
+      "vpc_security_group_ids": []
+     },
+     "type": "aws_instance",
+     "values": {
+      "ami": "ami-0123456789abcdef0",
+      "associate_public_ip_address": true,
+      "credit_specification": [],
+      "get_password_data": false,
+      "hibernation": null,
+      "iam_instance_profile": "web-profile",
+      "instance_type": "t3.micro",
+      "launch_template": [],
+      "metadata_options": [
+       {
+        "http_endpoint": "enabled",
+        "http_protocol_ipv6": "disabled",
+        "http_tokens": "optional"
+       }
+      ],
+      "root_block_device": [
+       {
+        "delete_on_termination": true,
+        "encrypted": false,
+        "tags": null,
+        "volume_size": 8,
+        "volume_type": "gp3"
+       }
+      ],
+      "source_dest_check": true,
+      "tags": {
+       "Name": "web-1",
+       "owner": "web-team"
+      },
+      "tags_all": {
+       "Name": "web-1",
+       "owner": "web-team"
+      },
+      "timeouts": null,
+      "user_data": "66e8767047b399404f2c4f61c5b7d1dd871839c6",
+      "user_data_replace_on_change": false,
+      "volume_tags": null
+     }
+    },
+    {
+     "address": "aws_instance.web[1]",
+     "index": 1,
+     "mode": "managed",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "capacity_reservation_specification": [],
+      "cpu_options": [],
+      "credit_specification": [],
+      "ebs_block_device": [],
+      "enclave_options": [],
+      "ephemeral_block_device": [],
+      "instance_market_options": [],
+      "ipv6_addresses": [],
+      "launch_template": [],
+      "maintenance_options": [],
+      "metadata_options": [
+       {}
+      ],
+      "network_interface": [],
+      "private_dns_name_options": [],
+      "root_block_device": [
+       {
+        "tags_all": {}
+       }
+      ],
+      "secondary_private_ips": [],
+      "security_groups": [],
+      "tags": {},
+      "tags_all": {},
+      "vpc_security_group_ids": []
+     },
+     "type": "aws_instance",
+     "values": {
+      "ami": "ami-0123456789abcdef0",
+      "associate_public_ip_address": true,
+      "credit_specification": [],
+      "get_password_data": false,
+      "hibernation": null,
+      "iam_instance_profile": "web-profile",
+      "instance_type": "t3.micro",
+      "launch_template": [],
+      "metadata_options": [
+       {
+        "http_endpoint": "enabled",
+        "http_protocol_ipv6": "disabled",
+        "http_tokens": "required"
+       }
+      ],
+      "root_block_device": [
+       {
+        "delete_on_termination": true,
+        "encrypted": true,
+        "tags": null,
+        "volume_size": 8,
+        "volume_type": "gp3"
+       }
+      ],
+      "source_dest_check": true,
+      "tags": {
+       "Name": "web-2",
+       "owner": "web-team"
+      },
+      "tags_all": {
+       "Name": "web-2",
+       "owner": "web-team"
+      },
+      "timeouts": null,
+      "user_data": "66e8767047b399404f2c4f61c5b7d1dd871839c6",
+      "user_data_replace_on_change": false,
+      "volume_tags": null
+     }
+    },
+    {
+     "address": "aws_lambda_function.thumbnailer",
+     "mode": "managed",
+     "name": "thumbnailer",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "architectures": [],
+      "dead_letter_config": [],
+      "environment": [],
+      "ephemeral_storage": [],
+      "file_system_config": [],
+      "image_config": [],
+      "logging_config": [],
+      "snap_start": [],
+      "tags_all": {},
+      "tracing_config": [],
+      "vpc_config": []
+     },
+     "type": "aws_lambda_function",
+     "values": {
+      "code_signing_config_arn": null,
+      "dead_letter_config": [],
+      "description": null,
+      "environment": [],
+      "file_system_config": [],
+      "filename": "thumbnailer.zip",
+      "function_name": "thumbnailer",
+      "handler": "app.handler",
+      "image_config": [],
+      "image_uri": null,
+      "kms_key_arn": null,
+      "layers": null,
+      "memory_size": 128,
+      "package_type": "Zip",
+      "publish": false,
+      "replace_security_groups_on_destroy": null,
+      "replacement_security_group_ids": null,
+      "reserved_concurrent_executions": -1,
+      "runtime": "python3.12",
+      "s3_bucket": null,
+      "s3_key": null,
+      "s3_object_version": null,
+      "skip_destroy": false,
+      "snap_start": [],
+      "tags": null,
+      "timeout": 3,
+      "timeouts": null,
+      "vpc_config": []
+     }
+    },
+    {
+     "address": "aws_s3_account_public_access_block.this",
+     "mode": "managed",
+     "name": "this",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_s3_account_public_access_block",
+     "values": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     }
+    },
+    {
+     "address": "aws_s3_bucket.customer_data",
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "cors_rule": [],
+      "grant": [],
+      "lifecycle_rule": [],
+      "logging": [],
+      "object_lock_configuration": [],
+      "replication_configuration": [],
+      "server_side_encryption_configuration": [],
+      "tags": {},
+      "tags_all": {},
+      "versioning": [],
+      "website": []
+     },
+     "type": "aws_s3_bucket",
+     "values": {
+      "bucket": "cspm-lab-customer-data",
+      "force_destroy": false,
+      "tags": {
+       "cspm:classification": "sensitive",
+       "cspm:criticality": "critical",
+       "cspm:visibility": "private",
+       "owner": "data-team"
+      },
+      "tags_all": {
+       "cspm:classification": "sensitive",
+       "cspm:criticality": "critical",
+       "cspm:visibility": "private",
+       "owner": "data-team"
+      },
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_s3_bucket.logs",
+     "mode": "managed",
+     "name": "logs",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "cors_rule": [],
+      "grant": [],
+      "lifecycle_rule": [],
+      "logging": [],
+      "object_lock_configuration": [],
+      "replication_configuration": [],
+      "server_side_encryption_configuration": [],
+      "tags_all": {},
+      "versioning": [],
+      "website": []
+     },
+     "type": "aws_s3_bucket",
+     "values": {
+      "bucket_prefix": "cspm-lab-logs-",
+      "force_destroy": false,
+      "tags": null,
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_s3_bucket.public_assets",
+     "mode": "managed",
+     "name": "public_assets",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "cors_rule": [],
+      "grant": [],
+      "lifecycle_rule": [],
+      "logging": [],
+      "object_lock_configuration": [],
+      "replication_configuration": [],
+      "server_side_encryption_configuration": [],
+      "tags": {},
+      "tags_all": {},
+      "versioning": [],
+      "website": []
+     },
+     "type": "aws_s3_bucket",
+     "values": {
+      "bucket": "cspm-lab-public-assets",
+      "force_destroy": false,
+      "tags": {
+       "cspm:visibility": "public",
+       "owner": "web-team"
+      },
+      "tags_all": {
+       "cspm:visibility": "public",
+       "owner": "web-team"
+      },
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_s3_bucket_ownership_controls.customer_data",
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "rule": [
+       {}
+      ]
+     },
+     "type": "aws_s3_bucket_ownership_controls",
+     "values": {
+      "rule": [
+       {
+        "object_ownership": "BucketOwnerEnforced"
+       }
+      ]
+     }
+    },
+    {
+     "address": "aws_s3_bucket_policy.public_assets",
+     "mode": "managed",
+     "name": "public_assets",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_s3_bucket_policy",
+     "values": {
+      "policy": "{\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"arn:aws:s3:::cspm-lab-public-assets/*\",\"Sid\":\"PublicRead\"}],\"Version\":\"2012-10-17\"}"
+     }
+    },
+    {
+     "address": "aws_s3_bucket_public_access_block.customer_data",
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_s3_bucket_public_access_block",
+     "values": {
+      "block_public_acls": true,
+      "block_public_policy": false,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": false
+     }
+    },
+    {
+     "address": "aws_s3_bucket_versioning.customer_data",
+     "mode": "managed",
+     "name": "customer_data",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "versioning_configuration": [
+       {}
+      ]
+     },
+     "type": "aws_s3_bucket_versioning",
+     "values": {
+      "expected_bucket_owner": null,
+      "mfa": null,
+      "versioning_configuration": [
+       {
+        "status": "Suspended"
+       }
+      ]
+     }
+    },
+    {
+     "address": "aws_security_group.internal",
+     "mode": "managed",
+     "name": "internal",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "egress": [],
+      "ingress": [],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_security_group",
+     "values": {
+      "description": "internal",
+      "name": "internal",
+      "revoke_rules_on_delete": false,
+      "tags": {
+       "owner": "net-team"
+      },
+      "tags_all": {
+       "owner": "net-team"
+      },
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_security_group.web",
+     "mode": "managed",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "egress": [
+       {
+        "cidr_blocks": [
+         false
+        ],
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "security_groups": []
+       }
+      ],
+      "ingress": [
+       {
+        "cidr_blocks": [
+         false
+        ],
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "security_groups": []
+       },
+       {
+        "cidr_blocks": [
+         false
+        ],
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "security_groups": []
+       }
+      ],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_security_group",
+     "values": {
+      "description": "web tier",
+      "egress": [
+       {
+        "cidr_blocks": [
+         "0.0.0.0/0"
+        ],
+        "description": "all outbound",
+        "from_port": 0,
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "protocol": "-1",
+        "security_groups": [],
+        "self": false,
+        "to_port": 0
+       }
+      ],
+      "ingress": [
+       {
+        "cidr_blocks": [
+         "0.0.0.0/0"
+        ],
+        "description": "",
+        "from_port": 22,
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "protocol": "tcp",
+        "security_groups": [],
+        "self": false,
+        "to_port": 22
+       },
+       {
+        "cidr_blocks": [
+         "0.0.0.0/0"
+        ],
+        "description": "https from internet",
+        "from_port": 443,
+        "ipv6_cidr_blocks": [],
+        "prefix_list_ids": [],
+        "protocol": "tcp",
+        "security_groups": [],
+        "self": false,
+        "to_port": 443
+       }
+      ],
+      "name": "web",
+      "revoke_rules_on_delete": false,
+      "tags": {
+       "owner": "web-team"
+      },
+      "tags_all": {
+       "owner": "web-team"
+      },
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_subnet.public",
+     "mode": "managed",
+     "name": "public",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_subnet",
+     "values": {
+      "assign_ipv6_address_on_creation": false,
+      "cidr_block": "10.20.1.0/24",
+      "customer_owned_ipv4_pool": null,
+      "enable_dns64": false,
+      "enable_lni_at_device_index": null,
+      "enable_resource_name_dns_a_record_on_launch": false,
+      "enable_resource_name_dns_aaaa_record_on_launch": false,
+      "ipv6_cidr_block": null,
+      "ipv6_native": false,
+      "map_customer_owned_ip_on_launch": null,
+      "map_public_ip_on_launch": true,
+      "outpost_arn": null,
+      "tags": null,
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_vpc.main",
+     "mode": "managed",
+     "name": "main",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "sensitive_values": {
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_vpc",
+     "values": {
+      "assign_generated_ipv6_cidr_block": null,
+      "cidr_block": "10.20.0.0/16",
+      "enable_dns_support": true,
+      "instance_tenancy": "default",
+      "ipv4_ipam_pool_id": null,
+      "ipv4_netmask_length": null,
+      "ipv6_ipam_pool_id": null,
+      "ipv6_netmask_length": null,
+      "tags": {
+       "owner": "net-team"
+      },
+      "tags_all": {
+       "owner": "net-team"
+      }
+     }
+    },
+    {
+     "address": "aws_vpc_security_group_ingress_rule.internal_https",
+     "mode": "managed",
+     "name": "internal_https",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_vpc_security_group_ingress_rule",
+     "values": {
+      "cidr_ipv4": "10.20.0.0/16",
+      "cidr_ipv6": null,
+      "description": "https from vpc",
+      "from_port": 443,
+      "ip_protocol": "tcp",
+      "prefix_list_id": null,
+      "referenced_security_group_id": null,
+      "tags": null,
+      "tags_all": {},
+      "to_port": 443
+     }
+    }
+   ]
+  }
+ },
+ "prior_state": {
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "values": {
+   "root_module": {
+    "resources": [
+     {
+      "address": "data.aws_iam_policy_document.ec2_trust",
+      "mode": "data",
+      "name": "ec2_trust",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "schema_version": 0,
+      "sensitive_values": {
+       "statement": [
+        {
+         "actions": [
+          false
+         ],
+         "condition": [],
+         "not_actions": [],
+         "not_principals": [],
+         "not_resources": [],
+         "principals": [
+          {
+           "identifiers": [
+            false
+           ]
+          }
+         ],
+         "resources": []
+        }
+       ]
+      },
+      "type": "aws_iam_policy_document",
+      "values": {
+       "id": "2851119427",
+       "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"ec2.amazonaws.com\"\n      }\n    }\n  ]\n}",
+       "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRole\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}]}",
+       "override_json": null,
+       "override_policy_documents": null,
+       "policy_id": null,
+       "source_json": null,
+       "source_policy_documents": null,
+       "statement": [
+        {
+         "actions": [
+          "sts:AssumeRole"
+         ],
+         "condition": [],
+         "effect": "Allow",
+         "not_actions": [],
+         "not_principals": [],
+         "not_resources": [],
+         "principals": [
+          {
+           "identifiers": [
+            "ec2.amazonaws.com"
+           ],
+           "type": "Service"
+          }
+         ],
+         "resources": [],
+         "sid": ""
+        }
+       ],
+       "version": "2012-10-17"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_policy.admin"
+  },
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_role.web"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_iam_role.web"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_s3_bucket.customer_data"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_s3_bucket.public_assets"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_security_group.internal"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_security_group.web"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_subnet.public"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_vpc.main"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "module.database.aws_security_group.db"
+  },
+  {
+   "attribute": [
+    "json"
+   ],
+   "resource": "data.aws_iam_policy_document.ec2_trust"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_instance_profile.web"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_role.auditor"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_role.ops"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_role.web"
+  }
+ ],
+ "resource_changes": [
+  {
+   "address": "aws_cloudtrail.org",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "advanced_event_selector": [],
+     "cloud_watch_logs_group_arn": null,
+     "cloud_watch_logs_role_arn": null,
+     "enable_log_file_validation": true,
+     "enable_logging": true,
+     "event_selector": [],
+     "include_global_service_events": true,
+     "insight_selector": [],
+     "is_multi_region_trail": false,
+     "is_organization_trail": false,
+     "kms_key_id": null,
+     "name": "org-trail",
+     "s3_bucket_name": "cspm-lab-trail",
+     "s3_key_prefix": null,
+     "sns_topic_name": null,
+     "tags": {
+      "owner": "security"
+     },
+     "tags_all": {
+      "owner": "security"
+     }
+    },
+    "after_sensitive": {
+     "advanced_event_selector": [],
+     "event_selector": [],
+     "insight_selector": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "advanced_event_selector": [],
+     "arn": true,
+     "event_selector": [],
+     "home_region": true,
+     "id": true,
+     "insight_selector": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "org",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_cloudtrail"
+  },
+  {
+   "address": "aws_ebs_volume.data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "availability_zone": "eu-central-1a",
+     "encrypted": true,
+     "final_snapshot": false,
+     "multi_attach_enabled": null,
+     "outpost_arn": null,
+     "size": 20,
+     "tags": {
+      "owner": "web-team"
+     },
+     "tags_all": {
+      "owner": "web-team"
+     },
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "iops": true,
+     "kms_key_id": true,
+     "snapshot_id": true,
+     "tags": {},
+     "tags_all": {},
+     "throughput": true,
+     "type": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "data",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_ebs_volume"
+  },
+  {
+   "address": "aws_iam_instance_profile.web",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "web-profile",
+     "path": "/",
+     "role": "web-role",
+     "tags": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "name_prefix": true,
+     "tags_all": true,
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_instance_profile"
+  },
+  {
+   "address": "aws_iam_policy.admin",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": null,
+     "name": "ops-admin",
+     "path": "/",
+     "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+     "tags": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "attachment_count": true,
+     "id": true,
+     "name_prefix": true,
+     "policy_id": true,
+     "tags_all": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "admin",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_policy"
+  },
+  {
+   "address": "aws_iam_role.auditor",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "auditor",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "owner": "security"
+     },
+     "tags_all": {
+      "owner": "security"
+     }
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "assume_role_policy": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags": {},
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "auditor",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::999988887777:root\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "ops",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "owner": "ops"
+     },
+     "tags_all": {
+      "owner": "ops"
+     }
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags": {},
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "ops",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role.web",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "web-role",
+     "path": "/workload/",
+     "permissions_boundary": null,
+     "tags": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": true,
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role_policy.web_read",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "read-customer-data",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::cspm-lab-customer-data/*\"}]}"
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "role": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "web_read",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy"
+  },
+  {
+   "address": "aws_iam_role_policy_attachment.auditor_s3",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "policy_arn": "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess",
+     "role": "auditor"
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "auditor_s3",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy_attachment"
+  },
+  {
+   "address": "aws_iam_role_policy_attachment.ops_admin",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "role": "ops"
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "policy_arn": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "ops_admin",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy_attachment"
+  },
+  {
+   "address": "aws_instance.web[0]",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "ami": "ami-0123456789abcdef0",
+     "associate_public_ip_address": true,
+     "credit_specification": [],
+     "get_password_data": false,
+     "hibernation": null,
+     "iam_instance_profile": "web-profile",
+     "instance_type": "t3.micro",
+     "launch_template": [],
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_tokens": "optional"
+      }
+     ],
+     "root_block_device": [
+      {
+       "delete_on_termination": true,
+       "encrypted": false,
+       "tags": null,
+       "volume_size": 8,
+       "volume_type": "gp3"
+      }
+     ],
+     "source_dest_check": true,
+     "tags": {
+      "Name": "web-1",
+      "owner": "web-team"
+     },
+     "tags_all": {
+      "Name": "web-1",
+      "owner": "web-team"
+     },
+     "timeouts": null,
+     "user_data": "66e8767047b399404f2c4f61c5b7d1dd871839c6",
+     "user_data_replace_on_change": false,
+     "volume_tags": null
+    },
+    "after_sensitive": {
+     "capacity_reservation_specification": [],
+     "cpu_options": [],
+     "credit_specification": [],
+     "ebs_block_device": [],
+     "enclave_options": [],
+     "ephemeral_block_device": [],
+     "instance_market_options": [],
+     "ipv6_addresses": [],
+     "launch_template": [],
+     "maintenance_options": [],
+     "metadata_options": [
+      {}
+     ],
+     "network_interface": [],
+     "private_dns_name_options": [],
+     "root_block_device": [
+      {
+       "tags_all": {}
+      }
+     ],
+     "secondary_private_ips": [],
+     "security_groups": [],
+     "tags": {},
+     "tags_all": {},
+     "vpc_security_group_ids": []
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone": true,
+     "capacity_reservation_specification": true,
+     "cpu_core_count": true,
+     "cpu_options": true,
+     "cpu_threads_per_core": true,
+     "credit_specification": [],
+     "disable_api_stop": true,
+     "disable_api_termination": true,
+     "ebs_block_device": true,
+     "ebs_optimized": true,
+     "enclave_options": true,
+     "ephemeral_block_device": true,
+     "host_id": true,
+     "host_resource_group_arn": true,
+     "id": true,
+     "instance_initiated_shutdown_behavior": true,
+     "instance_lifecycle": true,
+     "instance_market_options": true,
+     "instance_state": true,
+     "ipv6_address_count": true,
+     "ipv6_addresses": true,
+     "key_name": true,
+     "launch_template": [],
+     "maintenance_options": true,
+     "metadata_options": [
+      {
+       "http_put_response_hop_limit": true,
+       "instance_metadata_tags": true
+      }
+     ],
+     "monitoring": true,
+     "network_interface": true,
+     "outpost_arn": true,
+     "password_data": true,
+     "placement_group": true,
+     "placement_partition_number": true,
+     "primary_network_interface_id": true,
+     "private_dns": true,
+     "private_dns_name_options": true,
+     "private_ip": true,
+     "public_dns": true,
+     "public_ip": true,
+     "root_block_device": [
+      {
+       "device_name": true,
+       "iops": true,
+       "kms_key_id": true,
+       "tags_all": true,
+       "throughput": true,
+       "volume_id": true
+      }
+     ],
+     "secondary_private_ips": true,
+     "security_groups": true,
+     "spot_instance_request_id": true,
+     "subnet_id": true,
+     "tags": {},
+     "tags_all": {},
+     "tenancy": true,
+     "user_data_base64": true,
+     "vpc_security_group_ids": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "index": 0,
+   "mode": "managed",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_instance"
+  },
+  {
+   "address": "aws_instance.web[1]",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "ami": "ami-0123456789abcdef0",
+     "associate_public_ip_address": true,
+     "credit_specification": [],
+     "get_password_data": false,
+     "hibernation": null,
+     "iam_instance_profile": "web-profile",
+     "instance_type": "t3.micro",
+     "launch_template": [],
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_tokens": "required"
+      }
+     ],
+     "root_block_device": [
+      {
+       "delete_on_termination": true,
+       "encrypted": true,
+       "tags": null,
+       "volume_size": 8,
+       "volume_type": "gp3"
+      }
+     ],
+     "source_dest_check": true,
+     "tags": {
+      "Name": "web-2",
+      "owner": "web-team"
+     },
+     "tags_all": {
+      "Name": "web-2",
+      "owner": "web-team"
+     },
+     "timeouts": null,
+     "user_data": "66e8767047b399404f2c4f61c5b7d1dd871839c6",
+     "user_data_replace_on_change": false,
+     "volume_tags": null
+    },
+    "after_sensitive": {
+     "capacity_reservation_specification": [],
+     "cpu_options": [],
+     "credit_specification": [],
+     "ebs_block_device": [],
+     "enclave_options": [],
+     "ephemeral_block_device": [],
+     "instance_market_options": [],
+     "ipv6_addresses": [],
+     "launch_template": [],
+     "maintenance_options": [],
+     "metadata_options": [
+      {}
+     ],
+     "network_interface": [],
+     "private_dns_name_options": [],
+     "root_block_device": [
+      {
+       "tags_all": {}
+      }
+     ],
+     "secondary_private_ips": [],
+     "security_groups": [],
+     "tags": {},
+     "tags_all": {},
+     "vpc_security_group_ids": []
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone": true,
+     "capacity_reservation_specification": true,
+     "cpu_core_count": true,
+     "cpu_options": true,
+     "cpu_threads_per_core": true,
+     "credit_specification": [],
+     "disable_api_stop": true,
+     "disable_api_termination": true,
+     "ebs_block_device": true,
+     "ebs_optimized": true,
+     "enclave_options": true,
+     "ephemeral_block_device": true,
+     "host_id": true,
+     "host_resource_group_arn": true,
+     "id": true,
+     "instance_initiated_shutdown_behavior": true,
+     "instance_lifecycle": true,
+     "instance_market_options": true,
+     "instance_state": true,
+     "ipv6_address_count": true,
+     "ipv6_addresses": true,
+     "key_name": true,
+     "launch_template": [],
+     "maintenance_options": true,
+     "metadata_options": [
+      {
+       "http_put_response_hop_limit": true,
+       "instance_metadata_tags": true
+      }
+     ],
+     "monitoring": true,
+     "network_interface": true,
+     "outpost_arn": true,
+     "password_data": true,
+     "placement_group": true,
+     "placement_partition_number": true,
+     "primary_network_interface_id": true,
+     "private_dns": true,
+     "private_dns_name_options": true,
+     "private_ip": true,
+     "public_dns": true,
+     "public_ip": true,
+     "root_block_device": [
+      {
+       "device_name": true,
+       "iops": true,
+       "kms_key_id": true,
+       "tags_all": true,
+       "throughput": true,
+       "volume_id": true
+      }
+     ],
+     "secondary_private_ips": true,
+     "security_groups": true,
+     "spot_instance_request_id": true,
+     "subnet_id": true,
+     "tags": {},
+     "tags_all": {},
+     "tenancy": true,
+     "user_data_base64": true,
+     "vpc_security_group_ids": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "index": 1,
+   "mode": "managed",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_instance"
+  },
+  {
+   "address": "aws_lambda_function.thumbnailer",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "code_signing_config_arn": null,
+     "dead_letter_config": [],
+     "description": null,
+     "environment": [],
+     "file_system_config": [],
+     "filename": "thumbnailer.zip",
+     "function_name": "thumbnailer",
+     "handler": "app.handler",
+     "image_config": [],
+     "image_uri": null,
+     "kms_key_arn": null,
+     "layers": null,
+     "memory_size": 128,
+     "package_type": "Zip",
+     "publish": false,
+     "replace_security_groups_on_destroy": null,
+     "replacement_security_group_ids": null,
+     "reserved_concurrent_executions": -1,
+     "runtime": "python3.12",
+     "s3_bucket": null,
+     "s3_key": null,
+     "s3_object_version": null,
+     "skip_destroy": false,
+     "snap_start": [],
+     "tags": null,
+     "timeout": 3,
+     "timeouts": null,
+     "vpc_config": []
+    },
+    "after_sensitive": {
+     "architectures": [],
+     "dead_letter_config": [],
+     "environment": [],
+     "ephemeral_storage": [],
+     "file_system_config": [],
+     "image_config": [],
+     "logging_config": [],
+     "snap_start": [],
+     "tags_all": {},
+     "tracing_config": [],
+     "vpc_config": []
+    },
+    "after_unknown": {
+     "architectures": true,
+     "arn": true,
+     "code_sha256": true,
+     "dead_letter_config": [],
+     "environment": [],
+     "ephemeral_storage": true,
+     "file_system_config": [],
+     "id": true,
+     "image_config": [],
+     "invoke_arn": true,
+     "last_modified": true,
+     "logging_config": true,
+     "qualified_arn": true,
+     "qualified_invoke_arn": true,
+     "role": true,
+     "signing_job_arn": true,
+     "signing_profile_version_arn": true,
+     "snap_start": [],
+     "source_code_hash": true,
+     "source_code_size": true,
+     "tags_all": true,
+     "tracing_config": true,
+     "version": true,
+     "vpc_config": []
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "thumbnailer",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_lambda_function"
+  },
+  {
+   "address": "aws_s3_account_public_access_block.this",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "block_public_acls": true,
+     "block_public_policy": true,
+     "ignore_public_acls": true,
+     "restrict_public_buckets": true
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "account_id": true,
+     "id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "this",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_account_public_access_block"
+  },
+  {
+   "address": "aws_s3_bucket.customer_data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "bucket": "cspm-lab-customer-data",
+     "force_destroy": false,
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "tags_all": {
+      "cspm:classification": "sensitive",
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "cors_rule": [],
+     "grant": [],
+     "lifecycle_rule": [],
+     "logging": [],
+     "object_lock_configuration": [],
+     "replication_configuration": [],
+     "server_side_encryption_configuration": [],
+     "tags": {},
+     "tags_all": {},
+     "versioning": [],
+     "website": []
+    },
+    "after_unknown": {
+     "acceleration_status": true,
+     "acl": true,
+     "arn": true,
+     "bucket_domain_name": true,
+     "bucket_prefix": true,
+     "bucket_regional_domain_name": true,
+     "cors_rule": true,
+     "grant": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "lifecycle_rule": true,
+     "logging": true,
+     "object_lock_configuration": true,
+     "object_lock_enabled": true,
+     "policy": true,
+     "region": true,
+     "replication_configuration": true,
+     "request_payer": true,
+     "server_side_encryption_configuration": true,
+     "tags": {},
+     "tags_all": {},
+     "versioning": true,
+     "website": true,
+     "website_domain": true,
+     "website_endpoint": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "customer_data",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket"
+  },
+  {
+   "address": "aws_s3_bucket.logs",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "bucket_prefix": "cspm-lab-logs-",
+     "force_destroy": false,
+     "tags": null,
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "cors_rule": [],
+     "grant": [],
+     "lifecycle_rule": [],
+     "logging": [],
+     "object_lock_configuration": [],
+     "replication_configuration": [],
+     "server_side_encryption_configuration": [],
+     "tags_all": {},
+     "versioning": [],
+     "website": []
+    },
+    "after_unknown": {
+     "acceleration_status": true,
+     "acl": true,
+     "arn": true,
+     "bucket": true,
+     "bucket_domain_name": true,
+     "bucket_regional_domain_name": true,
+     "cors_rule": true,
+     "grant": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "lifecycle_rule": true,
+     "logging": true,
+     "object_lock_configuration": true,
+     "object_lock_enabled": true,
+     "policy": true,
+     "region": true,
+     "replication_configuration": true,
+     "request_payer": true,
+     "server_side_encryption_configuration": true,
+     "tags_all": true,
+     "versioning": true,
+     "website": true,
+     "website_domain": true,
+     "website_endpoint": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket"
+  },
+  {
+   "address": "aws_s3_bucket.public_assets",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "bucket": "cspm-lab-public-assets",
+     "force_destroy": false,
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "tags_all": {
+      "cspm:visibility": "public",
+      "owner": "web-team"
+     },
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "cors_rule": [],
+     "grant": [],
+     "lifecycle_rule": [],
+     "logging": [],
+     "object_lock_configuration": [],
+     "replication_configuration": [],
+     "server_side_encryption_configuration": [],
+     "tags": {},
+     "tags_all": {},
+     "versioning": [],
+     "website": []
+    },
+    "after_unknown": {
+     "acceleration_status": true,
+     "acl": true,
+     "arn": true,
+     "bucket_domain_name": true,
+     "bucket_prefix": true,
+     "bucket_regional_domain_name": true,
+     "cors_rule": true,
+     "grant": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "lifecycle_rule": true,
+     "logging": true,
+     "object_lock_configuration": true,
+     "object_lock_enabled": true,
+     "policy": true,
+     "region": true,
+     "replication_configuration": true,
+     "request_payer": true,
+     "server_side_encryption_configuration": true,
+     "tags": {},
+     "tags_all": {},
+     "versioning": true,
+     "website": true,
+     "website_domain": true,
+     "website_endpoint": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "public_assets",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket"
+  },
+  {
+   "address": "aws_s3_bucket_ownership_controls.customer_data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "rule": [
+      {
+       "object_ownership": "BucketOwnerEnforced"
+      }
+     ]
+    },
+    "after_sensitive": {
+     "rule": [
+      {}
+     ]
+    },
+    "after_unknown": {
+     "bucket": true,
+     "id": true,
+     "rule": [
+      {}
+     ]
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "customer_data",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket_ownership_controls"
+  },
+  {
+   "address": "aws_s3_bucket_policy.public_assets",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "policy": "{\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"arn:aws:s3:::cspm-lab-public-assets/*\",\"Sid\":\"PublicRead\"}],\"Version\":\"2012-10-17\"}"
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "bucket": true,
+     "id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "public_assets",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket_policy"
+  },
+  {
+   "address": "aws_s3_bucket_public_access_block.customer_data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "block_public_acls": true,
+     "block_public_policy": false,
+     "ignore_public_acls": true,
+     "restrict_public_buckets": false
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "bucket": true,
+     "id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "customer_data",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket_public_access_block"
+  },
+  {
+   "address": "aws_s3_bucket_versioning.customer_data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "expected_bucket_owner": null,
+     "mfa": null,
+     "versioning_configuration": [
+      {
+       "status": "Suspended"
+      }
+     ]
+    },
+    "after_sensitive": {
+     "versioning_configuration": [
+      {}
+     ]
+    },
+    "after_unknown": {
+     "bucket": true,
+     "id": true,
+     "versioning_configuration": [
+      {
+       "mfa_delete": true
+      }
+     ]
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "customer_data",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_s3_bucket_versioning"
+  },
+  {
+   "address": "aws_security_group.internal",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": "internal",
+     "name": "internal",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "owner": "net-team"
+     },
+     "tags_all": {
+      "owner": "net-team"
+     },
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "internal",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_security_group"
+  },
+  {
+   "address": "aws_security_group.web",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": "web tier",
+     "egress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "all outbound",
+       "from_port": 0,
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "protocol": "-1",
+       "security_groups": [],
+       "self": false,
+       "to_port": 0
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "",
+       "from_port": 22,
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 22
+      },
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "https from internet",
+       "from_port": 443,
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 443
+      }
+     ],
+     "name": "web",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "owner": "web-team"
+     },
+     "tags_all": {
+      "owner": "web-team"
+     },
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "egress": [
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      },
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      }
+     ],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": [
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      }
+     ],
+     "id": true,
+     "ingress": [
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      },
+      {
+       "cidr_blocks": [
+        false
+       ],
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "security_groups": []
+      }
+     ],
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_security_group"
+  },
+  {
+   "address": "aws_subnet.public",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "cidr_block": "10.20.1.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv6_cidr_block": null,
+     "ipv6_native": false,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": true,
+     "outpost_arn": null,
+     "tags": null,
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block_association_id": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags_all": true,
+     "vpc_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "public",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_subnet"
+  },
+  {
+   "address": "aws_vpc.main",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assign_generated_ipv6_cidr_block": null,
+     "cidr_block": "10.20.0.0/16",
+     "enable_dns_support": true,
+     "instance_tenancy": "default",
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_netmask_length": null,
+     "tags": {
+      "owner": "net-team"
+     },
+     "tags_all": {
+      "owner": "net-team"
+     }
+    },
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "default_network_acl_id": true,
+     "default_route_table_id": true,
+     "default_security_group_id": true,
+     "dhcp_options_id": true,
+     "enable_dns_hostnames": true,
+     "enable_network_address_usage_metrics": true,
+     "id": true,
+     "ipv6_association_id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_network_border_group": true,
+     "main_route_table_id": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_vpc"
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.internal_https",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "cidr_ipv4": "10.20.0.0/16",
+     "cidr_ipv6": null,
+     "description": "https from vpc",
+     "from_port": 443,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "referenced_security_group_id": null,
+     "tags": null,
+     "tags_all": {},
+     "to_port": 443
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "internal_https",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_vpc_security_group_ingress_rule"
+  },
+  {
+   "address": "module.database.aws_db_instance.orders",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "allocated_storage": 20,
+     "allow_major_version_upgrade": null,
+     "apply_immediately": false,
+     "auto_minor_version_upgrade": true,
+     "backup_retention_period": 1,
+     "blue_green_update": [],
+     "copy_tags_to_snapshot": false,
+     "custom_iam_instance_profile": null,
+     "customer_owned_ip_enabled": null,
+     "dedicated_log_volume": false,
+     "delete_automated_backups": true,
+     "deletion_protection": false,
+     "domain": null,
+     "domain_auth_secret_arn": null,
+     "domain_dns_ips": null,
+     "domain_iam_role_name": null,
+     "domain_ou": null,
+     "enabled_cloudwatch_logs_exports": null,
+     "engine": "postgres",
+     "final_snapshot_identifier": null,
+     "iam_database_authentication_enabled": null,
+     "identifier": "orders-db",
+     "instance_class": "db.t4g.micro",
+     "manage_master_user_password": null,
+     "max_allocated_storage": null,
+     "monitoring_interval": 0,
+     "password": "cspm-placeholder-for-a-sensitive-input",
+     "performance_insights_enabled": false,
+     "publicly_accessible": false,
+     "replicate_source_db": null,
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "skip_final_snapshot": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:classification": "sensitive",
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "tags_all": {
+      "cspm:classification": "sensitive",
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data-team"
+     },
+     "timeouts": null,
+     "upgrade_storage_config": null,
+     "username": "lab"
+    },
+    "after_sensitive": {
+     "blue_green_update": [],
+     "listener_endpoint": [],
+     "master_user_secret": [],
+     "password": true,
+     "replicas": [],
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "tags": {},
+     "tags_all": {},
+     "vpc_security_group_ids": []
+    },
+    "after_unknown": {
+     "address": true,
+     "arn": true,
+     "availability_zone": true,
+     "backup_target": true,
+     "backup_window": true,
+     "blue_green_update": [],
+     "ca_cert_identifier": true,
+     "character_set_name": true,
+     "db_name": true,
+     "db_subnet_group_name": true,
+     "domain_fqdn": true,
+     "endpoint": true,
+     "engine_lifecycle_support": true,
+     "engine_version": true,
+     "engine_version_actual": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "identifier_prefix": true,
+     "iops": true,
+     "kms_key_id": true,
+     "latest_restorable_time": true,
+     "license_model": true,
+     "listener_endpoint": true,
+     "maintenance_window": true,
+     "master_user_secret": true,
+     "master_user_secret_kms_key_id": true,
+     "monitoring_role_arn": true,
+     "multi_az": true,
+     "nchar_character_set_name": true,
+     "network_type": true,
+     "option_group_name": true,
+     "parameter_group_name": true,
+     "performance_insights_kms_key_id": true,
+     "performance_insights_retention_period": true,
+     "port": true,
+     "replica_mode": true,
+     "replicas": true,
+     "resource_id": true,
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "snapshot_identifier": true,
+     "status": true,
+     "storage_throughput": true,
+     "storage_type": true,
+     "tags": {},
+     "tags_all": {},
+     "timezone": true,
+     "vpc_security_group_ids": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "module_address": "module.database",
+   "name": "orders",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_db_instance"
+  },
+  {
+   "address": "module.database.aws_security_group.db",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": "db",
+     "name": "db",
+     "revoke_rules_on_delete": false,
+     "tags": null,
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags_all": true,
+     "vpc_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "module_address": "module.database",
+   "name": "db",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_security_group"
+  }
+ ],
+ "terraform_version": "1.9.8",
+ "timestamp": "2026-12-01T09:00:00Z",
+ "variables": {
+  "db_password": {
+   "value": "cspm-placeholder-for-a-sensitive-input"
+  },
+  "http_tokens": {
+   "value": "optional"
+  }
+ }
+}

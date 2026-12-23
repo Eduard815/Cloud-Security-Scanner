@@ -1,0 +1,80 @@
+{
+ "case_id": "path-011",
+ "description": "PROTECTED_BY / IN_SUBNET / ATTACHES_POLICY are context, never steps of a potential path.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "sg:web",
+   "kind": "NetworkControl",
+   "type": "aws.ec2.security_group",
+   "name": "sg:web"
+  },
+  {
+   "key": "subnet:pub",
+   "kind": "NetworkControl",
+   "type": "aws.ec2.subnet",
+   "name": "subnet:pub"
+  },
+  {
+   "key": "iam-policy:p",
+   "kind": "Policy",
+   "type": "aws.iam.policy",
+   "name": "iam-policy:p"
+  },
+  {
+   "key": "s3:secret",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:secret",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "sg:web",
+   "kind": "PROTECTED_BY",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->sg:web"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "subnet:pub",
+   "kind": "IN_SUBNET",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->subnet:pub"
+  },
+  {
+   "from_key": "sg:web",
+   "to_key": "s3:secret",
+   "kind": "ATTACHES_POLICY",
+   "state": "OBSERVED",
+   "evidence_ref": "sg:web->s3:secret"
+  },
+  {
+   "from_key": "subnet:pub",
+   "to_key": "s3:secret",
+   "kind": "IN_SUBNET",
+   "state": "OBSERVED",
+   "evidence_ref": "subnet:pub->s3:secret"
+  }
+ ]
+}

@@ -1,0 +1,1329 @@
+{
+  "bundle_version": "bundle-e0dd0f2ade8b",
+  "note": "Proposed baseline, not a CIS certification. IAM-06 and COVER-01 are coverage evaluations excluded from precision/recall. Levels: M and V (AWS/Terraform), E1 (Kubernetes), E2 (Azure).",
+  "policies": [
+    {
+      "policy_id": "AZ-APP-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-APP-01 App Service accepta doar HTTPS",
+      "description": "The App Service app redirects HTTP to HTTPS (httpsOnly).",
+      "level": "C1",
+      "applicable_types": [
+        "azure.web.site"
+      ],
+      "recommendation": "Set https_only = true.",
+      "coverage_rule": false,
+      "package": "cspm.azure.web.az_app_01",
+      "file": "azure/web/az_app_01.rego"
+    },
+    {
+      "policy_id": "AZ-KV-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-KV-01 Protectie la stergere definitiva pentru Key Vault",
+      "description": "Purge protection is enabled on the key vault, so deleted vaults and objects cannot be purged during the retention period.",
+      "level": "C1",
+      "applicable_types": [
+        "azure.keyvault.vault"
+      ],
+      "recommendation": "Set purge_protection_enabled = true.",
+      "coverage_rule": false,
+      "package": "cspm.azure.keyvault.az_kv_01",
+      "file": "azure/keyvault/az_kv_01.rego"
+    },
+    {
+      "policy_id": "AZ-KV-02",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-KV-02 Key Vault inchis accesului public",
+      "description": "Public network access to the key vault is disabled, or its firewall denies by default, unless the vault is declared public.",
+      "level": "C1",
+      "applicable_types": [
+        "azure.keyvault.vault"
+      ],
+      "recommendation": "Disable public network access or set the network ACL default action to Deny with explicit exceptions.",
+      "coverage_rule": false,
+      "package": "cspm.azure.keyvault.az_kv_02",
+      "file": "azure/keyvault/az_kv_02.rego"
+    },
+    {
+      "policy_id": "AZ-NSG-01",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-NSG-01 SSH sau RDP deschis din Internet",
+      "description": "No inbound Allow rule of the NSG admits Internet sources (*, Internet, Any, 0.0.0.0/0, ::/0) to TCP 22 or 3389.",
+      "level": "E2",
+      "applicable_types": [
+        "azure.network.nsg"
+      ],
+      "recommendation": "Restrict the source to approved ranges or use Azure Bastion or just-in-time access.",
+      "coverage_rule": false,
+      "package": "cspm.azure.network.az_nsg_01",
+      "file": "azure/network/az_nsg_01.rego"
+    },
+    {
+      "policy_id": "AZ-NSG-02",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-NSG-02 Toate porturile deschise din Internet",
+      "description": "No inbound Allow rule of the NSG admits Internet sources to every port (* or 0-65535).",
+      "level": "E2",
+      "applicable_types": [
+        "azure.network.nsg"
+      ],
+      "recommendation": "Replace the rule with the specific ports the workload serves.",
+      "coverage_rule": false,
+      "package": "cspm.azure.network.az_nsg_02",
+      "file": "azure/network/az_nsg_02.rego"
+    },
+    {
+      "policy_id": "AZ-SQL-01",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-SQL-01 Server SQL fara acces public",
+      "description": "Public network access to the Azure SQL server is disabled, unless the server is declared public.",
+      "level": "C1",
+      "applicable_types": [
+        "azure.sql.server"
+      ],
+      "recommendation": "Set public_network_access_enabled = false and connect through private endpoints.",
+      "coverage_rule": false,
+      "package": "cspm.azure.sql.az_sql_01",
+      "file": "azure/sql/az_sql_01.rego"
+    },
+    {
+      "policy_id": "AZ-SQL-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-SQL-02 TLS minim 1.2 pe serverul SQL",
+      "description": "The Azure SQL server requires TLS 1.2 or later from clients.",
+      "level": "C1",
+      "applicable_types": [
+        "azure.sql.server"
+      ],
+      "recommendation": "Set minimum_tls_version = 1.2.",
+      "coverage_rule": false,
+      "package": "cspm.azure.sql.az_sql_02",
+      "file": "azure/sql/az_sql_02.rego"
+    },
+    {
+      "policy_id": "AZ-STG-01",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-STG-01 Acces public anonim la blob dezactivat",
+      "description": "A storage account not declared public disallows anonymous blob access (allowBlobPublicAccess false). Null on older accounts is UNKNOWN.",
+      "level": "E2",
+      "applicable_types": [
+        "azure.storage.account"
+      ],
+      "recommendation": "Set allow_nested_items_to_be_public = false (allowBlobPublicAccess false).",
+      "coverage_rule": false,
+      "package": "cspm.azure.storage.az_stg_01",
+      "file": "azure/storage/az_stg_01.rego"
+    },
+    {
+      "policy_id": "AZ-STG-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-STG-02 Doar trafic HTTPS",
+      "description": "The storage account requires secure transfer (supportsHttpsTrafficOnly true).",
+      "level": "E2",
+      "applicable_types": [
+        "azure.storage.account"
+      ],
+      "recommendation": "Set https_traffic_only_enabled = true.",
+      "coverage_rule": false,
+      "package": "cspm.azure.storage.az_stg_02",
+      "file": "azure/storage/az_stg_02.rego"
+    },
+    {
+      "policy_id": "AZ-STG-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-STG-03 TLS minim 1.2",
+      "description": "The storage account rejects TLS versions below 1.2. An unset minimumTlsVersion is interpreted as TLS 1.0 (documented default, MEDIUM confidence).",
+      "level": "E2",
+      "applicable_types": [
+        "azure.storage.account"
+      ],
+      "recommendation": "Set min_tls_version = TLS1_2.",
+      "coverage_rule": false,
+      "package": "cspm.azure.storage.az_stg_03",
+      "file": "azure/storage/az_stg_03.rego"
+    },
+    {
+      "policy_id": "AZ-STG-04",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-STG-04 Cont declarat privat inchis retelelor publice",
+      "description": "A storage account declared private is not reachable from all networks - public network access disabled or the network rules deny by default.",
+      "level": "E2",
+      "applicable_types": [
+        "azure.storage.account"
+      ],
+      "recommendation": "Set public_network_access_enabled = false, or network_rules default_action = Deny with explicit allowed networks.",
+      "coverage_rule": false,
+      "package": "cspm.azure.storage.az_stg_04",
+      "file": "azure/storage/az_stg_04.rego"
+    },
+    {
+      "policy_id": "AZ-STG-05",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-STG-05 Autorizare cu Shared Key dezactivata",
+      "description": "The storage account disallows Shared Key authorization and relies on Entra ID. Null is equivalent to true (documented default, MEDIUM confidence).",
+      "level": "E2",
+      "applicable_types": [
+        "azure.storage.account"
+      ],
+      "recommendation": "Set shared_access_key_enabled = false after moving clients to Entra ID.",
+      "coverage_rule": false,
+      "package": "cspm.azure.storage.az_stg_05",
+      "file": "azure/storage/az_stg_05.rego"
+    },
+    {
+      "policy_id": "AZ-VM-01",
+      "version": 1,
+      "severity": "high",
+      "title": "AZ-VM-01 Fara IP public pe VM declarata privata",
+      "description": "A virtual machine declared private has no public IP on any of its network interfaces.",
+      "level": "E2",
+      "applicable_types": [
+        "azure.compute.vm"
+      ],
+      "recommendation": "Remove the public IP from the NIC; reach the VM through Bastion, VPN or a load balancer.",
+      "coverage_rule": false,
+      "package": "cspm.azure.compute.az_vm_01",
+      "file": "azure/compute/az_vm_01.rego"
+    },
+    {
+      "policy_id": "AZ-VM-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "AZ-VM-02 Autentificare cu parola dezactivata pe Linux",
+      "description": "A Linux virtual machine disables password authentication (SSH keys only). Windows machines are not applicable.",
+      "level": "E2",
+      "applicable_types": [
+        "azure.compute.vm"
+      ],
+      "recommendation": "Set disable_password_authentication = true and use SSH keys.",
+      "coverage_rule": false,
+      "package": "cspm.azure.compute.az_vm_02",
+      "file": "azure/compute/az_vm_02.rego"
+    },
+    {
+      "policy_id": "AZ-VM-03",
+      "version": 1,
+      "severity": "low",
+      "title": "AZ-VM-03 Criptare la nivel de host",
+      "description": "The virtual machine enables encryption at host. Unset means disabled (documented default, MEDIUM confidence).",
+      "level": "E2",
+      "applicable_types": [
+        "azure.compute.vm"
+      ],
+      "recommendation": "Enable encryption_at_host_enabled = true (requires the EncryptionAtHost feature on the subscription).",
+      "coverage_rule": false,
+      "package": "cspm.azure.compute.az_vm_03",
+      "file": "azure/compute/az_vm_03.rego"
+    },
+    {
+      "policy_id": "CF-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "CF-01 CloudFront impune HTTPS vizitatorilor",
+      "description": "No cache behavior of the distribution allows plain HTTP (viewer_protocol_policy allow-all).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.cloudfront.distribution"
+      ],
+      "recommendation": "Set viewer_protocol_policy to redirect-to-https or https-only.",
+      "coverage_rule": false,
+      "package": "cspm.aws.cloudfront.cf_01",
+      "file": "aws/cloudfront/cf_01.rego"
+    },
+    {
+      "policy_id": "CFG-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "CFG-01 AWS Config inregistreaza toate resursele in regiune",
+      "description": "A configuration recorder is recording all supported resource types in the region (CIS AWS 3.5).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.config.region_status"
+      ],
+      "recommendation": "Create a recorder with all_supported = true and start it.",
+      "coverage_rule": false,
+      "package": "cspm.aws.config.cfg_01",
+      "file": "aws/config/cfg_01.rego"
+    },
+    {
+      "policy_id": "COVER-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "COVER-01 Colector obligatoriu incomplet",
+      "description": "Coverage evaluation and operational alert. A collector required by the baseline did not complete in a region. Excluded from precision/recall.",
+      "level": "V",
+      "applicable_types": [
+        "cspm.coverage"
+      ],
+      "recommendation": "Check the scanner role permissions and the collector error code; see docs/runbooks/access-denied.md.",
+      "coverage_rule": true,
+      "package": "cspm.meta.coverage.cover_01",
+      "file": "aws/meta/cover_01.rego"
+    },
+    {
+      "policy_id": "CT-01",
+      "version": 1,
+      "severity": "high",
+      "title": "CT-01 Trail desemnat: IsLogging = true",
+      "description": "A trail designated by the baseline is logging.",
+      "level": "V",
+      "applicable_types": [
+        "aws.cloudtrail.trail"
+      ],
+      "recommendation": "Start logging on the designated trail (enable_logging = true).",
+      "coverage_rule": false,
+      "package": "cspm.aws.cloudtrail.ct_01",
+      "file": "aws/cloudtrail/ct_01.rego"
+    },
+    {
+      "policy_id": "CT-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "CT-02 Trail multi-region conform cerintei",
+      "description": "When required by the baseline, the designated trail is multi-region.",
+      "level": "V",
+      "applicable_types": [
+        "aws.cloudtrail.trail"
+      ],
+      "recommendation": "Set is_multi_region_trail = true on the designated trail.",
+      "coverage_rule": false,
+      "package": "cspm.aws.cloudtrail.ct_02",
+      "file": "aws/cloudtrail/ct_02.rego"
+    },
+    {
+      "policy_id": "CT-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "CT-03 Log file validation conform baseline-ului",
+      "description": "When required by the baseline, log file integrity validation is enabled on the trail.",
+      "level": "V",
+      "applicable_types": [
+        "aws.cloudtrail.trail"
+      ],
+      "recommendation": "Set enable_log_file_validation = true.",
+      "coverage_rule": false,
+      "package": "cspm.aws.cloudtrail.ct_03",
+      "file": "aws/cloudtrail/ct_03.rego"
+    },
+    {
+      "policy_id": "DDB-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "DDB-01 Point-in-time recovery activ pe tabelele DynamoDB",
+      "description": "Point-in-time recovery is enabled on the table.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.dynamodb.table"
+      ],
+      "recommendation": "Enable point_in_time_recovery.",
+      "coverage_rule": false,
+      "package": "cspm.aws.dynamodb.ddb_01",
+      "file": "aws/dynamodb/ddb_01.rego"
+    },
+    {
+      "policy_id": "DRIFT-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "DRIFT-01 Camp de securitate diferit de baseline-ul aplicat confirmat",
+      "description": "A security-relevant field differs between a baseline confirmed as applied and the live configuration. Without a confirmed baseline the comparison is INTENT_VS_LIVE and this rule does not apply.",
+      "level": "V",
+      "applicable_types": [
+        "cspm.drift.field"
+      ],
+      "recommendation": "Reconcile the live value with the applied Terraform code (re-apply through the normal pipeline or update the code).",
+      "coverage_rule": false,
+      "package": "cspm.meta.drift.drift_01",
+      "file": "aws/meta/drift_01.rego"
+    },
+    {
+      "policy_id": "EC2-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "EC2-01 Fara IPv4 public pe instanta declarata doar-privata",
+      "description": "An instance declared private has no public IPv4 address.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.instance"
+      ],
+      "recommendation": "Launch the instance without a public IP (associate_public_ip_address = false) in a private subnet.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_01",
+      "file": "aws/ec2/ec2_01.rego"
+    },
+    {
+      "policy_id": "EC2-02",
+      "version": 1,
+      "severity": "high",
+      "title": "EC2-02 IMDSv2 obligatoriu",
+      "description": "The instance metadata service requires session tokens (HttpTokens = required), or is disabled.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.instance"
+      ],
+      "recommendation": "Set metadata_options http_tokens = \"required\".",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_02",
+      "file": "aws/ec2/ec2_02.rego"
+    },
+    {
+      "policy_id": "EC2-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "EC2-03 Volum EBS criptat",
+      "description": "EBS volumes (including root and attached block devices) are encrypted.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.volume"
+      ],
+      "recommendation": "Create the volume with encryption enabled (or enable EBS encryption by default for the account).",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_03",
+      "file": "aws/ec2/ec2_03.rego"
+    },
+    {
+      "policy_id": "EC2-04",
+      "version": 2,
+      "severity": "medium",
+      "title": "EC2-04 Ingress in CIDR-urile aprobate",
+      "description": "Every CIDR in security group ingress rules is contained in an approved CIDR from the baseline. v2 - a CIDR known at plan time outside the approved list is a FAIL even when another part of the rule set (a referenced group id) is known only after apply; rules only allow, so the known part is enough.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.security_group"
+      ],
+      "recommendation": "Restrict ingress sources to the approved CIDR ranges or to security group references.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_04",
+      "file": "aws/ec2/ec2_04.rego"
+    },
+    {
+      "policy_id": "EC2-05",
+      "version": 1,
+      "severity": "medium",
+      "title": "EC2-05 Regulile security group au descrieri",
+      "description": "Every ingress and egress rule carries a non-empty description.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.security_group"
+      ],
+      "recommendation": "Add a description to every security group rule.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_05",
+      "file": "aws/ec2/ec2_05.rego"
+    },
+    {
+      "policy_id": "EC2-06",
+      "version": 1,
+      "severity": "low",
+      "title": "EC2-06 Tag owner pe instanta",
+      "description": "When the baseline requires it, the instance carries a non-empty owner tag.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.instance"
+      ],
+      "recommendation": "Add the owner tag required by the baseline.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_06",
+      "file": "aws/ec2/ec2_06.rego"
+    },
+    {
+      "policy_id": "EC2-07",
+      "version": 1,
+      "severity": "medium",
+      "title": "EC2-07 Referintele de retea se rezolva intr-un snapshot complet",
+      "description": "Subnet, VPC and security group references of a live instance resolve to resources of the same snapshot; an incomplete inventory gives UNKNOWN (inventory gap), never PASS.",
+      "level": "M",
+      "applicable_types": [
+        "aws.ec2.instance"
+      ],
+      "recommendation": "Re-run the scan with read access to EC2/VPC in the region; investigate references that still do not resolve.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_07",
+      "file": "aws/ec2/ec2_07.rego"
+    },
+    {
+      "policy_id": "EC2-08",
+      "version": 1,
+      "severity": "medium",
+      "title": "EC2-08 Criptare EBS implicita in regiune",
+      "description": "EBS encryption by default is enabled in the region (CIS AWS 2.2.1).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.ec2.account_settings"
+      ],
+      "recommendation": "Enable EBS encryption by default in every region in use.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ec2.ec2_08",
+      "file": "aws/ec2/ec2_08.rego"
+    },
+    {
+      "policy_id": "ECR-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "ECR-01 Scanare imagini ECR la push",
+      "description": "The repository scans images on push (basic scanning setting of the repository).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.ecr.repository"
+      ],
+      "recommendation": "Set image_scanning_configuration { scan_on_push = true }.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ecr.ecr_01",
+      "file": "aws/ecr/ecr_01.rego"
+    },
+    {
+      "policy_id": "ECR-02",
+      "version": 1,
+      "severity": "low",
+      "title": "ECR-02 Taguri de imagine imutabile in ECR",
+      "description": "Image tags cannot be overwritten (IMMUTABLE or IMMUTABLE_WITH_EXCLUSION).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.ecr.repository"
+      ],
+      "recommendation": "Set image_tag_mutability = IMMUTABLE.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ecr.ecr_02",
+      "file": "aws/ecr/ecr_02.rego"
+    },
+    {
+      "policy_id": "ECR-03",
+      "version": 1,
+      "severity": "high",
+      "title": "ECR-03 Politica depozitului ECR nu permite oricui",
+      "description": "The repository policy does not allow any principal without a restricting condition.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.ecr.repository"
+      ],
+      "recommendation": "Name the principals in the repository policy or restrict them with aws:PrincipalOrgID.",
+      "coverage_rule": false,
+      "package": "cspm.aws.ecr.ecr_03",
+      "file": "aws/ecr/ecr_03.rego"
+    },
+    {
+      "policy_id": "EKS-01",
+      "version": 1,
+      "severity": "high",
+      "title": "EKS-01 Endpoint public EKS restrictionat",
+      "description": "The cluster's public API endpoint, when enabled, is not open to 0.0.0.0/0 or ::/0.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.eks.cluster"
+      ],
+      "recommendation": "Disable endpoint_public_access or list specific public_access_cidrs.",
+      "coverage_rule": false,
+      "package": "cspm.aws.eks.eks_01",
+      "file": "aws/eks/eks_01.rego"
+    },
+    {
+      "policy_id": "EKS-02",
+      "version": 1,
+      "severity": "low",
+      "title": "EKS-02 Secretele Kubernetes criptate cu o cheie KMS a clientului",
+      "description": "A customer-managed KMS key encrypts the Kubernetes secrets (CIS EKS 5.3.1). EKS encrypts all API data with an AWS-owned key by default; this rule asks for a key the owner controls (rotation, access, revocation).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.eks.cluster"
+      ],
+      "recommendation": "Add an encryption_config whose provider names a customer-managed KMS key.",
+      "coverage_rule": false,
+      "package": "cspm.aws.eks.eks_02",
+      "file": "aws/eks/eks_02.rego"
+    },
+    {
+      "policy_id": "EKS-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "EKS-03 Jurnalele planului de control EKS activate",
+      "description": "The control plane log types required by the baseline are enabled (by default the audit log).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.eks.cluster"
+      ],
+      "recommendation": "Add the required types to enabled_cluster_log_types.",
+      "coverage_rule": false,
+      "package": "cspm.aws.eks.eks_03",
+      "file": "aws/eks/eks_03.rego"
+    },
+    {
+      "policy_id": "ELB-01",
+      "version": 1,
+      "severity": "high",
+      "title": "ELB-01 ALB redirectioneaza HTTP catre HTTPS",
+      "description": "Every HTTP listener of an application load balancer redirects to HTTPS.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.elbv2.load_balancer"
+      ],
+      "recommendation": "Make the HTTP listener's default action a redirect to HTTPS, or remove it.",
+      "coverage_rule": false,
+      "package": "cspm.aws.elb.elb_01",
+      "file": "aws/elb/elb_01.rego"
+    },
+    {
+      "policy_id": "ELB-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "ELB-02 ALB elimina antetele HTTP invalide",
+      "description": "An application load balancer drops invalid HTTP header fields.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.elbv2.load_balancer"
+      ],
+      "recommendation": "Set drop_invalid_header_fields = true.",
+      "coverage_rule": false,
+      "package": "cspm.aws.elb.elb_02",
+      "file": "aws/elb/elb_02.rego"
+    },
+    {
+      "policy_id": "ELB-03",
+      "version": 1,
+      "severity": "low",
+      "title": "ELB-03 Jurnale de acces pentru load balancer",
+      "description": "Access logs are enabled on application and network load balancers.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.elbv2.load_balancer"
+      ],
+      "recommendation": "Enable access_logs with an S3 destination.",
+      "coverage_rule": false,
+      "package": "cspm.aws.elb.elb_03",
+      "file": "aws/elb/elb_03.rego"
+    },
+    {
+      "policy_id": "GD-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "GD-01 GuardDuty activ in regiune",
+      "description": "An enabled GuardDuty detector exists in the region.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.guardduty.region_status"
+      ],
+      "recommendation": "Create or enable the GuardDuty detector in every region in use.",
+      "coverage_rule": false,
+      "package": "cspm.aws.guardduty.gd_01",
+      "file": "aws/guardduty/gd_01.rego"
+    },
+    {
+      "policy_id": "IAM-01",
+      "version": 1,
+      "severity": "high",
+      "title": "IAM-01 Permisiune globala explicita",
+      "description": "A role or customer-managed policy explicitly allows Action \"*\" on Resource \"*\". Textual indicator only; no effective-access computation.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.role",
+        "aws.iam.policy"
+      ],
+      "recommendation": "Replace \"*\" on \"*\" with the specific actions and resources the workload needs.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_01",
+      "file": "aws/iam/iam_01.rego"
+    },
+    {
+      "policy_id": "IAM-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-02 Permissions boundary prezent unde e cerut",
+      "description": "Roles for which the baseline requires a permissions boundary have one.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.role"
+      ],
+      "recommendation": "Attach the organization's permissions boundary to the role.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_02",
+      "file": "aws/iam/iam_02.rego"
+    },
+    {
+      "policy_id": "IAM-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-03 Trust conform tipului de identitate permis",
+      "description": "Principals allowed to assume the role are of permitted types (and trusted accounts). Disallowed principals limited by conditions the scanner does not evaluate give UNKNOWN.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.role"
+      ],
+      "recommendation": "Limit the trust policy to the permitted principal types and accounts.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_03",
+      "file": "aws/iam/iam_03.rego"
+    },
+    {
+      "policy_id": "IAM-04",
+      "version": 1,
+      "severity": "low",
+      "title": "IAM-04 Tag owner pe rol",
+      "description": "When the baseline requires it, the role carries a non-empty owner tag.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.role"
+      ],
+      "recommendation": "Add the owner tag required by the baseline.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_04",
+      "file": "aws/iam/iam_04.rego"
+    },
+    {
+      "policy_id": "IAM-05",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-05 Metadatele versiunii implicite disponibile",
+      "description": "For customer-managed policies observed live, the default version id and document could be read. Not applicable to Terraform plans and AWS-managed policies.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.policy"
+      ],
+      "recommendation": "Grant iam:GetPolicy and iam:GetPolicyVersion to the scanner role and re-scan.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_05",
+      "file": "aws/iam/iam_05.rego"
+    },
+    {
+      "policy_id": "IAM-06",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-06 Inventarul politicilor atasate si inline e complet",
+      "description": "Coverage evaluation. The attached and inline policy inventory of a live role was read completely. Excluded from precision/recall.",
+      "level": "M",
+      "applicable_types": [
+        "aws.iam.role"
+      ],
+      "recommendation": "Grant iam:ListAttachedRolePolicies, iam:ListRolePolicies and iam:GetRolePolicy to the scanner role.",
+      "coverage_rule": true,
+      "package": "cspm.aws.iam.iam_06",
+      "file": "aws/iam/iam_06.rego"
+    },
+    {
+      "policy_id": "IAM-07",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-07 Politica de parole a contului conform baseline",
+      "description": "An account password policy exists with at least the baseline minimum length and reuse prevention (CIS AWS 1.8, 1.9).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.iam.password_policy"
+      ],
+      "recommendation": "Set minimum_password_length and password_reuse_prevention to at least the baseline values.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_07",
+      "file": "aws/iam/iam_07.rego"
+    },
+    {
+      "policy_id": "IAM-08",
+      "version": 1,
+      "severity": "critical",
+      "title": "IAM-08 MFA activ pe utilizatorul root",
+      "description": "The root user has MFA enabled (CIS AWS 1.5).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.iam.account_summary"
+      ],
+      "recommendation": "Enable MFA for the root user.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_08",
+      "file": "aws/iam/iam_08.rego"
+    },
+    {
+      "policy_id": "IAM-09",
+      "version": 1,
+      "severity": "critical",
+      "title": "IAM-09 Fara chei de acces pentru root",
+      "description": "The root user has no access keys (CIS AWS 1.4).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.iam.account_summary"
+      ],
+      "recommendation": "Delete the root user's access keys.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_09",
+      "file": "aws/iam/iam_09.rego"
+    },
+    {
+      "policy_id": "IAM-10",
+      "version": 1,
+      "severity": "high",
+      "title": "IAM-10 MFA pentru utilizatorii IAM cu acces in consola",
+      "description": "An IAM user with a console password has at least one MFA device (CIS AWS 1.10).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.iam.user"
+      ],
+      "recommendation": "Register an MFA device for the user or remove the console password.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_10",
+      "file": "aws/iam/iam_10.rego"
+    },
+    {
+      "policy_id": "IAM-11",
+      "version": 1,
+      "severity": "medium",
+      "title": "IAM-11 Cheile de acces active rotite",
+      "description": "Active access keys are younger than the baseline maximum age in days, at observation time (CIS AWS 1.14).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.iam.user"
+      ],
+      "recommendation": "Rotate the access key and deactivate the old one.",
+      "coverage_rule": false,
+      "package": "cspm.aws.iam.iam_11",
+      "file": "aws/iam/iam_11.rego"
+    },
+    {
+      "policy_id": "K8S-01",
+      "version": 1,
+      "severity": "critical",
+      "title": "K8S-01 Fara containere privilegiate",
+      "description": "No container of the workload runs privileged (securityContext.privileged).",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Remove privileged true; grant only the specific capability the container needs.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_01",
+      "file": "kubernetes/workload/k8s_01.rego"
+    },
+    {
+      "policy_id": "K8S-02",
+      "version": 2,
+      "severity": "high",
+      "title": "K8S-02 Escaladarea privilegiilor dezactivata",
+      "description": "Every container sets allowPrivilegeEscalation false. Unset means allowed (API default); privileged containers always escalate. v2 - pods declared for Windows are not applicable (Linux-only setting).",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Set securityContext.allowPrivilegeEscalation false on every container.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_02",
+      "file": "kubernetes/workload/k8s_02.rego"
+    },
+    {
+      "policy_id": "K8S-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "K8S-03 Rulare ca non-root impusa",
+      "description": "Every container is forced to run as non-root (runAsNonRoot true or runAsUser above 0, container or pod level). Otherwise the user depends on the image.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Set runAsNonRoot true (and a non-zero runAsUser) in the pod or container securityContext.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_03",
+      "file": "kubernetes/workload/k8s_03.rego"
+    },
+    {
+      "policy_id": "K8S-04",
+      "version": 2,
+      "severity": "medium",
+      "title": "K8S-04 Limite CPU si memorie",
+      "description": "Every application and init container sets CPU and memory limits (v2 - init containers included; ephemeral debug containers cannot set resources). LimitRange defaults are applied to pods at admission and are not read here.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Set resources.limits.cpu and resources.limits.memory on every container.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_04",
+      "file": "kubernetes/workload/k8s_04.rego"
+    },
+    {
+      "policy_id": "K8S-05",
+      "version": 1,
+      "severity": "high",
+      "title": "K8S-05 Fara namespace-uri ale nodului",
+      "description": "The pod does not share the node network, PID or IPC namespace (hostNetwork, hostPID, hostIPC).",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Remove hostNetwork, hostPID and hostIPC from the pod spec.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_05",
+      "file": "kubernetes/workload/k8s_05.rego"
+    },
+    {
+      "policy_id": "K8S-06",
+      "version": 2,
+      "severity": "high",
+      "title": "K8S-06 Fara capabilitati periculoase",
+      "description": "No container adds a dangerous Linux capability (ALL, SYS_ADMIN, NET_ADMIN, NET_RAW, SYS_PTRACE, SYS_MODULE, DAC_READ_SEARCH, SYS_RAWIO, BPF, PERFMON, SYS_BOOT, SETPCAP, MAC_OVERRIDE, MAC_ADMIN). v2 - list extended; pods declared for Windows are not applicable.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Drop the capability; add only narrowly scoped ones (for example NET_BIND_SERVICE).",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_06",
+      "file": "kubernetes/workload/k8s_06.rego"
+    },
+    {
+      "policy_id": "K8S-07",
+      "version": 1,
+      "severity": "high",
+      "title": "K8S-07 Serviciu expus in afara clusterului fara declaratie",
+      "description": "A Service not declared public is not exposed outside the cluster - no NodePort, no external IPs, and a LoadBalancer only for approved source ranges.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.service"
+      ],
+      "recommendation": "Use ClusterIP behind an ingress, restrict loadBalancerSourceRanges to approved CIDRs, or declare the service public with the annotation cspm.io/visibility.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.network.k8s_07",
+      "file": "kubernetes/network/k8s_07.rego"
+    },
+    {
+      "policy_id": "K8S-08",
+      "version": 2,
+      "severity": "high",
+      "title": "K8S-08 Fara wildcard in Role si ClusterRole",
+      "description": "A non-default Role or ClusterRole does not grant wildcard (*) verbs or resources. Built-in roles (kubernetes.io/bootstrapping rbac-defaults) are not applicable; v2 - roles in system namespaces are evaluated too (a custom wildcard role in kube-system is a risk, not noise).",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.role"
+      ],
+      "recommendation": "List the exact verbs and resources the subject needs.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.rbac.k8s_08",
+      "file": "kubernetes/rbac/k8s_08.rego"
+    },
+    {
+      "policy_id": "K8S-09",
+      "version": 1,
+      "severity": "critical",
+      "title": "K8S-09 cluster-admin doar pentru subiecti aprobati",
+      "description": "A binding to the cluster-admin ClusterRole names only subjects approved by the baseline. Built-in bindings are not applicable.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.role_binding"
+      ],
+      "recommendation": "Bind a narrower role, or add the subject to kubernetes_admin_subjects in the baseline after review.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.rbac.k8s_09",
+      "file": "kubernetes/rbac/k8s_09.rego"
+    },
+    {
+      "policy_id": "K8S-10",
+      "version": 1,
+      "severity": "medium",
+      "title": "K8S-10 NetworkPolicy default-deny pe ingress",
+      "description": "A non-system namespace has a NetworkPolicy that selects every pod and allows no ingress (default deny). Unknown when the policy inventory of the namespace is incomplete.",
+      "level": "E1",
+      "applicable_types": [
+        "k8s.namespace"
+      ],
+      "recommendation": "Add a NetworkPolicy with an empty podSelector, policyTypes Ingress and no ingress rules, then allow the flows you need.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.network.k8s_10",
+      "file": "kubernetes/network/k8s_10.rego"
+    },
+    {
+      "policy_id": "K8S-11",
+      "version": 1,
+      "severity": "high",
+      "title": "K8S-11 Fara volume hostPath",
+      "description": "The pod mounts no hostPath volume (Pod Security Standards, baseline).",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Replace hostPath volumes with persistent volumes, emptyDir or configMap volumes.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_11",
+      "file": "kubernetes/workload/k8s_11.rego"
+    },
+    {
+      "policy_id": "K8S-12",
+      "version": 1,
+      "severity": "medium",
+      "title": "K8S-12 Fara porturi hostPort",
+      "description": "No container binds a hostPort (Pod Security Standards, baseline).",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Remove hostPort and expose the workload through a Service.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_12",
+      "file": "kubernetes/workload/k8s_12.rego"
+    },
+    {
+      "policy_id": "K8S-13",
+      "version": 1,
+      "severity": "medium",
+      "title": "K8S-13 Profil seccomp RuntimeDefault sau Localhost",
+      "description": "Every container runs with the RuntimeDefault or a Localhost seccomp profile, set on the container or the pod (Pod Security Standards, restricted). Unset means Unconfined.",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Set securityContext.seccompProfile.type = RuntimeDefault on the pod.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_13",
+      "file": "kubernetes/workload/k8s_13.rego"
+    },
+    {
+      "policy_id": "K8S-14",
+      "version": 1,
+      "severity": "low",
+      "title": "K8S-14 Sistem de fisiere root read-only",
+      "description": "Every container sets readOnlyRootFilesystem true; unset means writable.",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Set securityContext.readOnlyRootFilesystem = true and mount writable paths as volumes.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_14",
+      "file": "kubernetes/workload/k8s_14.rego"
+    },
+    {
+      "policy_id": "K8S-15",
+      "version": 1,
+      "severity": "low",
+      "title": "K8S-15 Imagini cu versiune fixa",
+      "description": "Every container image names a digest or a tag other than latest; an image without a tag resolves to latest.",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.workload"
+      ],
+      "recommendation": "Reference images by digest (image@sha256:...) or by a fixed version tag.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.workload.k8s_15",
+      "file": "kubernetes/workload/k8s_15.rego"
+    },
+    {
+      "policy_id": "K8S-16",
+      "version": 1,
+      "severity": "medium",
+      "title": "K8S-16 Ingress cu TLS",
+      "description": "The Ingress terminates TLS for its hosts (a tls section that lists every rule host).",
+      "level": "C1",
+      "applicable_types": [
+        "k8s.ingress"
+      ],
+      "recommendation": "Add a tls section with a certificate secret for every host.",
+      "coverage_rule": false,
+      "package": "cspm.kubernetes.network.k8s_16",
+      "file": "kubernetes/network/k8s_16.rego"
+    },
+    {
+      "policy_id": "KMS-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "KMS-01 Rotatie automata pentru cheile KMS ale clientului",
+      "description": "Enabled customer-managed symmetric KMS keys have automatic rotation enabled (CIS AWS 3.6).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.kms.key"
+      ],
+      "recommendation": "Set enable_key_rotation = true.",
+      "coverage_rule": false,
+      "package": "cspm.aws.kms.kms_01",
+      "file": "aws/kms/kms_01.rego"
+    },
+    {
+      "policy_id": "KMS-02",
+      "version": 1,
+      "severity": "high",
+      "title": "KMS-02 Politica cheii KMS nu permite oricui",
+      "description": "The key policy does not allow any principal without a restricting condition.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.kms.key"
+      ],
+      "recommendation": "Name the principals in the key policy or restrict them with kms:CallerAccount or aws:PrincipalOrgID.",
+      "coverage_rule": false,
+      "package": "cspm.aws.kms.kms_02",
+      "file": "aws/kms/kms_02.rego"
+    },
+    {
+      "policy_id": "LAMBDA-01",
+      "version": 1,
+      "severity": "high",
+      "title": "LAMBDA-01 Politica functiei Lambda nu permite oricui",
+      "description": "The function's resource policy does not let any principal invoke it without a restricting condition.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.lambda.function"
+      ],
+      "recommendation": "Remove the public permission or restrict it with source_arn, source_account or principal_org_id.",
+      "coverage_rule": false,
+      "package": "cspm.aws.lambda.lambda_01",
+      "file": "aws/lambda/lambda_01.rego"
+    },
+    {
+      "policy_id": "LAMBDA-02",
+      "version": 1,
+      "severity": "high",
+      "title": "LAMBDA-02 URL-ul functiei Lambda cere autentificare",
+      "description": "A function URL uses AWS_IAM authorization, unless the function is declared public.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.lambda.function"
+      ],
+      "recommendation": "Set authorization_type = AWS_IAM on the function URL, or remove the URL.",
+      "coverage_rule": false,
+      "package": "cspm.aws.lambda.lambda_02",
+      "file": "aws/lambda/lambda_02.rego"
+    },
+    {
+      "policy_id": "RDS-01",
+      "version": 1,
+      "severity": "high",
+      "title": "RDS-01 Instanta RDS declarata privata nu e publica",
+      "description": "An RDS instance declared private has PubliclyAccessible = false.",
+      "level": "V",
+      "applicable_types": [
+        "aws.rds.instance"
+      ],
+      "recommendation": "Set publicly_accessible = false and place the instance in private subnets.",
+      "coverage_rule": false,
+      "package": "cspm.aws.rds.rds_01",
+      "file": "aws/rds/rds_01.rego"
+    },
+    {
+      "policy_id": "RDS-02",
+      "version": 1,
+      "severity": "high",
+      "title": "RDS-02 StorageEncrypted = true",
+      "description": "RDS instance storage is encrypted at rest.",
+      "level": "V",
+      "applicable_types": [
+        "aws.rds.instance"
+      ],
+      "recommendation": "Create the instance with storage_encrypted = true (existing instances need a snapshot restore).",
+      "coverage_rule": false,
+      "package": "cspm.aws.rds.rds_02",
+      "file": "aws/rds/rds_02.rego"
+    },
+    {
+      "policy_id": "RDS-03",
+      "version": 1,
+      "severity": "medium",
+      "title": "RDS-03 BackupRetentionPeriod peste minimul local",
+      "description": "Automated backup retention is at least the baseline minimum (days).",
+      "level": "V",
+      "applicable_types": [
+        "aws.rds.instance"
+      ],
+      "recommendation": "Raise backup_retention_period to at least the baseline minimum.",
+      "coverage_rule": false,
+      "package": "cspm.aws.rds.rds_03",
+      "file": "aws/rds/rds_03.rego"
+    },
+    {
+      "policy_id": "RDS-04",
+      "version": 1,
+      "severity": "medium",
+      "title": "RDS-04 DeletionProtection activ unde e cerut",
+      "description": "When the baseline requires it (critical instances by default), DeletionProtection = true.",
+      "level": "V",
+      "applicable_types": [
+        "aws.rds.instance"
+      ],
+      "recommendation": "Set deletion_protection = true.",
+      "coverage_rule": false,
+      "package": "cspm.aws.rds.rds_04",
+      "file": "aws/rds/rds_04.rego"
+    },
+    {
+      "policy_id": "RDS-05",
+      "version": 1,
+      "severity": "low",
+      "title": "RDS-05 Tag owner prezent",
+      "description": "When the baseline requires it, the RDS instance carries a non-empty owner tag.",
+      "level": "V",
+      "applicable_types": [
+        "aws.rds.instance"
+      ],
+      "recommendation": "Add the owner tag required by the baseline.",
+      "coverage_rule": false,
+      "package": "cspm.aws.rds.rds_05",
+      "file": "aws/rds/rds_05.rego"
+    },
+    {
+      "policy_id": "S3-01",
+      "version": 1,
+      "severity": "high",
+      "title": "S3-01 Block Public Access complet pe bucket-ul declarat privat",
+      "description": "A bucket declared private must have all four Block Public Access flags enabled at bucket level.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "remediation_template_id": "s3-block-public-access",
+      "recommendation": "Enable block_public_acls, ignore_public_acls, block_public_policy and restrict_public_buckets on the bucket.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_01",
+      "file": "aws/s3/s3_01.rego"
+    },
+    {
+      "policy_id": "S3-02",
+      "version": 1,
+      "severity": "high",
+      "title": "S3-02 Block Public Access complet pe cont",
+      "description": "When the baseline requires it, the account-level Block Public Access has all four protections enabled. Scored separately from S3-01.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.account_public_access_block"
+      ],
+      "recommendation": "Enable all four account-level S3 Block Public Access settings.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_02",
+      "file": "aws/s3/s3_02.rego"
+    },
+    {
+      "policy_id": "S3-03",
+      "version": 1,
+      "severity": "high",
+      "title": "S3-03 Policy status nepublic pe bucket-ul declarat privat",
+      "description": "The bucket policy status of a bucket declared private is not public.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "recommendation": "Remove statements granting access to \"*\" principals without restrictive conditions.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_03",
+      "file": "aws/s3/s3_03.rego"
+    },
+    {
+      "policy_id": "S3-04",
+      "version": 1,
+      "severity": "medium",
+      "title": "S3-04 Versioning activ pe bucket-ul critic",
+      "description": "A bucket declared critical has versioning Enabled; Suspended is not Enabled.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "remediation_template_id": "s3-versioning",
+      "recommendation": "Set the bucket versioning status to Enabled.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_04",
+      "file": "aws/s3/s3_04.rego"
+    },
+    {
+      "policy_id": "S3-05",
+      "version": 1,
+      "severity": "medium",
+      "title": "S3-05 Criptarea respecta baseline-ul",
+      "description": "The effective encryption type is allowed by the organization baseline. AWS default SSE-S3 is encryption, never \"missing\"; a stricter baseline is reported as such.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "recommendation": "Configure default bucket encryption with an algorithm allowed by the baseline (for example aws:kms).",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_05",
+      "file": "aws/s3/s3_05.rego"
+    },
+    {
+      "policy_id": "S3-06",
+      "version": 1,
+      "severity": "medium",
+      "title": "S3-06 Object ownership BucketOwnerEnforced",
+      "description": "Object ownership is BucketOwnerEnforced (ACLs disabled). Not observable means UNKNOWN.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "recommendation": "Set object ownership to BucketOwnerEnforced.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_06",
+      "file": "aws/s3/s3_06.rego"
+    },
+    {
+      "policy_id": "S3-07",
+      "version": 1,
+      "severity": "low",
+      "title": "S3-07 Tag owner pe bucket",
+      "description": "When the baseline requires it, the bucket carries a non-empty owner tag.",
+      "level": "M",
+      "applicable_types": [
+        "aws.s3.bucket"
+      ],
+      "recommendation": "Add the owner tag required by the baseline.",
+      "coverage_rule": false,
+      "package": "cspm.aws.s3.s3_07",
+      "file": "aws/s3/s3_07.rego"
+    },
+    {
+      "policy_id": "SNS-01",
+      "version": 1,
+      "severity": "medium",
+      "title": "SNS-01 Topic SNS criptat cu KMS",
+      "description": "The topic is encrypted at rest with a KMS key (SNS has no default encryption).",
+      "level": "C1",
+      "applicable_types": [
+        "aws.sns.topic"
+      ],
+      "recommendation": "Set kms_master_key_id.",
+      "coverage_rule": false,
+      "package": "cspm.aws.sns.sns_01",
+      "file": "aws/sns/sns_01.rego"
+    },
+    {
+      "policy_id": "SNS-02",
+      "version": 1,
+      "severity": "high",
+      "title": "SNS-02 Politica topicului SNS nu permite oricui",
+      "description": "The topic policy does not allow any principal without a restricting condition.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.sns.topic"
+      ],
+      "recommendation": "Name the principals in the topic policy or restrict them with aws:SourceArn or aws:SourceAccount.",
+      "coverage_rule": false,
+      "package": "cspm.aws.sns.sns_02",
+      "file": "aws/sns/sns_02.rego"
+    },
+    {
+      "policy_id": "SQS-01",
+      "version": 1,
+      "severity": "high",
+      "title": "SQS-01 Politica cozii SQS nu permite oricui",
+      "description": "The queue policy does not allow any principal without a restricting condition.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.sqs.queue"
+      ],
+      "recommendation": "Name the principals in the queue policy or restrict them with aws:SourceArn or aws:SourceAccount.",
+      "coverage_rule": false,
+      "package": "cspm.aws.sqs.sqs_01",
+      "file": "aws/sqs/sqs_01.rego"
+    },
+    {
+      "policy_id": "SQS-02",
+      "version": 1,
+      "severity": "medium",
+      "title": "SQS-02 Coada SQS criptata in repaus",
+      "description": "The queue is encrypted at rest with SSE-SQS or a KMS key.",
+      "level": "C1",
+      "applicable_types": [
+        "aws.sqs.queue"
+      ],
+      "recommendation": "Keep sqs_managed_sse_enabled = true or set kms_master_key_id.",
+      "coverage_rule": false,
+      "package": "cspm.aws.sqs.sqs_02",
+      "file": "aws/sqs/sqs_02.rego"
+    }
+  ]
+}

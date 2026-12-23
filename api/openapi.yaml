@@ -1,0 +1,650 @@
+openapi: 3.1.0
+info:
+  title: Cloud Security Scanner API
+  version: 1.0.0
+  description: |
+    Defensive, local-first CSPM. Read-only towards the cloud; remediation only as reviewed code changes.
+    All ids are UUIDs (proposal ids are 16 hex characters), times are UTC RFC3339, cursors are opaque.
+    Errors use a common envelope with code, safe message, request_id and retryable.
+servers:
+  - url: http://127.0.0.1:8080
+security:
+  - bearer: []
+  - session: []
+paths:
+  /healthz:
+    get:
+      security: []
+      summary: Liveness
+      responses:
+        "200": {description: alive, content: {application/json: {schema: {$ref: "#/components/schemas/Status"}}}}
+  /readyz:
+    get:
+      security: []
+      summary: Readiness (database reachable)
+      responses:
+        "200": {description: ready, content: {application/json: {schema: {$ref: "#/components/schemas/Status"}}}}
+        "503": {$ref: "#/components/responses/Error"}
+  /api/v1/session:
+    post:
+      security: []
+      summary: Exchange a token for an HttpOnly session cookie and a CSRF token
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/LoginRequest"}}}}
+      responses:
+        "200": {description: session created, content: {application/json: {schema: {$ref: "#/components/schemas/LoginResponse"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+        "429": {$ref: "#/components/responses/Error"}
+    delete:
+      summary: End the session
+      responses:
+        "204": {description: session cleared}
+  /api/v1/me:
+    get:
+      summary: Current principal
+      responses:
+        "200": {description: principal, content: {application/json: {schema: {$ref: "#/components/schemas/Me"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+  /api/v1/catalog:
+    get:
+      summary: Policy catalog and bundle version
+      responses:
+        "200": {description: catalog, content: {application/json: {schema: {$ref: "#/components/schemas/Catalog"}}}}
+  /api/v1/settings:
+    get:
+      summary: Retention, catalog version and integration status
+      responses:
+        "200": {description: settings, content: {application/json: {schema: {$ref: "#/components/schemas/Settings"}}}}
+  /api/v1/audit:
+    get:
+      summary: Latest audit events (operator)
+      parameters: [{$ref: "#/components/parameters/Limit"}]
+      responses:
+        "200": {description: events, content: {application/json: {schema: {$ref: "#/components/schemas/AuditList"}}}}
+        "403": {$ref: "#/components/responses/Error"}
+  /api/v1/sources:
+    get:
+      summary: List sources
+      responses:
+        "200": {description: sources, content: {application/json: {schema: {$ref: "#/components/schemas/SourceList"}}}}
+    post:
+      summary: Create a source (configuration and scope; never secrets)
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/CreateSourceRequest"}}}}
+      responses:
+        "201": {description: created, content: {application/json: {schema: {$ref: "#/components/schemas/Source"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "403": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/imports/terraform:
+    post:
+      summary: Import a plan JSON (terraform show -json); bounded, validated and sanitized while decoding
+      parameters:
+        - {name: repository, in: query, required: true, schema: {type: string, maxLength: 200}}
+        - {name: workspace, in: query, required: true, schema: {type: string, maxLength: 100}}
+      requestBody: {required: true, content: {application/json: {schema: {type: object}}}}
+      responses:
+        "201": {description: imported, content: {application/json: {schema: {$ref: "#/components/schemas/ImportResult"}}}}
+        "413": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/imports/kubernetes:
+    post:
+      summary: Import Kubernetes manifests (one multi-document YAML stream, E1); Secrets and ConfigMaps are skipped before decoding
+      parameters:
+        - {name: repository, in: query, required: true, schema: {type: string, maxLength: 200}}
+        - {name: workspace, in: query, required: true, schema: {type: string, maxLength: 100}}
+      requestBody: {required: true, content: {application/yaml: {schema: {type: string}}}}
+      responses:
+        "201": {description: imported, content: {application/json: {schema: {$ref: "#/components/schemas/ImportResult"}}}}
+        "413": {$ref: "#/components/responses/Error"}
+        "400": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/scans:
+    get:
+      summary: List scans, newest first
+      parameters: [{$ref: "#/components/parameters/Cursor"}, {$ref: "#/components/parameters/Limit"}]
+      responses:
+        "200": {description: page, content: {application/json: {schema: {$ref: "#/components/schemas/ScanPage"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+    post:
+      summary: Request a scan
+      parameters:
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, minLength: 1, maxLength: 128}}
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/CreateScanRequest"}}}}
+      responses:
+        "202": {description: accepted, content: {application/json: {schema: {$ref: "#/components/schemas/ScanAccepted"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}:
+    get:
+      summary: Scan state, phase, coverage, counts and redacted errors
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: scan, content: {application/json: {schema: {$ref: "#/components/schemas/Scan"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}/cancel:
+    post:
+      summary: Request cancellation (idempotent)
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "202": {description: accepted, content: {application/json: {schema: {$ref: "#/components/schemas/CancelAccepted"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}/resources:
+    get:
+      summary: Resources of the published snapshot
+      parameters:
+        - {$ref: "#/components/parameters/Id"}
+        - {name: type, in: query, schema: {type: string}}
+        - {name: region, in: query, schema: {type: string}}
+        - {name: q, in: query, schema: {type: string}}
+        - {$ref: "#/components/parameters/Cursor"}
+        - {$ref: "#/components/parameters/Limit"}
+      responses:
+        "200": {description: page, content: {application/json: {schema: {$ref: "#/components/schemas/ResourcePage"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}/findings:
+    get:
+      summary: Findings ordered by priority with a stable cursor
+      parameters:
+        - {$ref: "#/components/parameters/Id"}
+        - {name: severity, in: query, schema: {type: string, enum: [low, medium, high, critical]}}
+        - {name: status, in: query, schema: {type: string, enum: [active, NEW, PERSISTING, RESOLVED, NOT_REASSESSED]}}
+        - {name: policy_id, in: query, schema: {type: string}}
+        - {$ref: "#/components/parameters/Cursor"}
+        - {$ref: "#/components/parameters/Limit"}
+      responses:
+        "200": {description: page, content: {application/json: {schema: {$ref: "#/components/schemas/FindingPage"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}/gaps:
+    get:
+      summary: UNKNOWN and ERROR evaluations (coverage gaps, not findings)
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: gaps, content: {application/json: {schema: {$ref: "#/components/schemas/GapList"}}}}
+  /api/v1/scans/{id}/graph:
+    get:
+      summary: Bounded subgraph with relation states
+      parameters:
+        - {$ref: "#/components/parameters/Id"}
+        - {name: max_nodes, in: query, schema: {type: integer, minimum: 1, maximum: 500, default: 150}}
+        - {name: center, in: query, schema: {type: string}}
+      responses:
+        "200": {description: graph, content: {application/json: {schema: {$ref: "#/components/schemas/GraphView"}}}}
+  /api/v1/scans/{id}/paths:
+    get:
+      summary: Potential paths ordered by priority (defensive analysis; not demonstrated access)
+      parameters:
+        - {$ref: "#/components/parameters/Id"}
+        - {name: min_confidence, in: query, schema: {type: string, enum: [HIGH, MEDIUM, LOW]}}
+        - {name: destination, in: query, schema: {type: string}}
+      responses:
+        "200": {description: paths, content: {application/json: {schema: {$ref: "#/components/schemas/PathsView"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}/choke-points:
+    get:
+      summary: Choke points ordered by the number of paths they cut
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: choke points, content: {application/json: {schema: {$ref: "#/components/schemas/ChokePointList"}}}}
+  /api/v1/scans/{id}/export:
+    get:
+      summary: Sanitized export (JSON or CSV)
+      parameters:
+        - {$ref: "#/components/parameters/Id"}
+        - {name: format, in: query, schema: {type: string, enum: [json, csv]}}
+      responses:
+        "200":
+          description: export
+          content:
+            application/json: {schema: {type: object}}
+            text/csv: {schema: {type: string}}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/findings/{id}:
+    get:
+      summary: One finding with evidence, priority factors and recommendation
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: finding, content: {application/json: {schema: {$ref: "#/components/schemas/FindingDetail"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/findings/{id}/proposals:
+    post:
+      summary: Propose a code remediation (authorized repository and commit); never published here
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/ProposalRequest"}}}}
+      responses:
+        "202": {description: accepted, content: {application/json: {schema: {$ref: "#/components/schemas/ProposalAccepted"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/drift/comparisons:
+    post:
+      summary: Compare a terraform baseline scan with a live scan
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/DriftRequest"}}}}
+      responses:
+        "202": {description: accepted, content: {application/json: {schema: {$ref: "#/components/schemas/DriftAccepted"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /api/v1/drift/comparisons/{id}:
+    get:
+      summary: Drift results
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: comparison, content: {application/json: {schema: {$ref: "#/components/schemas/DriftComparison"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/proposals/{id}:
+    get:
+      summary: Proposal with diff, validation and approval state
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: proposal, content: {application/json: {schema: {$ref: "#/components/schemas/ProposalView"}}}}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/proposals/{id}/diff:
+    get:
+      summary: Unified diff (export when GitHub is not configured)
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      responses:
+        "200": {description: diff, content: {text/x-diff: {schema: {type: string}}}}
+  /api/v1/proposals/{id}/approve:
+    post:
+      summary: Approve, bound to the patch hash and base SHA, for one hour
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/ApproveRequest"}}}}
+      responses:
+        "200": {description: approved, content: {application/json: {schema: {$ref: "#/components/schemas/ApproveResponse"}}}}
+        "409": {$ref: "#/components/responses/Error"}
+  /api/v1/proposals/{id}/publish:
+    post:
+      summary: Explicit publication as a draft PR (re-checks base SHA, patch hash, approval expiry)
+      parameters: [{$ref: "#/components/parameters/Id"}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/PublishRequest"}}}}
+      responses:
+        "200": {description: published, content: {application/json: {schema: {$ref: "#/components/schemas/PublishResponse"}}}}
+        "409": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+    session: {type: apiKey, in: cookie, name: cspm_session}
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string}}
+    Cursor: {name: cursor, in: query, schema: {type: string}}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+  responses:
+    Error:
+      description: error envelope
+      content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}
+  schemas:
+    Status:
+      type: object
+      required: [status]
+      properties: {status: {type: string}}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id, retryable]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            request_id: {type: string}
+            retryable: {type: boolean}
+    LoginRequest:
+      type: object
+      required: [token]
+      properties: {token: {type: string, maxLength: 256}}
+    LoginResponse:
+      type: object
+      required: [role, csrf_token]
+      properties: {role: {type: string}, csrf_token: {type: string}}
+    Me:
+      type: object
+      required: [role, name, workspace_id]
+      properties: {role: {type: string, enum: [viewer, operator]}, name: {type: string}, workspace_id: {type: string}}
+    Catalog:
+      type: object
+      required: [bundle_version, policies]
+      properties:
+        bundle_version: {type: string}
+        note: {type: string}
+        policies:
+          type: array
+          items:
+            type: object
+            required: [policy_id, version, severity, title, level, applicable_types]
+            properties:
+              policy_id: {type: string}
+              version: {type: integer}
+              severity: {type: string, enum: [low, medium, high, critical]}
+              title: {type: string}
+              level: {type: string, enum: [M, V, E1, E2]}
+              applicable_types: {type: array, items: {type: string}}
+              coverage_rule: {type: boolean}
+    Settings:
+      type: object
+      required: [retention_days, policy_bundle, integrations]
+      properties: {retention_days: {type: integer}, policy_bundle: {type: string}, baseline: {type: string}, integrations: {type: object}}
+    AuditList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [actor, action, target, at]
+            properties: {actor: {type: string}, action: {type: string}, target: {type: string}, details: {type: object}, request_id: {type: string}, at: {type: string, format: date-time}}
+    CreateSourceRequest:
+      type: object
+      required: [name, provider, mode, scope]
+      additionalProperties: false
+      properties:
+        name: {type: string, maxLength: 64}
+        provider: {type: string, enum: [aws, terraform, kubernetes, azure]}
+        mode: {type: string, enum: [DEMO, OFFLINE, LIVE]}
+        scope:
+          description: "aws: {account_id, regions, services}; terraform: {repository, workspace}"
+          type: object
+    Source:
+      type: object
+      required: [id, name, provider, mode, allowed_scope, created_at]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        provider: {type: string}
+        mode: {type: string}
+        allowed_scope: {type: object}
+        created_at: {type: string, format: date-time}
+    SourceList:
+      type: object
+      required: [items]
+      properties: {items: {type: array, items: {$ref: "#/components/schemas/Source"}}}
+    ImportResult:
+      type: object
+      required: [import_id, resource_count, format_version, summary, coverage]
+      properties:
+        import_id: {type: string}
+        resource_count: {type: integer}
+        format_version: {type: string}
+        summary: {type: object}
+        coverage: {type: array, items: {$ref: "#/components/schemas/CoverageEntry"}}
+    CreateScanRequest:
+      type: object
+      required: [source_id]
+      additionalProperties: false
+      properties:
+        source_id: {type: string}
+        scope: {type: object}
+        import_id: {type: string}
+    ScanAccepted:
+      type: object
+      required: [scan_id, status]
+      properties: {scan_id: {type: string}, status: {type: string}}
+    CancelAccepted:
+      type: object
+      required: [scan_id, status, cancel_requested]
+      properties: {scan_id: {type: string}, status: {type: string}, cancel_requested: {type: boolean}}
+    CoverageEntry:
+      type: object
+      required: [collector, region, status, pages, count, required]
+      properties:
+        collector: {type: string}
+        region: {type: string}
+        status: {type: string, enum: [COMPLETE, PARTIAL, DENIED, ERROR, UNSUPPORTED, SKIPPED]}
+        pages: {type: integer}
+        count: {type: integer}
+        error_code: {type: string}
+        detail: {type: string}
+        required: {type: boolean}
+    Scan:
+      type: object
+      required: [id, source_id, status, phase, scope, scope_hash, policy_version, cancel_requested, graph_state, counts, coverage, created_at]
+      properties:
+        id: {type: string}
+        source_id: {type: string}
+        import_id: {type: string}
+        status: {type: string, enum: [QUEUED, COLLECTING, NORMALIZING, EVALUATING, PUBLISHING, COMPLETED, PARTIAL, FAILED, CANCELLED]}
+        phase: {type: string}
+        scope: {type: object}
+        scope_hash: {type: string}
+        policy_version: {type: string}
+        cancel_requested: {type: boolean}
+        error_code: {type: string}
+        error_message: {type: string}
+        snapshot_id: {type: string}
+        graph_state: {type: string, enum: [PENDING, READY, ERROR]}
+        counts: {type: object}
+        coverage: {type: array, items: {$ref: "#/components/schemas/CoverageEntry"}}
+        created_at: {type: string, format: date-time}
+        started_at: {type: string, format: date-time}
+        finished_at: {type: string, format: date-time}
+    ScanPage:
+      type: object
+      required: [items]
+      properties: {items: {type: array, items: {$ref: "#/components/schemas/Scan"}}, next_cursor: {type: string}}
+    Resource:
+      type: object
+      required: [resource_key, type, region, name, provider, attributes, field_states, provenance, observed_at, hash]
+      properties:
+        resource_key: {type: string}
+        type: {type: string}
+        region: {type: string}
+        name: {type: string}
+        provider: {type: string}
+        attributes: {type: object}
+        field_states: {type: object}
+        tags: {type: object}
+        derived_fields: {type: array, items: {type: string}}
+        provenance: {type: object}
+        terraform: {type: object}
+        observed_at: {type: string, format: date-time}
+        hash: {type: string}
+    ResourcePage:
+      type: object
+      required: [items]
+      properties: {items: {type: array, items: {$ref: "#/components/schemas/Resource"}}, next_cursor: {type: string}}
+    ScoreRange:
+      type: object
+      required: [min, max, factors, formula, version]
+      properties:
+        min: {type: integer}
+        max: {type: integer}
+        factors: {type: object}
+        formula: {type: string}
+        version: {type: string}
+    Finding:
+      type: object
+      required: [id, fingerprint, resource_key, resource_type, policy_id, policy_version, title, severity, priority, confidence, lifecycle, reason_code, evidence, first_seen, last_seen]
+      properties:
+        id: {type: string}
+        fingerprint: {type: string}
+        resource_key: {type: string}
+        resource_type: {type: string}
+        resource_name: {type: string}
+        policy_id: {type: string}
+        policy_version: {type: integer}
+        title: {type: string}
+        severity: {type: string, enum: [low, medium, high, critical]}
+        priority: {$ref: "#/components/schemas/ScoreRange"}
+        confidence: {type: string, enum: [HIGH, MEDIUM, LOW]}
+        lifecycle: {type: string, enum: [NEW, PERSISTING, RESOLVED, NOT_REASSESSED]}
+        reason_code: {type: string}
+        evidence: {type: object}
+        remediation_template_id: {type: string}
+        recommendation: {type: string}
+        first_seen: {type: string, format: date-time}
+        last_seen: {type: string, format: date-time}
+    FindingPage:
+      type: object
+      required: [items]
+      properties: {items: {type: array, items: {$ref: "#/components/schemas/Finding"}}, next_cursor: {type: string}}
+    FindingDetail:
+      type: object
+      required: [finding, scan_id, snapshot_id, provider]
+      properties: {finding: {$ref: "#/components/schemas/Finding"}, scan_id: {type: string}, snapshot_id: {type: string}, provider: {type: string}}
+    GapList:
+      type: object
+      required: [items]
+      properties:
+        note: {type: string}
+        items:
+          type: array
+          items:
+            type: object
+            required: [resource_key, policy_id, status, reason_code]
+            properties: {resource_key: {type: string}, policy_id: {type: string}, status: {type: string, enum: [UNKNOWN, ERROR]}, reason_code: {type: string}}
+    Relation:
+      type: object
+      required: [from_key, to_key, kind, state, evidence_ref, observed_at]
+      properties:
+        from_key: {type: string}
+        to_key: {type: string}
+        kind: {type: string}
+        state: {type: string, enum: [OBSERVED, INFERRED, UNKNOWN]}
+        evidence_ref: {type: string}
+        observed_at: {type: string, format: date-time}
+    GraphView:
+      type: object
+      required: [graph_state, nodes, relations, truncated]
+      properties:
+        graph_state: {type: string, enum: [PENDING, READY, ERROR]}
+        nodes:
+          type: array
+          items:
+            type: object
+            required: [key, kind, type, name]
+            properties: {key: {type: string}, kind: {type: string}, type: {type: string}, name: {type: string}, classification: {type: string}}
+        relations: {type: array, items: {$ref: "#/components/schemas/Relation"}}
+        truncated: {type: boolean}
+    Path:
+      type: object
+      required: [path_id, node_keys, relation_kinds, states, steps, confidence, priority, destination, disclaimer]
+      properties:
+        path_id: {type: string}
+        node_keys: {type: array, items: {type: string}}
+        relation_kinds: {type: array, items: {type: string}}
+        states: {type: array, items: {type: string, enum: [OBSERVED, INFERRED, UNKNOWN]}}
+        steps: {type: array, items: {$ref: "#/components/schemas/Step"}}
+        confidence: {type: string, enum: [HIGH, MEDIUM, LOW]}
+        priority: {$ref: "#/components/schemas/ScoreRange"}
+        destination: {type: string}
+        disclaimer: {type: string}
+    Step:
+      type: object
+      required: [from, to, kind, state, evidence_ref]
+      properties:
+        from: {type: string}
+        to: {type: string}
+        kind: {type: string, enum: [EXPOSED_TO, RUNS_AS, MAY_ASSUME, POLICY_GRANTS]}
+        state: {type: string, enum: [OBSERVED, INFERRED, UNKNOWN]}
+        evidence_ref: {type: string}
+    ChokePoint:
+      type: object
+      required: [node_key, paths_cut, path_ids]
+      properties: {node_key: {type: string}, paths_cut: {type: integer}, path_ids: {type: array, items: {type: string}}}
+    PathsView:
+      type: object
+      required: [graph_state, paths, choke_points, truncated, disclaimer]
+      properties:
+        graph_state: {type: string, enum: [PENDING, READY, ERROR]}
+        paths: {type: array, items: {$ref: "#/components/schemas/Path"}}
+        choke_points: {type: array, items: {$ref: "#/components/schemas/ChokePoint"}}
+        truncated: {type: boolean}
+        truncate_reason: {type: string}
+        disclaimer: {type: string}
+    ChokePointList:
+      type: object
+      required: [graph_state, items, disclaimer]
+      properties:
+        graph_state: {type: string}
+        items: {type: array, items: {$ref: "#/components/schemas/ChokePoint"}}
+        disclaimer: {type: string}
+    DriftRequest:
+      type: object
+      required: [baseline_id, observed_id]
+      additionalProperties: false
+      properties:
+        baseline_id: {type: string, description: scan id of a terraform import scan}
+        observed_id: {type: string, description: scan id of an aws scan}
+        confirmation:
+          type: object
+          required: [commit, workspace, applied_at, account_id]
+          properties: {commit: {type: string}, workspace: {type: string}, applied_at: {type: string, format: date-time}, account_id: {type: string}}
+        mappings:
+          type: array
+          items:
+            type: object
+            required: [tf_address, live_key]
+            properties: {tf_address: {type: string}, live_key: {type: string}}
+    DriftAccepted:
+      type: object
+      required: [comparison_id, job_id]
+      properties: {comparison_id: {type: string}, job_id: {type: string}}
+    DriftComparison:
+      type: object
+      required: [id, baseline_snapshot_id, observed_snapshot_id, mode, status, diffs, created_at]
+      properties:
+        id: {type: string}
+        baseline_snapshot_id: {type: string}
+        observed_snapshot_id: {type: string}
+        confirmation: {type: object}
+        operator_mappings: {type: array, items: {type: object}}
+        mode: {type: string}
+        status: {type: string, enum: [QUEUED, COMPLETED, FAILED]}
+        error_code: {type: string}
+        diffs:
+          type: array
+          items:
+            type: object
+            required: [resource_type, state, security_relevant, mode, drift_rule_status]
+            properties:
+              tf_address: {type: string}
+              live_key: {type: string}
+              resource_type: {type: string}
+              field_path: {type: string}
+              state: {type: string, enum: [MATCH, DIFFERENT, UNKNOWN, UNMAPPED, AMBIGUOUS, MISSING_CONFIRMED, UNMANAGED_CANDIDATE]}
+              security_relevant: {type: boolean}
+              mode: {type: string}
+              drift_rule_status: {type: string}
+        created_at: {type: string, format: date-time}
+        finished_at: {type: string, format: date-time}
+    ProposalRequest:
+      type: object
+      required: [repository, base_sha, template_id]
+      additionalProperties: false
+      properties:
+        repository: {type: string}
+        base_sha: {type: string, pattern: "^[0-9a-f]{40}$"}
+        template_id: {type: string, enum: [s3-block-public-access, s3-versioning]}
+        base_branch: {type: string}
+    ProposalAccepted:
+      type: object
+      required: [proposal_id, state]
+      properties: {proposal_id: {type: string}, state: {type: string}}
+    ProposalView:
+      type: object
+      required: [id, finding_id, state, proposal]
+      properties: {id: {type: string}, finding_id: {type: string}, state: {type: string, enum: [DRAFT, VALIDATING, VALIDATED, REJECTED, INCOMPLETE, APPROVED, PUBLISHED, FAILED]}, proposal: {type: object}}
+    ApproveRequest:
+      type: object
+      required: [patch_hash]
+      additionalProperties: false
+      properties: {patch_hash: {type: string}, acknowledge_incomplete: {type: boolean}}
+    ApproveResponse:
+      type: object
+      required: [proposal_id, state]
+      properties: {proposal_id: {type: string}, state: {type: string}, approval_expires_at: {type: string, format: date-time}}
+    PublishRequest:
+      type: object
+      required: [confirm, patch_hash, base_sha]
+      additionalProperties: false
+      properties: {confirm: {type: boolean}, patch_hash: {type: string}, base_sha: {type: string}}
+    PublishResponse:
+      type: object
+      required: [proposal_id, state, pr_ref]
+      properties: {proposal_id: {type: string}, state: {type: string}, pr_ref: {type: string}}

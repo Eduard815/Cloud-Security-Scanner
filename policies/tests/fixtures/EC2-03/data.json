@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "encrypted": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encrypted": false
+     },
+     "key": "fixture:aws.ec2.volume",
+     "type": "aws.ec2.volume"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "encrypted": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encrypted": true
+     },
+     "key": "fixture:aws.ec2.volume",
+     "type": "aws.ec2.volume"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "encrypted": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.volume",
+     "type": "aws.ec2.volume"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.instance",
+     "type": "aws.ec2.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_03",
+ "policy_id": "EC2-03"
+}

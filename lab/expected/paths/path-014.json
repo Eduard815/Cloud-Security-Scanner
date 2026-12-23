@@ -1,0 +1,36 @@
+{
+ "case_id": "path-014",
+ "snapshot_fixture": "lab/fixtures/paths/mixed-confidence.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "s3:reports"
+   ],
+   "relations": [
+    "EXPOSED_TO"
+   ],
+   "expected_confidence": "HIGH"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-1",
+    "iam-role:r",
+    "s3:reports"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  }
+ ],
+ "expected_choke_points": [
+  "ec2:i-1",
+  "iam-role:r"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

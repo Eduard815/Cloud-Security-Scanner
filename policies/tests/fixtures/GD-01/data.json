@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "enabled": false
+     },
+     "key": "fixture:aws.guardduty.region_status",
+     "type": "aws.guardduty.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "enabled": true
+     },
+     "key": "fixture:aws.guardduty.region_status",
+     "type": "aws.guardduty.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.guardduty.region_status",
+     "type": "aws.guardduty.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.vpc",
+     "type": "aws.ec2.vpc"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.guardduty.gd_01",
+ "policy_id": "GD-01"
+}

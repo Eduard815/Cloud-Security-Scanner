@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "encryption_at_host": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption_at_host": false
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "encryption_at_host": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "encryption_at_host": true
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "encryption_at_host": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.compute.az_vm_03",
+ "policy_id": "AZ-VM-03"
+}

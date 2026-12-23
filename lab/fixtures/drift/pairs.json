@@ -1,0 +1,2105 @@
+{
+ "account_id": "111122223333",
+ "region": "eu-central-1",
+ "pairs": [
+  {
+   "case_id": "drift-01",
+   "description": "Identical security configuration: every field MATCH.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "MATCH"
+    },
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "public_access_block.block_public_policy",
+     "state": "MATCH"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-02",
+   "description": "Versioning suspended in the console after apply: DIFFERENT on a security field.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Suspended"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "DIFFERENT"
+    },
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "encryption.sse_algorithm",
+     "state": "MATCH"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-03",
+   "description": "Same attached policies listed in a different order: MATCH (set comparator).",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.iam.role",
+     "native_id": "aws_iam_role.app",
+     "name": "aws_iam_role.app",
+     "resource_key": "terraform:lab/drift:aws_iam_role.app",
+     "data": {
+      "role_name": "app",
+      "permissions_boundary_arn": "",
+      "attached_policy_arns": [
+       "arn:aws:iam::aws:policy/B",
+       "arn:aws:iam::aws:policy/A"
+      ]
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_iam_role.app",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.iam.role",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.iam.role",
+     "native_id": "app",
+     "name": "app",
+     "data": {
+      "role_name": "app",
+      "permissions_boundary_arn": "",
+      "attached_policy_arns": [
+       "arn:aws:iam::aws:policy/A",
+       "arn:aws:iam::aws:policy/B"
+      ]
+     },
+     "collector": "aws.iam",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_iam_role.app",
+     "field_path": "attached_policy_arns",
+     "state": "MATCH"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-04",
+   "description": "Implicit AWS default encryption in the plan vs explicit AES256 observed: MATCH.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "encryption.sse_algorithm",
+     "state": "MATCH"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-05",
+   "description": "Bucket renamed in code (new name not yet applied): planned resource MISSING_CONFIRMED, old live bucket UNMANAGED_CANDIDATE.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data-v2",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "state": "MISSING_CONFIRMED"
+    },
+    {
+     "live_key": "aws:111122223333:eu-central-1:aws.s3.bucket:lab-data",
+     "state": "UNMANAGED_CANDIDATE"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-06",
+   "description": "Planned replacement of an RDS instance; live is public: DIFFERENT and flagged replace.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.rds.instance",
+     "native_id": "aws_db_instance.orders",
+     "name": "aws_db_instance.orders",
+     "resource_key": "terraform:lab/drift:aws_db_instance.orders",
+     "data": {
+      "identifier": "orders",
+      "publicly_accessible": false,
+      "storage_encrypted": true,
+      "deletion_protection": true,
+      "backup_retention_period": 7,
+      "tags": {
+       "owner": "db"
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.rds.instance",
+      "actions": [
+       "delete",
+       "create"
+      ],
+      "replace": true
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.rds.instance",
+     "native_id": "orders",
+     "name": "orders",
+     "data": {
+      "identifier": "orders",
+      "publicly_accessible": true,
+      "storage_encrypted": true,
+      "deletion_protection": true,
+      "backup_retention_period": 7,
+      "tags": {
+       "owner": "db"
+      }
+     },
+     "collector": "aws.rds",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_db_instance.orders",
+     "field_path": "publicly_accessible",
+     "state": "DIFFERENT",
+     "replace": true
+    }
+   ]
+  },
+  {
+   "case_id": "drift-07",
+   "description": "Partial import: S3 inventory incomplete, so a missing bucket is UNMAPPED, never MISSING_CONFIRMED, and nothing is UNMANAGED.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "other",
+     "name": "other",
+     "data": {
+      "name": "other",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "PARTIAL",
+     "error_code": "AccessDenied"
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "PARTIAL"
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "state": "UNMAPPED"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-08",
+   "description": "Same RDS identifier but in another region: no mapping across regions.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.rds.instance",
+     "native_id": "aws_db_instance.orders",
+     "name": "aws_db_instance.orders",
+     "resource_key": "terraform:lab/drift:aws_db_instance.orders",
+     "data": {
+      "identifier": "orders",
+      "publicly_accessible": false,
+      "storage_encrypted": true,
+      "deletion_protection": true,
+      "backup_retention_period": 7,
+      "tags": {
+       "owner": "db"
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.rds.instance",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-west-1",
+     "type": "aws.rds.instance",
+     "native_id": "orders",
+     "name": "orders",
+     "data": {
+      "identifier": "orders",
+      "publicly_accessible": false,
+      "storage_encrypted": true,
+      "deletion_protection": true,
+      "backup_retention_period": 7,
+      "tags": {
+       "owner": "db"
+      }
+     },
+     "collector": "aws.rds",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_db_instance.orders",
+     "state": "MISSING_CONFIRMED"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-09",
+   "description": "Baseline never confirmed as applied: results are INTENT_VS_LIVE even where values differ.",
+   "confirmation": null,
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Suspended"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "INTENT_VS_LIVE",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "DIFFERENT"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-10",
+   "description": "Two planned resources claim the same live bucket: AMBIGUOUS for both.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    },
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "module.copy.aws_s3_bucket.data",
+     "name": "module.copy.aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:module.copy.aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "module.copy.aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "state": "AMBIGUOUS"
+    },
+    {
+     "tf_address": "module.copy.aws_s3_bucket.data",
+     "state": "AMBIGUOUS"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-11",
+   "description": "Block Public Access not managed by the plan: the four BPA fields are UNKNOWN, not MATCH.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      }
+     },
+     "unknown": [
+      "public_access_block"
+     ],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": false,
+       "ignore_public_acls": false,
+       "block_public_policy": false,
+       "restrict_public_buckets": false
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "public_access_block.block_public_acls",
+     "state": "UNKNOWN"
+    },
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "MATCH"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-12",
+   "description": "Live field unreadable (AccessDenied): UNKNOWN, no drift concluded.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z",
+     "field_errors": {
+      "versioning.status": "AccessDenied"
+     }
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "UNKNOWN"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-13",
+   "description": "Bucket name unknown in the plan (bucket_prefix); the operator selected the live bucket: compared, verified_by operator.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.logs",
+     "name": "aws_s3_bucket.logs",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.logs",
+     "data": {
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [
+      "name"
+     ],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.logs",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-logs-123",
+     "name": "lab-logs-123",
+     "data": {
+      "name": "lab-logs-123",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [
+    {
+     "tf_address": "aws_s3_bucket.logs",
+     "live_key": "aws:111122223333:eu-central-1:aws.s3.bucket:lab-logs-123",
+     "verified_by": "operator"
+    }
+   ],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.logs",
+     "field_path": "versioning.status",
+     "state": "MATCH",
+     "verified_by": "operator"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-14",
+   "description": "Operator maps a bucket to an RDS instance: incompatible types are refused (UNMAPPED).",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "111122223333"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.rds.instance",
+     "native_id": "orders",
+     "name": "orders",
+     "data": {
+      "identifier": "orders",
+      "publicly_accessible": false,
+      "storage_encrypted": true,
+      "deletion_protection": true,
+      "backup_retention_period": 7,
+      "tags": {
+       "owner": "db"
+      }
+     },
+     "collector": "aws.rds",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "live_key": "aws:111122223333:eu-central-1:aws.rds.instance:orders",
+     "verified_by": "operator"
+    }
+   ],
+   "expected_mode": "DRIFT",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "state": "UNMAPPED",
+     "reason": "INCOMPATIBLE_TYPES"
+    }
+   ]
+  },
+  {
+   "case_id": "drift-15",
+   "description": "Confirmation for another account: never DRIFT.",
+   "confirmation": {
+    "commit": "4f9d2c1a7b",
+    "workspace": "lab/drift",
+    "applied_at": "2026-11-30T12:00:00Z",
+    "account_id": "999988887777"
+   },
+   "baseline": [
+    {
+     "provider": "terraform",
+     "scope_id": "lab/drift",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "aws_s3_bucket.data",
+     "name": "aws_s3_bucket.data",
+     "resource_key": "terraform:lab/drift:aws_s3_bucket.data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "unknown": [],
+     "collector": "terraform",
+     "operation": "plan",
+     "observed_at": "2026-12-01T00:00:00Z",
+     "terraform": {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "provider_name": "aws",
+      "source_type": "aws.s3.bucket",
+      "actions": [
+       "no-op"
+      ],
+      "replace": false
+     }
+    }
+   ],
+   "observed": [
+    {
+     "provider": "aws",
+     "scope_id": "111122223333",
+     "region": "eu-central-1",
+     "type": "aws.s3.bucket",
+     "native_id": "lab-data",
+     "name": "lab-data",
+     "data": {
+      "name": "lab-data",
+      "versioning": {
+       "status": "Enabled"
+      },
+      "encryption": {
+       "sse_algorithm": "AES256",
+       "source": "aws_default"
+      },
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      },
+      "tags": {
+       "owner": "data"
+      },
+      "public_access_block": {
+       "block_public_acls": true,
+       "ignore_public_acls": true,
+       "block_public_policy": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "collector": "aws.s3",
+     "operation": "describe",
+     "observed_at": "2026-12-02T00:00:00Z"
+    }
+   ],
+   "coverage": [
+    {
+     "collector": "aws.s3",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.s3",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.rds",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.iam",
+     "region": "global",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    },
+    {
+     "collector": "aws.ec2",
+     "region": "eu-central-1",
+     "status": "COMPLETE",
+     "pages": 1,
+     "count": 1,
+     "required": true
+    }
+   ],
+   "operator_mappings": [],
+   "expected_mode": "INTENT_VS_LIVE",
+   "expected": [
+    {
+     "tf_address": "aws_s3_bucket.data",
+     "field_path": "versioning.status",
+     "state": "MATCH"
+    }
+   ]
+  }
+ ]
+}

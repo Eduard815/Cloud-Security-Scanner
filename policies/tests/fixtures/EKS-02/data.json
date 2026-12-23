@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "secrets_encryption": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "secrets_encryption": false
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "secrets_encryption": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "secrets_encryption": true
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "secrets_encryption": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.vpc",
+     "type": "aws.ec2.vpc"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.eks.eks_02",
+ "policy_id": "EKS-02"
+}

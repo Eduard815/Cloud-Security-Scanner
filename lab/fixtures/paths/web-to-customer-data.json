@@ -1,0 +1,87 @@
+{
+ "case_id": "path-001",
+ "description": "Two exposed web instances run as web-role, which may read customer data; public assets are not sensitive.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-web01",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-web01"
+  },
+  {
+   "key": "ec2:i-web02",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-web02"
+  },
+  {
+   "key": "iam-role:web-role",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:web-role"
+  },
+  {
+   "key": "s3:customer-data",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:customer-data",
+   "classification": "sensitive"
+  },
+  {
+   "key": "s3:public-assets",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:public-assets"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-web01",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-web01"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-web02",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-web02"
+  },
+  {
+   "from_key": "ec2:i-web01",
+   "to_key": "iam-role:web-role",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-web01->iam-role:web-role"
+  },
+  {
+   "from_key": "ec2:i-web02",
+   "to_key": "iam-role:web-role",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-web02->iam-role:web-role"
+  },
+  {
+   "from_key": "iam-role:web-role",
+   "to_key": "s3:customer-data",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:web-role->s3:customer-data"
+  },
+  {
+   "from_key": "iam-role:web-role",
+   "to_key": "s3:public-assets",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:web-role->s3:public-assets"
+  }
+ ]
+}

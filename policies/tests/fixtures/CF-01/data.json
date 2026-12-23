@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "viewer_protocol_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "viewer_protocol_policies": [
+       "redirect-to-https",
+       "allow-all"
+      ]
+     },
+     "key": "fixture:aws.cloudfront.distribution",
+     "type": "aws.cloudfront.distribution"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "viewer_protocol_policies": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "viewer_protocol_policies": [
+       "redirect-to-https",
+       "https-only"
+      ]
+     },
+     "key": "fixture:aws.cloudfront.distribution",
+     "type": "aws.cloudfront.distribution"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "viewer_protocol_policies": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.cloudfront.distribution",
+     "type": "aws.cloudfront.distribution"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.cloudfront.cf_01",
+ "policy_id": "CF-01"
+}

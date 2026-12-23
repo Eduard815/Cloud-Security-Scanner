@@ -1,0 +1,54 @@
+{
+ "case_id": "path-003",
+ "description": "Exposure could not be confirmed (security group ingress unreadable): the path is LOW.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-app",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-app"
+  },
+  {
+   "key": "iam-role:app",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:app"
+  },
+  {
+   "key": "rds:orders",
+   "kind": "Resource",
+   "type": "aws.rds.instance",
+   "name": "rds:orders",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-app",
+   "kind": "EXPOSED_TO",
+   "state": "UNKNOWN",
+   "evidence_ref": "external->ec2:i-app"
+  },
+  {
+   "from_key": "ec2:i-app",
+   "to_key": "iam-role:app",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-app->iam-role:app"
+  },
+  {
+   "from_key": "iam-role:app",
+   "to_key": "rds:orders",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:app->rds:orders"
+  }
+ ]
+}

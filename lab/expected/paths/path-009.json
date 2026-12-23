@@ -1,0 +1,11 @@
+{
+ "case_id": "path-009",
+ "snapshot_fixture": "lab/fixtures/paths/visit-limit.json",
+ "expected_paths": [],
+ "expected_choke_points": [
+  "iam-role:shared"
+ ],
+ "must_not_find": [],
+ "expect_truncated": true,
+ "min_paths": 50
+}

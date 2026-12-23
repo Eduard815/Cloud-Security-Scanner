@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "designated_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_logging": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_logging": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "designated_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_logging": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_logging": true
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "designated_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_logging": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "designated_trail": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_logging": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_logging": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.cloudtrail.ct_01",
+ "policy_id": "CT-01"
+}

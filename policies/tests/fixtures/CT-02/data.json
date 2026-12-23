@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "require_multi_region_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_multi_region_trail": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_multi_region_trail": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "require_multi_region_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_multi_region_trail": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_multi_region_trail": true
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_multi_region_trail": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_multi_region_trail": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_multi_region_trail": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "is_multi_region_trail": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "is_multi_region_trail": false
+     },
+     "key": "fixture:aws.cloudtrail.trail",
+     "type": "aws.cloudtrail.trail"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.cloudtrail.ct_02",
+ "policy_id": "CT-02"
+}

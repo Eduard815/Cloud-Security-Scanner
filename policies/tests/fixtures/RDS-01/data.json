@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "publicly_accessible": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "publicly_accessible": true
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "publicly_accessible": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "publicly_accessible": false
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "publicly_accessible": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_private": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "publicly_accessible": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "publicly_accessible": true
+     },
+     "key": "fixture:aws.rds.instance",
+     "type": "aws.rds.instance"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.rds.rds_01",
+ "policy_id": "RDS-01"
+}

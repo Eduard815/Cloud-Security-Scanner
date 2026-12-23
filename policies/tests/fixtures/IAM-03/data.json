@@ -1,0 +1,133 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "account_id": "111122223333",
+     "allowed_trust_principal_types": [
+      "Service"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "trust_policy": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "trust_policy": {
+       "Statement": [
+        {
+         "Action": "sts:AssumeRole",
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::999988887777:root"
+         }
+        }
+       ],
+       "Version": "2012-10-17"
+      }
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "account_id": "111122223333",
+     "allowed_trust_principal_types": [
+      "Service"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "trust_policy": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "trust_policy": {
+       "Statement": [
+        {
+         "Action": "sts:AssumeRole",
+         "Effect": "Allow",
+         "Principal": {
+          "Service": "ec2.amazonaws.com"
+         }
+        }
+       ],
+       "Version": "2012-10-17"
+      }
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "account_id": "111122223333",
+     "allowed_trust_principal_types": [
+      "Service"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "trust_policy": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "trust_policy": {
+       "Statement": [
+        {
+         "Action": "sts:AssumeRole",
+         "Condition": {
+          "StringEquals": {
+           "sts:ExternalId": "x"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::999988887777:root"
+         }
+        }
+       ],
+       "Version": "2012-10-17"
+      }
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.policy",
+     "type": "aws.iam.policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_03",
+ "policy_id": "IAM-03"
+}

@@ -1,0 +1,120 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "hosts": "KNOWN",
+     "tls_hosts": "KNOWN",
+     "tls_sections": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "hosts": [
+       "shop.example"
+      ],
+      "tls_hosts": [
+       "www.example"
+      ],
+      "tls_sections": 1
+     },
+     "key": "fixture:k8s.ingress",
+     "type": "k8s.ingress"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "hosts": "KNOWN",
+     "tls_hosts": "KNOWN",
+     "tls_sections": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "hosts": [
+       "shop.example",
+       "www.example"
+      ],
+      "tls_hosts": [
+       "shop.example",
+       "www.example"
+      ],
+      "tls_sections": 1
+     },
+     "key": "fixture:k8s.ingress",
+     "type": "k8s.ingress"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "hosts": "KNOWN",
+     "tls_hosts": "KNOWN",
+     "tls_sections": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "hosts": [
+       "shop.example"
+      ],
+      "tls_hosts": [],
+      "tls_sections": 0
+     },
+     "key": "fixture:k8s.ingress",
+     "type": "k8s.ingress"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": true
+    },
+    "field_states": {
+     "hosts": "KNOWN",
+     "tls_hosts": "KNOWN",
+     "tls_sections": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "hosts": [
+       "internal"
+      ],
+      "tls_hosts": [],
+      "tls_sections": 0
+     },
+     "key": "fixture:k8s.ingress",
+     "type": "k8s.ingress"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.network.k8s_16",
+ "policy_id": "K8S-16"
+}

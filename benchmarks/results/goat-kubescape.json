@@ -1,0 +1,210 @@
+{
+ "labels": "goat-labels-v2",
+ "labels_sha256": "04bd6f40fcf2fa075716ba6a2c28c48caf8b43d8731fed6388e984f530f6d1a0",
+ "source": {
+  "repository": "https://github.com/madhuakula/kubernetes-goat",
+  "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0"
+ },
+ "kubescape_version": "v4.0.21",
+ "kubescape_generation_time": "2026-12-14T18:33:10Z",
+ "cspm_policy_bundle": "bundle-1edb83ef38a3",
+ "compared_cases": 63,
+ "no_result": 2,
+ "cspm": {
+  "agreement": 63,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "kubescape": {
+  "agreement": 61,
+  "precision": 1.0,
+  "recall": 0.935
+ },
+ "per_rule": {
+  "K8S-01": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 10,
+   "cspm_tp": 2,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 2,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0057",
+   "status": "compared"
+  },
+  "K8S-02": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 10,
+   "cspm_tp": 10,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 10,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0016",
+   "status": "compared"
+  },
+  "K8S-03": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 10,
+   "cspm_tp": 10,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 10,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0013",
+   "status": "compared"
+  },
+  "K8S-04": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 9,
+   "cspm_tp": 5,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 4,
+   "ks_fp": 0,
+   "ks_fn": 1,
+   "control": "C-0270+C-0271",
+   "status": "compared"
+  },
+  "K8S-05": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 10,
+   "cspm_tp": 1,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 1,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0038+C-0041",
+   "status": "compared"
+  },
+  "K8S-06": {
+   "cases": 10,
+   "compared": 10,
+   "no_result": 0,
+   "cspm_agree": 10,
+   "kubescape_agree": 10,
+   "cspm_tp": 0,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 0,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0046",
+   "status": "compared"
+  },
+  "K8S-07": {
+   "cases": 9,
+   "compared": 0,
+   "no_result": 0,
+   "cspm_agree": 0,
+   "kubescape_agree": 0,
+   "cspm_tp": 0,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 0,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0256",
+   "status": "N/C"
+  },
+  "K8S-08": {
+   "cases": 1,
+   "compared": 1,
+   "no_result": 0,
+   "cspm_agree": 1,
+   "kubescape_agree": 0,
+   "cspm_tp": 1,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 0,
+   "ks_fp": 0,
+   "ks_fn": 1,
+   "control": "C-0187",
+   "status": "compared"
+  },
+  "K8S-09": {
+   "cases": 2,
+   "compared": 0,
+   "no_result": 0,
+   "cspm_agree": 0,
+   "kubescape_agree": 0,
+   "cspm_tp": 0,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 0,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0185",
+   "status": "N/C"
+  },
+  "K8S-10": {
+   "cases": 4,
+   "compared": 2,
+   "no_result": 2,
+   "cspm_agree": 2,
+   "kubescape_agree": 2,
+   "cspm_tp": 2,
+   "cspm_fp": 0,
+   "cspm_fn": 0,
+   "ks_tp": 2,
+   "ks_fp": 0,
+   "ks_fn": 0,
+   "control": "C-0206",
+   "status": "compared"
+  }
+ },
+ "disagreements": [
+  {
+   "case_id": "goat-022",
+   "rule": "K8S-04",
+   "object": "default/Deployment/health-check-deployment",
+   "expected": "FAIL",
+   "cspm": "FAIL",
+   "kubescape": "PASS"
+  },
+  {
+   "case_id": "goat-070",
+   "rule": "K8S-08",
+   "object": "big-monolith/Role/secret-reader",
+   "expected": "FAIL",
+   "cspm": "FAIL",
+   "kubescape": "PASS"
+  },
+  {
+   "case_id": "goat-073",
+   "rule": "K8S-10",
+   "object": "/Namespace/default",
+   "expected": "FAIL",
+   "cspm": "FAIL",
+   "kubescape": "NO_RESULT"
+  },
+  {
+   "case_id": "goat-076",
+   "rule": "K8S-10",
+   "object": "/Namespace/kube-system",
+   "expected": "NOT_APPLICABLE",
+   "cspm": "NOT_APPLICABLE",
+   "kubescape": "NO_RESULT"
+  }
+ ],
+ "note": "Same input, labels frozen before both runs, equivalent controls only (benchmarks/mapping.csv). The labels and the cspm rules share an author; Kubescape implements its own rule text, so a disagreement can be a difference of definition rather than an error."
+}

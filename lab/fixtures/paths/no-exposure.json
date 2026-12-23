@@ -1,0 +1,47 @@
+{
+ "case_id": "path-016",
+ "description": "Sensitive data granted to roles, but nothing is exposed: no path.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "iam-role:r",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r"
+  },
+  {
+   "key": "s3:pii",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:pii",
+   "classification": "sensitive"
+  },
+  {
+   "key": "ec2:i-private",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-private"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "ec2:i-private",
+   "to_key": "iam-role:r",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-private->iam-role:r"
+  },
+  {
+   "from_key": "iam-role:r",
+   "to_key": "s3:pii",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r->s3:pii"
+  }
+ ]
+}

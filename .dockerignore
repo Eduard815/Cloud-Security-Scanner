@@ -1,0 +1,12 @@
+.git
+**/node_modules
+web/.next
+**/*.tfplan
+**/*.tfstate*
+.cspm
+.env
+infra/compose/.env
+infra/compose/secrets
+infra/compose/repos
+.tools
+infra/compose/tf-mirror

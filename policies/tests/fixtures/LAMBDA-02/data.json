@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "url_auth_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "url_auth_type": "NONE"
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "url_auth_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "url_auth_type": "NO_URL"
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "url_auth_type": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "url_auth_type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "url_auth_type": "NONE"
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.lambda.lambda_02",
+ "policy_id": "LAMBDA-02"
+}

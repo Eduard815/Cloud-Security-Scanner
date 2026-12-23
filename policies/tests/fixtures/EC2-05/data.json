@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "egress": "KNOWN",
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "egress": [
+       {
+        "cidr_ipv4": [
+         "0.0.0.0/0"
+        ],
+        "cidr_ipv6": [],
+        "description": "all out",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       }
+      ],
+      "ingress": [
+       {
+        "cidr_ipv4": [
+         "10.0.0.0/8"
+        ],
+        "cidr_ipv6": [],
+        "description": "",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       }
+      ]
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "egress": "KNOWN",
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "egress": [],
+      "ingress": [
+       {
+        "cidr_ipv4": [
+         "10.0.0.0/8"
+        ],
+        "cidr_ipv6": [],
+        "description": "https from vpc",
+        "from_port": 443,
+        "protocol": "tcp",
+        "source_security_group_ids": [],
+        "to_port": 443
+       }
+      ]
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "egress": "UNKNOWN",
+     "ingress": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ingress": []
+     },
+     "key": "fixture:aws.ec2.security_group",
+     "type": "aws.ec2.security_group"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.subnet",
+     "type": "aws.ec2.subnet"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_05",
+ "policy_id": "EC2-05"
+}

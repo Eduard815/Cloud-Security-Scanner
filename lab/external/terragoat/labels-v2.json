@@ -1,0 +1,269 @@
+{
+ "version": "terragoat-labels-v2",
+ "source": {
+  "repository": "https://github.com/bridgecrewio/terragoat",
+  "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+  "directory": "terraform/aws"
+ },
+ "written_at": "2026-12-16T00:24:27+00:00",
+ "baseline": "benchmarks/checkov-comparison-baseline.json",
+ "method": "Written from the TerraGoat code and the rule text, before cspm or Checkov ran on TerraGoat. Only verdicts the code decides (or that are UNKNOWN by design) and that have an equivalent Checkov check; types cspm does not model (aws_rds_cluster, aws_iam_user, ...) are not labelled. Same author as the cspm rules. Version 2 keeps every version 1 label and adds labels for the resource types supported after ADR-0011 (KMS, ECR, EKS, Lambda), written from the code and the rule text before cspm ran its new rules on TerraGoat.",
+ "previous": "labels.json (sha256 in labels.sha256), unchanged",
+ "labels": [
+  {
+   "case_id": "tg-001",
+   "address": "aws_db_instance.default",
+   "policy_id": "RDS-01",
+   "expected_status": "FAIL",
+   "reason": "publicly_accessible = true (comparison baseline: everything private)",
+   "checkov": [
+    "CKV_AWS_17"
+   ]
+  },
+  {
+   "case_id": "tg-002",
+   "address": "aws_db_instance.default",
+   "policy_id": "RDS-02",
+   "expected_status": "FAIL",
+   "reason": "storage_encrypted = false",
+   "checkov": [
+    "CKV_AWS_16"
+   ]
+  },
+  {
+   "case_id": "tg-003",
+   "address": "aws_db_instance.default",
+   "policy_id": "RDS-03",
+   "expected_status": "FAIL",
+   "reason": "backup_retention_period = 0, below the baseline minimum of 7",
+   "checkov": [
+    "CKV_AWS_133"
+   ]
+  },
+  {
+   "case_id": "tg-004",
+   "address": "aws_db_instance.default",
+   "policy_id": "RDS-04",
+   "expected_status": "FAIL",
+   "reason": "deletion_protection not set: the provider default is false (baseline requires it everywhere)",
+   "checkov": [
+    "CKV_AWS_293"
+   ]
+  },
+  {
+   "case_id": "tg-005",
+   "address": "aws_security_group.web-node",
+   "policy_id": "EC2-04",
+   "expected_status": "FAIL",
+   "reason": "ingress 0.0.0.0/0 on 22 and 80",
+   "checkov": [
+    "CKV_AWS_24",
+    "CKV_AWS_25",
+    "CKV_AWS_260"
+   ]
+  },
+  {
+   "case_id": "tg-006",
+   "address": "aws_security_group.web-node",
+   "policy_id": "EC2-05",
+   "expected_status": "FAIL",
+   "reason": "no rule has a description",
+   "checkov": [
+    "CKV_AWS_23"
+   ]
+  },
+  {
+   "case_id": "tg-007",
+   "address": "aws_security_group.default",
+   "policy_id": "EC2-04",
+   "expected_status": "PASS",
+   "reason": "its only ingress rule admits the VPC CIDR 172.16.0.0/16, inside the approved 172.16.0.0/12",
+   "checkov": [
+    "CKV_AWS_24",
+    "CKV_AWS_25",
+    "CKV_AWS_260"
+   ]
+  },
+  {
+   "case_id": "tg-008",
+   "address": "aws_security_group.default",
+   "policy_id": "EC2-05",
+   "expected_status": "FAIL",
+   "reason": "its standalone ingress and egress rules have no description",
+   "checkov": [
+    "CKV_AWS_23"
+   ]
+  },
+  {
+   "case_id": "tg-009",
+   "address": "aws_ebs_volume.web_host_storage",
+   "policy_id": "EC2-03",
+   "expected_status": "UNKNOWN",
+   "reason": "encrypted not set: the account-level EBS encryption-by-default setting decides",
+   "checkov": [
+    "CKV_AWS_3"
+   ]
+  },
+  {
+   "case_id": "tg-010",
+   "address": "aws_instance.web_host",
+   "policy_id": "EC2-02",
+   "expected_status": "UNKNOWN",
+   "reason": "no metadata_options: the AMI and the account-level IMDS default decide",
+   "checkov": [
+    "CKV_AWS_79"
+   ]
+  },
+  {
+   "case_id": "tg-011",
+   "address": "aws_instance.db_app",
+   "policy_id": "EC2-02",
+   "expected_status": "UNKNOWN",
+   "reason": "no metadata_options: the AMI and the account-level IMDS default decide",
+   "checkov": [
+    "CKV_AWS_79"
+   ]
+  },
+  {
+   "case_id": "tg-012",
+   "address": "aws_instance.web_host",
+   "policy_id": "EC2-01",
+   "expected_status": "FAIL",
+   "reason": "launched in web_subnet, which has map_public_ip_on_launch = true, without associate_public_ip_address = false",
+   "checkov": [
+    "CKV_AWS_88"
+   ]
+  },
+  {
+   "case_id": "tg-013",
+   "address": "aws_instance.db_app",
+   "policy_id": "EC2-01",
+   "expected_status": "FAIL",
+   "reason": "same subnet: a public IP is assigned at launch",
+   "checkov": [
+    "CKV_AWS_88"
+   ]
+  },
+  {
+   "case_id": "tg-014",
+   "address": "aws_iam_role.ec2role",
+   "policy_id": "IAM-01",
+   "expected_status": "PASS",
+   "reason": "its inline policy grants s3:*, ec2:*, rds:* on *, not * on * (excessive, but not global admin)",
+   "checkov": [
+    "CKV_AWS_62"
+   ]
+  },
+  {
+   "case_id": "tg-015",
+   "address": "aws_iam_role.iam_for_lambda",
+   "policy_id": "IAM-01",
+   "expected_status": "PASS",
+   "reason": "trust policy for lambda only, no policy attached",
+   "checkov": [
+    "CKV_AWS_62"
+   ]
+  },
+  {
+   "case_id": "tg-016",
+   "address": "aws_kms_key.logs_key",
+   "policy_id": "KMS-01",
+   "expected_status": "FAIL",
+   "reason": "customer symmetric key, enable_key_rotation not set (provider default false)",
+   "checkov": [
+    "CKV_AWS_7"
+   ]
+  },
+  {
+   "case_id": "tg-017",
+   "address": "aws_kms_key.logs_key",
+   "policy_id": "KMS-02",
+   "expected_status": "PASS",
+   "reason": "no policy argument: KMS attaches the default key policy (account only)",
+   "checkov": [
+    "CKV_AWS_33"
+   ]
+  },
+  {
+   "case_id": "tg-018",
+   "address": "aws_ecr_repository.repository",
+   "policy_id": "ECR-01",
+   "expected_status": "FAIL",
+   "reason": "no image_scanning_configuration: scan on push off",
+   "checkov": [
+    "CKV_AWS_163"
+   ]
+  },
+  {
+   "case_id": "tg-019",
+   "address": "aws_ecr_repository.repository",
+   "policy_id": "ECR-02",
+   "expected_status": "FAIL",
+   "reason": "image_tag_mutability = MUTABLE",
+   "checkov": [
+    "CKV_AWS_51"
+   ]
+  },
+  {
+   "case_id": "tg-020",
+   "address": "aws_ecr_repository.repository",
+   "policy_id": "ECR-03",
+   "expected_status": "UNKNOWN",
+   "reason": "no aws_ecr_repository_policy in the code; a policy may be set elsewhere",
+   "checkov": [
+    "CKV_AWS_32"
+   ]
+  },
+  {
+   "case_id": "tg-021",
+   "address": "aws_eks_cluster.eks_cluster",
+   "policy_id": "EKS-01",
+   "expected_status": "FAIL",
+   "reason": "endpoint_public_access not set (default true) and public_access_cidrs not set (default 0.0.0.0/0)",
+   "checkov": [
+    "CKV_AWS_38",
+    "CKV_AWS_39"
+   ]
+  },
+  {
+   "case_id": "tg-022",
+   "address": "aws_eks_cluster.eks_cluster",
+   "policy_id": "EKS-02",
+   "expected_status": "FAIL",
+   "reason": "no encryption_config for secrets",
+   "checkov": [
+    "CKV_AWS_58"
+   ]
+  },
+  {
+   "case_id": "tg-023",
+   "address": "aws_eks_cluster.eks_cluster",
+   "policy_id": "EKS-03",
+   "expected_status": "FAIL",
+   "reason": "enabled_cluster_log_types not set: no control-plane log type enabled",
+   "checkov": [
+    "CKV_AWS_37"
+   ]
+  },
+  {
+   "case_id": "tg-024",
+   "address": "aws_lambda_function.analysis_lambda",
+   "policy_id": "LAMBDA-01",
+   "expected_status": "UNKNOWN",
+   "reason": "no aws_lambda_permission in the code; a permission may be added elsewhere",
+   "checkov": [
+    "CKV_AWS_301"
+   ]
+  },
+  {
+   "case_id": "tg-025",
+   "address": "aws_lambda_function.analysis_lambda",
+   "policy_id": "LAMBDA-02",
+   "expected_status": "UNKNOWN",
+   "reason": "no aws_lambda_function_url in the code; a URL may be added elsewhere",
+   "checkov": [
+    "CKV_AWS_258"
+   ]
+  }
+ ]
+}

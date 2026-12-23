@@ -1,0 +1,36 @@
+{
+  "name": "cspm-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Security Scanner UI (same-origin proxy to the Go API; no business logic here)",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "gen:api": "openapi-typescript ../api/openapi.yaml -o src/lib/api-types.ts",
+    "check:api": "openapi-typescript ../api/openapi.yaml -o .api-types.check.ts && node -e \"const fs=require('fs');if(fs.readFileSync('.api-types.check.ts','utf8')!==fs.readFileSync('src/lib/api-types.ts','utf8')){console.error('api-types.ts is stale: run npm run gen:api');process.exit(1)}fs.unlinkSync('.api-types.check.ts')\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/cytoscape": "3.31.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "os_type": "KNOWN",
+     "password_authentication_disabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "os_type": "Linux",
+      "password_authentication_disabled": false
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "os_type": "KNOWN",
+     "password_authentication_disabled": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "os_type": "Linux",
+      "password_authentication_disabled": true
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "os_type": "KNOWN",
+     "password_authentication_disabled": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "os_type": "Linux"
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "os_type": "KNOWN",
+     "password_authentication_disabled": "NOT_APPLICABLE"
+    },
+    "resource": {
+     "attributes": {
+      "os_type": "Windows"
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.compute.az_vm_02",
+ "policy_id": "AZ-VM-02"
+}

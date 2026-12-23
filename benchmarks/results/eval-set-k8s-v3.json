@@ -1,0 +1,201 @@
+{
+  "set_version": "eval-set-k8s-v3",
+  "set_sha256": "c361011446622d51da9977eb36af5c50a86e00b4d73a087ca1bfb36023bcd5cf",
+  "policy_bundle": "bundle-e0dd0f2ade8b",
+  "overall": {
+    "cases": 84,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "status_agreement": 84
+  },
+  "per_rule": {
+    "K8S-01": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-02": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-03": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-04": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-05": {
+      "cases": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "K8S-06": {
+      "cases": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-07": {
+      "cases": 7,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 7
+    },
+    "K8S-08": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-09": {
+      "cases": 5,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-10": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-11": {
+      "cases": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-12": {
+      "cases": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "K8S-13": {
+      "cases": 6,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-14": {
+      "cases": 4,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "K8S-15": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-16": {
+      "cases": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    }
+  },
+  "confusion_matrix": {
+    "ERROR": {},
+    "FAIL": {
+      "FAIL": 40
+    },
+    "NOT_APPLICABLE": {
+      "NOT_APPLICABLE": 13
+    },
+    "PASS": {
+      "PASS": 22
+    },
+    "UNKNOWN": {
+      "UNKNOWN": 9
+    }
+  },
+  "coverage_rules_excluded": {},
+  "mismatches": [],
+  "cases_by_expected_status": {
+    "FAIL": 40,
+    "NOT_APPLICABLE": 13,
+    "PASS": 22,
+    "UNKNOWN": 9
+  },
+  "stale_cases": []
+}

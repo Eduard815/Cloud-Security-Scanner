@@ -1,0 +1,123 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "security_rules": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "security_rules": [
+       {
+        "access": "Allow",
+        "destination_ports": [
+         "*"
+        ],
+        "direction": "Inbound",
+        "name": "r1",
+        "priority": 100,
+        "protocol": "*",
+        "source_prefixes": [
+         "0.0.0.0/0"
+        ]
+       }
+      ]
+     },
+     "key": "fixture:azure.network.nsg",
+     "type": "azure.network.nsg"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "security_rules": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "security_rules": [
+       {
+        "access": "Allow",
+        "destination_ports": [
+         "80",
+         "443"
+        ],
+        "direction": "Inbound",
+        "name": "r1",
+        "priority": 100,
+        "protocol": "Tcp",
+        "source_prefixes": [
+         "Internet"
+        ]
+       },
+       {
+        "access": "Allow",
+        "destination_ports": [
+         "*"
+        ],
+        "direction": "Inbound",
+        "name": "r1",
+        "priority": 100,
+        "protocol": "Tcp",
+        "source_prefixes": [
+         "10.0.0.0/8"
+        ]
+       }
+      ]
+     },
+     "key": "fixture:azure.network.nsg",
+     "type": "azure.network.nsg"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "security_rules": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.network.nsg",
+     "type": "azure.network.nsg"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.network.az_nsg_02",
+ "policy_id": "AZ-NSG-02"
+}

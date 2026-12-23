@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "drop_invalid_header_fields": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "drop_invalid_header_fields": false,
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "drop_invalid_header_fields": "KNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "drop_invalid_header_fields": true,
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "drop_invalid_header_fields": "ERROR",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "type": "application"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "drop_invalid_header_fields": "UNKNOWN",
+     "type": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "type": "network"
+     },
+     "key": "fixture:aws.elbv2.load_balancer",
+     "type": "aws.elbv2.load_balancer"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.elb.elb_02",
+ "policy_id": "ELB-02"
+}

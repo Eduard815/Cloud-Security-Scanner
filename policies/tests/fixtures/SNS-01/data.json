@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "kms_master_key_id": ""
+     },
+     "key": "fixture:aws.sns.topic",
+     "type": "aws.sns.topic"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "kms_master_key_id": "alias/aws/sns"
+     },
+     "key": "fixture:aws.sns.topic",
+     "type": "aws.sns.topic"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "kms_master_key_id": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.sns.topic",
+     "type": "aws.sns.topic"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.sqs.queue",
+     "type": "aws.sqs.queue"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.sns.sns_01",
+ "policy_id": "SNS-01"
+}

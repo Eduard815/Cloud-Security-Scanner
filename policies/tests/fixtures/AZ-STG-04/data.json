@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Allow",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Deny",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "UNKNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_private": false,
+     "source": "azure"
+    },
+    "field_states": {
+     "network_default_action": "KNOWN",
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network_default_action": "Allow",
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.storage.account",
+     "type": "azure.storage.account"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.storage.az_stg_04",
+ "policy_id": "AZ-STG-04"
+}

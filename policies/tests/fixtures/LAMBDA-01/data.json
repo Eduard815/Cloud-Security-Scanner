@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_public": true
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_public": false
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_public": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_public": true
+     },
+     "key": "fixture:aws.lambda.function",
+     "type": "aws.lambda.function"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.lambda.lambda_01",
+ "policy_id": "LAMBDA-01"
+}

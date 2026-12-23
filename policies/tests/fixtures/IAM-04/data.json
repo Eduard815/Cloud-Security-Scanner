@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "owner_tag_key": "owner",
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {
+       "env": "lab"
+      }
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "owner_tag_key": "owner",
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {
+       "owner": "team-a"
+      }
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "require_owner_tag": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "require_owner_tag": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "tags": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "tags": {}
+     },
+     "key": "fixture:aws.iam.role",
+     "type": "aws.iam.role"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_04",
+ "policy_id": "IAM-04"
+}

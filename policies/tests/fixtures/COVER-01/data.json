@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "collector": "KNOWN",
+     "error_code": "KNOWN",
+     "region": "KNOWN",
+     "required": "KNOWN",
+     "status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "collector": "aws.iam",
+      "error_code": "AccessDenied",
+      "region": "global",
+      "required": true,
+      "status": "DENIED"
+     },
+     "key": "fixture:cspm.coverage",
+     "type": "cspm.coverage"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "collector": "KNOWN",
+     "error_code": "KNOWN",
+     "region": "KNOWN",
+     "required": "KNOWN",
+     "status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "collector": "aws.iam",
+      "error_code": "",
+      "region": "global",
+      "required": true,
+      "status": "COMPLETE"
+     },
+     "key": "fixture:cspm.coverage",
+     "type": "cspm.coverage"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "required": "KNOWN",
+     "status": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "collector": "aws.iam"
+     },
+     "key": "fixture:cspm.coverage",
+     "type": "cspm.coverage"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "collector": "KNOWN",
+     "error_code": "KNOWN",
+     "region": "KNOWN",
+     "required": "KNOWN",
+     "status": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "collector": "aws.iam",
+      "error_code": "",
+      "region": "global",
+      "required": false,
+      "status": "PARTIAL"
+     },
+     "key": "fixture:cspm.coverage",
+     "type": "cspm.coverage"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.meta.coverage.cover_01",
+ "policy_id": "COVER-01"
+}

@@ -1,0 +1,196 @@
+{
+ "kubescape_version": "v4.0.21",
+ "generationTime": "2026-12-14T18:33:10Z",
+ "resources": [
+  {
+   "kind": "ServiceAccount",
+   "namespace": "default",
+   "name": "big-monolith-sa",
+   "related": [
+    "RoleBinding/secret-reader-binding",
+    "Role/secret-reader"
+   ],
+   "controls": {
+    "C-0187": "passed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "system-monitor-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "failed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "failed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "health-check-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "failed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "internal-proxy-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Job",
+   "namespace": "default",
+   "name": "hidden-in-layers",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "failed",
+    "C-0271": "failed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "kubernetes-goat-home-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "build-code-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "default",
+   "name": "poor-registry-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "passed",
+    "C-0271": "passed"
+   }
+  },
+  {
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "secure-middleware",
+   "related": [],
+   "controls": {
+    "C-0206": "failed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "secure-middleware",
+   "name": "cache-store-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "failed",
+    "C-0271": "failed"
+   }
+  },
+  {
+   "kind": "Job",
+   "namespace": "default",
+   "name": "batch-check-job",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "failed",
+    "C-0271": "failed"
+   }
+  },
+  {
+   "kind": "Deployment",
+   "namespace": "big-monolith",
+   "name": "hunger-check-deployment",
+   "related": [],
+   "controls": {
+    "C-0013": "failed",
+    "C-0016": "failed",
+    "C-0038": "passed",
+    "C-0041": "passed",
+    "C-0046": "passed",
+    "C-0057": "passed",
+    "C-0270": "failed",
+    "C-0271": "failed"
+   }
+  },
+  {
+   "kind": "Namespace",
+   "namespace": "",
+   "name": "big-monolith",
+   "related": [],
+   "controls": {
+    "C-0206": "failed"
+   }
+  }
+ ]
+}

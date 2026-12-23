@@ -1,0 +1,110 @@
+{
+  "labels": "goat-labels-v2",
+  "labels_sha256": "04bd6f40fcf2fa075716ba6a2c28c48caf8b43d8731fed6388e984f530f6d1a0",
+  "input": "kubernetes cluster cspm-scanner@cspm-lab",
+  "policy_bundle": "bundle-e0dd0f2ade8b",
+  "overall": {
+    "cases": 76,
+    "status_agreement": 76,
+    "tp": 34,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+  },
+  "per_rule": {
+    "K8S-01": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-02": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-03": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-04": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-05": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-06": {
+      "cases": 10,
+      "status_agreement": 10,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+    },
+    "K8S-07": {
+      "cases": 9,
+      "status_agreement": 9,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-08": {
+      "cases": 1,
+      "status_agreement": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-09": {
+      "cases": 2,
+      "status_agreement": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "K8S-10": {
+      "cases": 4,
+      "status_agreement": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "mismatches": [],
+  "unlabelled_evaluations": 232,
+  "generated_at": "2026-12-16T01:04:27.9339485Z"
+}

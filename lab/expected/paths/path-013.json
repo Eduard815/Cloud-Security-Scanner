@@ -1,0 +1,26 @@
+{
+ "case_id": "path-013",
+ "snapshot_fixture": "lab/fixtures/paths/destination-filter.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "s3:y"
+   ],
+   "relations": [
+    "EXPOSED_TO"
+   ],
+   "expected_confidence": "LOW"
+  }
+ ],
+ "expected_choke_points": [],
+ "must_not_find": [
+  {
+   "any_path_to": "s3:x"
+  }
+ ],
+ "expect_truncated": false,
+ "query": {
+  "destination": "s3:y"
+ }
+}

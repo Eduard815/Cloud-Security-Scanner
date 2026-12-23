@@ -1,0 +1,141 @@
+{
+  "set_version": "eval-set-k8s-v2",
+  "set_sha256": "02e78808de84ce66f05a99f78a10fce57d1666e4e76eac2dcb28732838cea912",
+  "policy_bundle": "bundle-e0dd0f2ade8b",
+  "overall": {
+    "cases": 54,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "status_agreement": 54
+  },
+  "per_rule": {
+    "K8S-01": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-02": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-03": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-04": {
+      "cases": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-05": {
+      "cases": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "K8S-06": {
+      "cases": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-07": {
+      "cases": 7,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 7
+    },
+    "K8S-08": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "K8S-09": {
+      "cases": 5,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "K8S-10": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    }
+  },
+  "confusion_matrix": {
+    "ERROR": {},
+    "FAIL": {
+      "FAIL": 28
+    },
+    "NOT_APPLICABLE": {
+      "NOT_APPLICABLE": 8
+    },
+    "PASS": {
+      "PASS": 13
+    },
+    "UNKNOWN": {
+      "UNKNOWN": 5
+    }
+  },
+  "coverage_rules_excluded": {},
+  "mismatches": [],
+  "cases_by_expected_status": {
+    "FAIL": 28,
+    "NOT_APPLICABLE": 8,
+    "PASS": 13,
+    "UNKNOWN": 5
+  },
+  "stale_cases": []
+}

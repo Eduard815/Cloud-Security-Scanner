@@ -1,0 +1,95 @@
+{
+ "case_id": "path-010",
+ "snapshot_fixture": "lab/fixtures/paths/shared-role-choke.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "ec2:i-1",
+    "iam-role:batch",
+    "s3:a"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-1",
+    "iam-role:batch",
+    "s3:b"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-2",
+    "iam-role:batch",
+    "s3:a"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-2",
+    "iam-role:batch",
+    "s3:b"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-3",
+    "iam-role:batch",
+    "s3:a"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-3",
+    "iam-role:batch",
+    "s3:b"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  }
+ ],
+ "expected_choke_points": [
+  "iam-role:batch"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

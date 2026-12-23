@@ -1,0 +1,191 @@
+{
+  "set_version": "eval-set-azure-v2",
+  "set_sha256": "a54fc1d2869e0090132b535e038c78b9427b9d5b6f2de782ed9577becf72d323",
+  "policy_bundle": "bundle-e0dd0f2ade8b",
+  "overall": {
+    "cases": 53,
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "status_agreement": 53
+  },
+  "per_rule": {
+    "AZ-APP-01": {
+      "cases": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "AZ-KV-01": {
+      "cases": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "AZ-KV-02": {
+      "cases": 5,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "AZ-NSG-01": {
+      "cases": 6,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 6
+    },
+    "AZ-NSG-02": {
+      "cases": 3,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "AZ-SQL-01": {
+      "cases": 4,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "AZ-SQL-02": {
+      "cases": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 5
+    },
+    "AZ-STG-01": {
+      "cases": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "AZ-STG-02": {
+      "cases": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 2
+    },
+    "AZ-STG-03": {
+      "cases": 3,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "AZ-STG-04": {
+      "cases": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "AZ-STG-05": {
+      "cases": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 2
+    },
+    "AZ-VM-01": {
+      "cases": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 4
+    },
+    "AZ-VM-02": {
+      "cases": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 3
+    },
+    "AZ-VM-03": {
+      "cases": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "status_agreement": 2
+    }
+  },
+  "confusion_matrix": {
+    "ERROR": {},
+    "FAIL": {
+      "FAIL": 20
+    },
+    "NOT_APPLICABLE": {
+      "NOT_APPLICABLE": 6
+    },
+    "PASS": {
+      "PASS": 19
+    },
+    "UNKNOWN": {
+      "UNKNOWN": 8
+    }
+  },
+  "coverage_rules_excluded": {},
+  "mismatches": [],
+  "cases_by_expected_status": {
+    "FAIL": 20,
+    "NOT_APPLICABLE": 6,
+    "PASS": 19,
+    "UNKNOWN": 8
+  },
+  "stale_cases": []
+}

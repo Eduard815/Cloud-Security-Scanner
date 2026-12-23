@@ -1,0 +1,19 @@
+{
+ "case_id": "path-002",
+ "snapshot_fixture": "lab/fixtures/paths/public-sensitive-bucket.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "s3:exports"
+   ],
+   "relations": [
+    "EXPOSED_TO"
+   ],
+   "expected_confidence": "HIGH"
+  }
+ ],
+ "expected_choke_points": [],
+ "must_not_find": [],
+ "expect_truncated": false
+}

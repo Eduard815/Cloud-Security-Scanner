@@ -1,0 +1,28 @@
+{
+ "case_id": "path-002",
+ "description": "A sensitive bucket directly exposed by a public policy status: all observed.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "s3:exports",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:exports",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "s3:exports",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->s3:exports"
+  }
+ ]
+}

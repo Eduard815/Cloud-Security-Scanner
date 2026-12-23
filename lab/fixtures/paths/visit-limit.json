@@ -1,0 +1,6034 @@
+{
+ "case_id": "path-009",
+ "description": "300 exposed instances share one role: the 200-node visit limit truncates the search and the result says so.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "iam-role:shared",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:shared"
+  },
+  {
+   "key": "s3:vault",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:vault",
+   "classification": "sensitive"
+  },
+  {
+   "key": "ec2:i-000",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-000"
+  },
+  {
+   "key": "ec2:i-001",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-001"
+  },
+  {
+   "key": "ec2:i-002",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-002"
+  },
+  {
+   "key": "ec2:i-003",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-003"
+  },
+  {
+   "key": "ec2:i-004",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-004"
+  },
+  {
+   "key": "ec2:i-005",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-005"
+  },
+  {
+   "key": "ec2:i-006",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-006"
+  },
+  {
+   "key": "ec2:i-007",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-007"
+  },
+  {
+   "key": "ec2:i-008",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-008"
+  },
+  {
+   "key": "ec2:i-009",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-009"
+  },
+  {
+   "key": "ec2:i-010",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-010"
+  },
+  {
+   "key": "ec2:i-011",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-011"
+  },
+  {
+   "key": "ec2:i-012",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-012"
+  },
+  {
+   "key": "ec2:i-013",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-013"
+  },
+  {
+   "key": "ec2:i-014",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-014"
+  },
+  {
+   "key": "ec2:i-015",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-015"
+  },
+  {
+   "key": "ec2:i-016",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-016"
+  },
+  {
+   "key": "ec2:i-017",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-017"
+  },
+  {
+   "key": "ec2:i-018",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-018"
+  },
+  {
+   "key": "ec2:i-019",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-019"
+  },
+  {
+   "key": "ec2:i-020",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-020"
+  },
+  {
+   "key": "ec2:i-021",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-021"
+  },
+  {
+   "key": "ec2:i-022",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-022"
+  },
+  {
+   "key": "ec2:i-023",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-023"
+  },
+  {
+   "key": "ec2:i-024",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-024"
+  },
+  {
+   "key": "ec2:i-025",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-025"
+  },
+  {
+   "key": "ec2:i-026",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-026"
+  },
+  {
+   "key": "ec2:i-027",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-027"
+  },
+  {
+   "key": "ec2:i-028",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-028"
+  },
+  {
+   "key": "ec2:i-029",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-029"
+  },
+  {
+   "key": "ec2:i-030",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-030"
+  },
+  {
+   "key": "ec2:i-031",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-031"
+  },
+  {
+   "key": "ec2:i-032",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-032"
+  },
+  {
+   "key": "ec2:i-033",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-033"
+  },
+  {
+   "key": "ec2:i-034",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-034"
+  },
+  {
+   "key": "ec2:i-035",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-035"
+  },
+  {
+   "key": "ec2:i-036",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-036"
+  },
+  {
+   "key": "ec2:i-037",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-037"
+  },
+  {
+   "key": "ec2:i-038",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-038"
+  },
+  {
+   "key": "ec2:i-039",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-039"
+  },
+  {
+   "key": "ec2:i-040",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-040"
+  },
+  {
+   "key": "ec2:i-041",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-041"
+  },
+  {
+   "key": "ec2:i-042",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-042"
+  },
+  {
+   "key": "ec2:i-043",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-043"
+  },
+  {
+   "key": "ec2:i-044",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-044"
+  },
+  {
+   "key": "ec2:i-045",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-045"
+  },
+  {
+   "key": "ec2:i-046",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-046"
+  },
+  {
+   "key": "ec2:i-047",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-047"
+  },
+  {
+   "key": "ec2:i-048",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-048"
+  },
+  {
+   "key": "ec2:i-049",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-049"
+  },
+  {
+   "key": "ec2:i-050",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-050"
+  },
+  {
+   "key": "ec2:i-051",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-051"
+  },
+  {
+   "key": "ec2:i-052",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-052"
+  },
+  {
+   "key": "ec2:i-053",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-053"
+  },
+  {
+   "key": "ec2:i-054",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-054"
+  },
+  {
+   "key": "ec2:i-055",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-055"
+  },
+  {
+   "key": "ec2:i-056",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-056"
+  },
+  {
+   "key": "ec2:i-057",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-057"
+  },
+  {
+   "key": "ec2:i-058",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-058"
+  },
+  {
+   "key": "ec2:i-059",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-059"
+  },
+  {
+   "key": "ec2:i-060",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-060"
+  },
+  {
+   "key": "ec2:i-061",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-061"
+  },
+  {
+   "key": "ec2:i-062",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-062"
+  },
+  {
+   "key": "ec2:i-063",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-063"
+  },
+  {
+   "key": "ec2:i-064",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-064"
+  },
+  {
+   "key": "ec2:i-065",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-065"
+  },
+  {
+   "key": "ec2:i-066",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-066"
+  },
+  {
+   "key": "ec2:i-067",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-067"
+  },
+  {
+   "key": "ec2:i-068",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-068"
+  },
+  {
+   "key": "ec2:i-069",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-069"
+  },
+  {
+   "key": "ec2:i-070",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-070"
+  },
+  {
+   "key": "ec2:i-071",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-071"
+  },
+  {
+   "key": "ec2:i-072",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-072"
+  },
+  {
+   "key": "ec2:i-073",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-073"
+  },
+  {
+   "key": "ec2:i-074",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-074"
+  },
+  {
+   "key": "ec2:i-075",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-075"
+  },
+  {
+   "key": "ec2:i-076",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-076"
+  },
+  {
+   "key": "ec2:i-077",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-077"
+  },
+  {
+   "key": "ec2:i-078",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-078"
+  },
+  {
+   "key": "ec2:i-079",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-079"
+  },
+  {
+   "key": "ec2:i-080",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-080"
+  },
+  {
+   "key": "ec2:i-081",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-081"
+  },
+  {
+   "key": "ec2:i-082",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-082"
+  },
+  {
+   "key": "ec2:i-083",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-083"
+  },
+  {
+   "key": "ec2:i-084",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-084"
+  },
+  {
+   "key": "ec2:i-085",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-085"
+  },
+  {
+   "key": "ec2:i-086",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-086"
+  },
+  {
+   "key": "ec2:i-087",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-087"
+  },
+  {
+   "key": "ec2:i-088",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-088"
+  },
+  {
+   "key": "ec2:i-089",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-089"
+  },
+  {
+   "key": "ec2:i-090",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-090"
+  },
+  {
+   "key": "ec2:i-091",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-091"
+  },
+  {
+   "key": "ec2:i-092",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-092"
+  },
+  {
+   "key": "ec2:i-093",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-093"
+  },
+  {
+   "key": "ec2:i-094",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-094"
+  },
+  {
+   "key": "ec2:i-095",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-095"
+  },
+  {
+   "key": "ec2:i-096",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-096"
+  },
+  {
+   "key": "ec2:i-097",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-097"
+  },
+  {
+   "key": "ec2:i-098",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-098"
+  },
+  {
+   "key": "ec2:i-099",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-099"
+  },
+  {
+   "key": "ec2:i-100",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-100"
+  },
+  {
+   "key": "ec2:i-101",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-101"
+  },
+  {
+   "key": "ec2:i-102",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-102"
+  },
+  {
+   "key": "ec2:i-103",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-103"
+  },
+  {
+   "key": "ec2:i-104",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-104"
+  },
+  {
+   "key": "ec2:i-105",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-105"
+  },
+  {
+   "key": "ec2:i-106",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-106"
+  },
+  {
+   "key": "ec2:i-107",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-107"
+  },
+  {
+   "key": "ec2:i-108",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-108"
+  },
+  {
+   "key": "ec2:i-109",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-109"
+  },
+  {
+   "key": "ec2:i-110",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-110"
+  },
+  {
+   "key": "ec2:i-111",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-111"
+  },
+  {
+   "key": "ec2:i-112",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-112"
+  },
+  {
+   "key": "ec2:i-113",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-113"
+  },
+  {
+   "key": "ec2:i-114",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-114"
+  },
+  {
+   "key": "ec2:i-115",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-115"
+  },
+  {
+   "key": "ec2:i-116",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-116"
+  },
+  {
+   "key": "ec2:i-117",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-117"
+  },
+  {
+   "key": "ec2:i-118",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-118"
+  },
+  {
+   "key": "ec2:i-119",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-119"
+  },
+  {
+   "key": "ec2:i-120",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-120"
+  },
+  {
+   "key": "ec2:i-121",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-121"
+  },
+  {
+   "key": "ec2:i-122",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-122"
+  },
+  {
+   "key": "ec2:i-123",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-123"
+  },
+  {
+   "key": "ec2:i-124",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-124"
+  },
+  {
+   "key": "ec2:i-125",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-125"
+  },
+  {
+   "key": "ec2:i-126",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-126"
+  },
+  {
+   "key": "ec2:i-127",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-127"
+  },
+  {
+   "key": "ec2:i-128",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-128"
+  },
+  {
+   "key": "ec2:i-129",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-129"
+  },
+  {
+   "key": "ec2:i-130",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-130"
+  },
+  {
+   "key": "ec2:i-131",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-131"
+  },
+  {
+   "key": "ec2:i-132",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-132"
+  },
+  {
+   "key": "ec2:i-133",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-133"
+  },
+  {
+   "key": "ec2:i-134",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-134"
+  },
+  {
+   "key": "ec2:i-135",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-135"
+  },
+  {
+   "key": "ec2:i-136",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-136"
+  },
+  {
+   "key": "ec2:i-137",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-137"
+  },
+  {
+   "key": "ec2:i-138",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-138"
+  },
+  {
+   "key": "ec2:i-139",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-139"
+  },
+  {
+   "key": "ec2:i-140",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-140"
+  },
+  {
+   "key": "ec2:i-141",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-141"
+  },
+  {
+   "key": "ec2:i-142",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-142"
+  },
+  {
+   "key": "ec2:i-143",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-143"
+  },
+  {
+   "key": "ec2:i-144",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-144"
+  },
+  {
+   "key": "ec2:i-145",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-145"
+  },
+  {
+   "key": "ec2:i-146",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-146"
+  },
+  {
+   "key": "ec2:i-147",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-147"
+  },
+  {
+   "key": "ec2:i-148",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-148"
+  },
+  {
+   "key": "ec2:i-149",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-149"
+  },
+  {
+   "key": "ec2:i-150",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-150"
+  },
+  {
+   "key": "ec2:i-151",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-151"
+  },
+  {
+   "key": "ec2:i-152",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-152"
+  },
+  {
+   "key": "ec2:i-153",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-153"
+  },
+  {
+   "key": "ec2:i-154",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-154"
+  },
+  {
+   "key": "ec2:i-155",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-155"
+  },
+  {
+   "key": "ec2:i-156",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-156"
+  },
+  {
+   "key": "ec2:i-157",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-157"
+  },
+  {
+   "key": "ec2:i-158",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-158"
+  },
+  {
+   "key": "ec2:i-159",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-159"
+  },
+  {
+   "key": "ec2:i-160",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-160"
+  },
+  {
+   "key": "ec2:i-161",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-161"
+  },
+  {
+   "key": "ec2:i-162",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-162"
+  },
+  {
+   "key": "ec2:i-163",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-163"
+  },
+  {
+   "key": "ec2:i-164",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-164"
+  },
+  {
+   "key": "ec2:i-165",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-165"
+  },
+  {
+   "key": "ec2:i-166",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-166"
+  },
+  {
+   "key": "ec2:i-167",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-167"
+  },
+  {
+   "key": "ec2:i-168",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-168"
+  },
+  {
+   "key": "ec2:i-169",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-169"
+  },
+  {
+   "key": "ec2:i-170",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-170"
+  },
+  {
+   "key": "ec2:i-171",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-171"
+  },
+  {
+   "key": "ec2:i-172",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-172"
+  },
+  {
+   "key": "ec2:i-173",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-173"
+  },
+  {
+   "key": "ec2:i-174",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-174"
+  },
+  {
+   "key": "ec2:i-175",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-175"
+  },
+  {
+   "key": "ec2:i-176",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-176"
+  },
+  {
+   "key": "ec2:i-177",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-177"
+  },
+  {
+   "key": "ec2:i-178",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-178"
+  },
+  {
+   "key": "ec2:i-179",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-179"
+  },
+  {
+   "key": "ec2:i-180",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-180"
+  },
+  {
+   "key": "ec2:i-181",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-181"
+  },
+  {
+   "key": "ec2:i-182",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-182"
+  },
+  {
+   "key": "ec2:i-183",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-183"
+  },
+  {
+   "key": "ec2:i-184",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-184"
+  },
+  {
+   "key": "ec2:i-185",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-185"
+  },
+  {
+   "key": "ec2:i-186",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-186"
+  },
+  {
+   "key": "ec2:i-187",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-187"
+  },
+  {
+   "key": "ec2:i-188",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-188"
+  },
+  {
+   "key": "ec2:i-189",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-189"
+  },
+  {
+   "key": "ec2:i-190",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-190"
+  },
+  {
+   "key": "ec2:i-191",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-191"
+  },
+  {
+   "key": "ec2:i-192",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-192"
+  },
+  {
+   "key": "ec2:i-193",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-193"
+  },
+  {
+   "key": "ec2:i-194",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-194"
+  },
+  {
+   "key": "ec2:i-195",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-195"
+  },
+  {
+   "key": "ec2:i-196",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-196"
+  },
+  {
+   "key": "ec2:i-197",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-197"
+  },
+  {
+   "key": "ec2:i-198",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-198"
+  },
+  {
+   "key": "ec2:i-199",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-199"
+  },
+  {
+   "key": "ec2:i-200",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-200"
+  },
+  {
+   "key": "ec2:i-201",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-201"
+  },
+  {
+   "key": "ec2:i-202",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-202"
+  },
+  {
+   "key": "ec2:i-203",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-203"
+  },
+  {
+   "key": "ec2:i-204",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-204"
+  },
+  {
+   "key": "ec2:i-205",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-205"
+  },
+  {
+   "key": "ec2:i-206",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-206"
+  },
+  {
+   "key": "ec2:i-207",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-207"
+  },
+  {
+   "key": "ec2:i-208",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-208"
+  },
+  {
+   "key": "ec2:i-209",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-209"
+  },
+  {
+   "key": "ec2:i-210",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-210"
+  },
+  {
+   "key": "ec2:i-211",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-211"
+  },
+  {
+   "key": "ec2:i-212",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-212"
+  },
+  {
+   "key": "ec2:i-213",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-213"
+  },
+  {
+   "key": "ec2:i-214",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-214"
+  },
+  {
+   "key": "ec2:i-215",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-215"
+  },
+  {
+   "key": "ec2:i-216",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-216"
+  },
+  {
+   "key": "ec2:i-217",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-217"
+  },
+  {
+   "key": "ec2:i-218",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-218"
+  },
+  {
+   "key": "ec2:i-219",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-219"
+  },
+  {
+   "key": "ec2:i-220",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-220"
+  },
+  {
+   "key": "ec2:i-221",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-221"
+  },
+  {
+   "key": "ec2:i-222",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-222"
+  },
+  {
+   "key": "ec2:i-223",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-223"
+  },
+  {
+   "key": "ec2:i-224",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-224"
+  },
+  {
+   "key": "ec2:i-225",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-225"
+  },
+  {
+   "key": "ec2:i-226",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-226"
+  },
+  {
+   "key": "ec2:i-227",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-227"
+  },
+  {
+   "key": "ec2:i-228",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-228"
+  },
+  {
+   "key": "ec2:i-229",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-229"
+  },
+  {
+   "key": "ec2:i-230",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-230"
+  },
+  {
+   "key": "ec2:i-231",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-231"
+  },
+  {
+   "key": "ec2:i-232",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-232"
+  },
+  {
+   "key": "ec2:i-233",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-233"
+  },
+  {
+   "key": "ec2:i-234",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-234"
+  },
+  {
+   "key": "ec2:i-235",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-235"
+  },
+  {
+   "key": "ec2:i-236",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-236"
+  },
+  {
+   "key": "ec2:i-237",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-237"
+  },
+  {
+   "key": "ec2:i-238",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-238"
+  },
+  {
+   "key": "ec2:i-239",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-239"
+  },
+  {
+   "key": "ec2:i-240",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-240"
+  },
+  {
+   "key": "ec2:i-241",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-241"
+  },
+  {
+   "key": "ec2:i-242",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-242"
+  },
+  {
+   "key": "ec2:i-243",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-243"
+  },
+  {
+   "key": "ec2:i-244",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-244"
+  },
+  {
+   "key": "ec2:i-245",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-245"
+  },
+  {
+   "key": "ec2:i-246",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-246"
+  },
+  {
+   "key": "ec2:i-247",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-247"
+  },
+  {
+   "key": "ec2:i-248",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-248"
+  },
+  {
+   "key": "ec2:i-249",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-249"
+  },
+  {
+   "key": "ec2:i-250",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-250"
+  },
+  {
+   "key": "ec2:i-251",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-251"
+  },
+  {
+   "key": "ec2:i-252",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-252"
+  },
+  {
+   "key": "ec2:i-253",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-253"
+  },
+  {
+   "key": "ec2:i-254",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-254"
+  },
+  {
+   "key": "ec2:i-255",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-255"
+  },
+  {
+   "key": "ec2:i-256",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-256"
+  },
+  {
+   "key": "ec2:i-257",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-257"
+  },
+  {
+   "key": "ec2:i-258",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-258"
+  },
+  {
+   "key": "ec2:i-259",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-259"
+  },
+  {
+   "key": "ec2:i-260",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-260"
+  },
+  {
+   "key": "ec2:i-261",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-261"
+  },
+  {
+   "key": "ec2:i-262",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-262"
+  },
+  {
+   "key": "ec2:i-263",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-263"
+  },
+  {
+   "key": "ec2:i-264",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-264"
+  },
+  {
+   "key": "ec2:i-265",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-265"
+  },
+  {
+   "key": "ec2:i-266",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-266"
+  },
+  {
+   "key": "ec2:i-267",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-267"
+  },
+  {
+   "key": "ec2:i-268",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-268"
+  },
+  {
+   "key": "ec2:i-269",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-269"
+  },
+  {
+   "key": "ec2:i-270",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-270"
+  },
+  {
+   "key": "ec2:i-271",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-271"
+  },
+  {
+   "key": "ec2:i-272",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-272"
+  },
+  {
+   "key": "ec2:i-273",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-273"
+  },
+  {
+   "key": "ec2:i-274",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-274"
+  },
+  {
+   "key": "ec2:i-275",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-275"
+  },
+  {
+   "key": "ec2:i-276",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-276"
+  },
+  {
+   "key": "ec2:i-277",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-277"
+  },
+  {
+   "key": "ec2:i-278",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-278"
+  },
+  {
+   "key": "ec2:i-279",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-279"
+  },
+  {
+   "key": "ec2:i-280",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-280"
+  },
+  {
+   "key": "ec2:i-281",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-281"
+  },
+  {
+   "key": "ec2:i-282",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-282"
+  },
+  {
+   "key": "ec2:i-283",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-283"
+  },
+  {
+   "key": "ec2:i-284",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-284"
+  },
+  {
+   "key": "ec2:i-285",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-285"
+  },
+  {
+   "key": "ec2:i-286",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-286"
+  },
+  {
+   "key": "ec2:i-287",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-287"
+  },
+  {
+   "key": "ec2:i-288",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-288"
+  },
+  {
+   "key": "ec2:i-289",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-289"
+  },
+  {
+   "key": "ec2:i-290",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-290"
+  },
+  {
+   "key": "ec2:i-291",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-291"
+  },
+  {
+   "key": "ec2:i-292",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-292"
+  },
+  {
+   "key": "ec2:i-293",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-293"
+  },
+  {
+   "key": "ec2:i-294",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-294"
+  },
+  {
+   "key": "ec2:i-295",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-295"
+  },
+  {
+   "key": "ec2:i-296",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-296"
+  },
+  {
+   "key": "ec2:i-297",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-297"
+  },
+  {
+   "key": "ec2:i-298",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-298"
+  },
+  {
+   "key": "ec2:i-299",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-299"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "iam-role:shared",
+   "to_key": "s3:vault",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:shared->s3:vault"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-000",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-000"
+  },
+  {
+   "from_key": "ec2:i-000",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-000->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-001",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-001"
+  },
+  {
+   "from_key": "ec2:i-001",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-001->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-002",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-002"
+  },
+  {
+   "from_key": "ec2:i-002",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-002->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-003",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-003"
+  },
+  {
+   "from_key": "ec2:i-003",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-003->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-004",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-004"
+  },
+  {
+   "from_key": "ec2:i-004",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-004->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-005",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-005"
+  },
+  {
+   "from_key": "ec2:i-005",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-005->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-006",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-006"
+  },
+  {
+   "from_key": "ec2:i-006",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-006->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-007",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-007"
+  },
+  {
+   "from_key": "ec2:i-007",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-007->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-008",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-008"
+  },
+  {
+   "from_key": "ec2:i-008",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-008->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-009",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-009"
+  },
+  {
+   "from_key": "ec2:i-009",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-009->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-010",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-010"
+  },
+  {
+   "from_key": "ec2:i-010",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-010->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-011",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-011"
+  },
+  {
+   "from_key": "ec2:i-011",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-011->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-012",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-012"
+  },
+  {
+   "from_key": "ec2:i-012",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-012->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-013",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-013"
+  },
+  {
+   "from_key": "ec2:i-013",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-013->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-014",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-014"
+  },
+  {
+   "from_key": "ec2:i-014",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-014->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-015",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-015"
+  },
+  {
+   "from_key": "ec2:i-015",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-015->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-016",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-016"
+  },
+  {
+   "from_key": "ec2:i-016",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-016->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-017",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-017"
+  },
+  {
+   "from_key": "ec2:i-017",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-017->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-018",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-018"
+  },
+  {
+   "from_key": "ec2:i-018",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-018->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-019",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-019"
+  },
+  {
+   "from_key": "ec2:i-019",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-019->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-020",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-020"
+  },
+  {
+   "from_key": "ec2:i-020",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-020->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-021",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-021"
+  },
+  {
+   "from_key": "ec2:i-021",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-021->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-022",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-022"
+  },
+  {
+   "from_key": "ec2:i-022",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-022->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-023",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-023"
+  },
+  {
+   "from_key": "ec2:i-023",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-023->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-024",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-024"
+  },
+  {
+   "from_key": "ec2:i-024",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-024->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-025",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-025"
+  },
+  {
+   "from_key": "ec2:i-025",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-025->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-026",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-026"
+  },
+  {
+   "from_key": "ec2:i-026",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-026->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-027",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-027"
+  },
+  {
+   "from_key": "ec2:i-027",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-027->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-028",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-028"
+  },
+  {
+   "from_key": "ec2:i-028",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-028->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-029",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-029"
+  },
+  {
+   "from_key": "ec2:i-029",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-029->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-030",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-030"
+  },
+  {
+   "from_key": "ec2:i-030",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-030->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-031",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-031"
+  },
+  {
+   "from_key": "ec2:i-031",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-031->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-032",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-032"
+  },
+  {
+   "from_key": "ec2:i-032",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-032->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-033",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-033"
+  },
+  {
+   "from_key": "ec2:i-033",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-033->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-034",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-034"
+  },
+  {
+   "from_key": "ec2:i-034",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-034->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-035",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-035"
+  },
+  {
+   "from_key": "ec2:i-035",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-035->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-036",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-036"
+  },
+  {
+   "from_key": "ec2:i-036",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-036->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-037",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-037"
+  },
+  {
+   "from_key": "ec2:i-037",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-037->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-038",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-038"
+  },
+  {
+   "from_key": "ec2:i-038",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-038->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-039",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-039"
+  },
+  {
+   "from_key": "ec2:i-039",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-039->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-040",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-040"
+  },
+  {
+   "from_key": "ec2:i-040",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-040->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-041",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-041"
+  },
+  {
+   "from_key": "ec2:i-041",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-041->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-042",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-042"
+  },
+  {
+   "from_key": "ec2:i-042",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-042->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-043",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-043"
+  },
+  {
+   "from_key": "ec2:i-043",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-043->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-044",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-044"
+  },
+  {
+   "from_key": "ec2:i-044",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-044->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-045",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-045"
+  },
+  {
+   "from_key": "ec2:i-045",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-045->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-046",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-046"
+  },
+  {
+   "from_key": "ec2:i-046",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-046->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-047",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-047"
+  },
+  {
+   "from_key": "ec2:i-047",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-047->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-048",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-048"
+  },
+  {
+   "from_key": "ec2:i-048",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-048->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-049",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-049"
+  },
+  {
+   "from_key": "ec2:i-049",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-049->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-050",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-050"
+  },
+  {
+   "from_key": "ec2:i-050",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-050->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-051",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-051"
+  },
+  {
+   "from_key": "ec2:i-051",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-051->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-052",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-052"
+  },
+  {
+   "from_key": "ec2:i-052",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-052->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-053",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-053"
+  },
+  {
+   "from_key": "ec2:i-053",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-053->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-054",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-054"
+  },
+  {
+   "from_key": "ec2:i-054",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-054->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-055",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-055"
+  },
+  {
+   "from_key": "ec2:i-055",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-055->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-056",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-056"
+  },
+  {
+   "from_key": "ec2:i-056",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-056->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-057",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-057"
+  },
+  {
+   "from_key": "ec2:i-057",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-057->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-058",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-058"
+  },
+  {
+   "from_key": "ec2:i-058",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-058->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-059",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-059"
+  },
+  {
+   "from_key": "ec2:i-059",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-059->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-060",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-060"
+  },
+  {
+   "from_key": "ec2:i-060",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-060->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-061",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-061"
+  },
+  {
+   "from_key": "ec2:i-061",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-061->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-062",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-062"
+  },
+  {
+   "from_key": "ec2:i-062",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-062->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-063",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-063"
+  },
+  {
+   "from_key": "ec2:i-063",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-063->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-064",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-064"
+  },
+  {
+   "from_key": "ec2:i-064",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-064->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-065",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-065"
+  },
+  {
+   "from_key": "ec2:i-065",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-065->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-066",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-066"
+  },
+  {
+   "from_key": "ec2:i-066",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-066->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-067",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-067"
+  },
+  {
+   "from_key": "ec2:i-067",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-067->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-068",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-068"
+  },
+  {
+   "from_key": "ec2:i-068",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-068->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-069",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-069"
+  },
+  {
+   "from_key": "ec2:i-069",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-069->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-070",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-070"
+  },
+  {
+   "from_key": "ec2:i-070",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-070->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-071",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-071"
+  },
+  {
+   "from_key": "ec2:i-071",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-071->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-072",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-072"
+  },
+  {
+   "from_key": "ec2:i-072",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-072->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-073",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-073"
+  },
+  {
+   "from_key": "ec2:i-073",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-073->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-074",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-074"
+  },
+  {
+   "from_key": "ec2:i-074",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-074->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-075",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-075"
+  },
+  {
+   "from_key": "ec2:i-075",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-075->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-076",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-076"
+  },
+  {
+   "from_key": "ec2:i-076",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-076->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-077",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-077"
+  },
+  {
+   "from_key": "ec2:i-077",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-077->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-078",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-078"
+  },
+  {
+   "from_key": "ec2:i-078",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-078->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-079",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-079"
+  },
+  {
+   "from_key": "ec2:i-079",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-079->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-080",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-080"
+  },
+  {
+   "from_key": "ec2:i-080",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-080->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-081",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-081"
+  },
+  {
+   "from_key": "ec2:i-081",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-081->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-082",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-082"
+  },
+  {
+   "from_key": "ec2:i-082",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-082->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-083",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-083"
+  },
+  {
+   "from_key": "ec2:i-083",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-083->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-084",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-084"
+  },
+  {
+   "from_key": "ec2:i-084",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-084->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-085",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-085"
+  },
+  {
+   "from_key": "ec2:i-085",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-085->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-086",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-086"
+  },
+  {
+   "from_key": "ec2:i-086",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-086->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-087",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-087"
+  },
+  {
+   "from_key": "ec2:i-087",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-087->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-088",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-088"
+  },
+  {
+   "from_key": "ec2:i-088",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-088->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-089",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-089"
+  },
+  {
+   "from_key": "ec2:i-089",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-089->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-090",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-090"
+  },
+  {
+   "from_key": "ec2:i-090",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-090->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-091",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-091"
+  },
+  {
+   "from_key": "ec2:i-091",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-091->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-092",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-092"
+  },
+  {
+   "from_key": "ec2:i-092",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-092->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-093",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-093"
+  },
+  {
+   "from_key": "ec2:i-093",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-093->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-094",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-094"
+  },
+  {
+   "from_key": "ec2:i-094",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-094->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-095",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-095"
+  },
+  {
+   "from_key": "ec2:i-095",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-095->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-096",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-096"
+  },
+  {
+   "from_key": "ec2:i-096",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-096->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-097",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-097"
+  },
+  {
+   "from_key": "ec2:i-097",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-097->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-098",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-098"
+  },
+  {
+   "from_key": "ec2:i-098",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-098->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-099",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-099"
+  },
+  {
+   "from_key": "ec2:i-099",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-099->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-100",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-100"
+  },
+  {
+   "from_key": "ec2:i-100",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-100->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-101",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-101"
+  },
+  {
+   "from_key": "ec2:i-101",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-101->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-102",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-102"
+  },
+  {
+   "from_key": "ec2:i-102",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-102->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-103",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-103"
+  },
+  {
+   "from_key": "ec2:i-103",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-103->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-104",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-104"
+  },
+  {
+   "from_key": "ec2:i-104",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-104->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-105",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-105"
+  },
+  {
+   "from_key": "ec2:i-105",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-105->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-106",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-106"
+  },
+  {
+   "from_key": "ec2:i-106",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-106->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-107",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-107"
+  },
+  {
+   "from_key": "ec2:i-107",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-107->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-108",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-108"
+  },
+  {
+   "from_key": "ec2:i-108",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-108->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-109",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-109"
+  },
+  {
+   "from_key": "ec2:i-109",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-109->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-110",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-110"
+  },
+  {
+   "from_key": "ec2:i-110",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-110->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-111",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-111"
+  },
+  {
+   "from_key": "ec2:i-111",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-111->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-112",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-112"
+  },
+  {
+   "from_key": "ec2:i-112",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-112->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-113",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-113"
+  },
+  {
+   "from_key": "ec2:i-113",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-113->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-114",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-114"
+  },
+  {
+   "from_key": "ec2:i-114",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-114->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-115",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-115"
+  },
+  {
+   "from_key": "ec2:i-115",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-115->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-116",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-116"
+  },
+  {
+   "from_key": "ec2:i-116",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-116->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-117",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-117"
+  },
+  {
+   "from_key": "ec2:i-117",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-117->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-118",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-118"
+  },
+  {
+   "from_key": "ec2:i-118",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-118->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-119",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-119"
+  },
+  {
+   "from_key": "ec2:i-119",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-119->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-120",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-120"
+  },
+  {
+   "from_key": "ec2:i-120",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-120->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-121",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-121"
+  },
+  {
+   "from_key": "ec2:i-121",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-121->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-122",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-122"
+  },
+  {
+   "from_key": "ec2:i-122",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-122->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-123",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-123"
+  },
+  {
+   "from_key": "ec2:i-123",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-123->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-124",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-124"
+  },
+  {
+   "from_key": "ec2:i-124",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-124->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-125",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-125"
+  },
+  {
+   "from_key": "ec2:i-125",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-125->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-126",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-126"
+  },
+  {
+   "from_key": "ec2:i-126",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-126->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-127",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-127"
+  },
+  {
+   "from_key": "ec2:i-127",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-127->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-128",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-128"
+  },
+  {
+   "from_key": "ec2:i-128",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-128->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-129",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-129"
+  },
+  {
+   "from_key": "ec2:i-129",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-129->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-130",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-130"
+  },
+  {
+   "from_key": "ec2:i-130",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-130->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-131",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-131"
+  },
+  {
+   "from_key": "ec2:i-131",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-131->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-132",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-132"
+  },
+  {
+   "from_key": "ec2:i-132",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-132->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-133",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-133"
+  },
+  {
+   "from_key": "ec2:i-133",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-133->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-134",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-134"
+  },
+  {
+   "from_key": "ec2:i-134",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-134->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-135",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-135"
+  },
+  {
+   "from_key": "ec2:i-135",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-135->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-136",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-136"
+  },
+  {
+   "from_key": "ec2:i-136",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-136->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-137",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-137"
+  },
+  {
+   "from_key": "ec2:i-137",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-137->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-138",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-138"
+  },
+  {
+   "from_key": "ec2:i-138",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-138->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-139",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-139"
+  },
+  {
+   "from_key": "ec2:i-139",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-139->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-140",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-140"
+  },
+  {
+   "from_key": "ec2:i-140",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-140->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-141",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-141"
+  },
+  {
+   "from_key": "ec2:i-141",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-141->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-142",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-142"
+  },
+  {
+   "from_key": "ec2:i-142",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-142->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-143",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-143"
+  },
+  {
+   "from_key": "ec2:i-143",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-143->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-144",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-144"
+  },
+  {
+   "from_key": "ec2:i-144",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-144->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-145",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-145"
+  },
+  {
+   "from_key": "ec2:i-145",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-145->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-146",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-146"
+  },
+  {
+   "from_key": "ec2:i-146",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-146->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-147",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-147"
+  },
+  {
+   "from_key": "ec2:i-147",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-147->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-148",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-148"
+  },
+  {
+   "from_key": "ec2:i-148",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-148->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-149",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-149"
+  },
+  {
+   "from_key": "ec2:i-149",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-149->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-150",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-150"
+  },
+  {
+   "from_key": "ec2:i-150",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-150->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-151",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-151"
+  },
+  {
+   "from_key": "ec2:i-151",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-151->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-152",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-152"
+  },
+  {
+   "from_key": "ec2:i-152",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-152->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-153",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-153"
+  },
+  {
+   "from_key": "ec2:i-153",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-153->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-154",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-154"
+  },
+  {
+   "from_key": "ec2:i-154",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-154->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-155",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-155"
+  },
+  {
+   "from_key": "ec2:i-155",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-155->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-156",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-156"
+  },
+  {
+   "from_key": "ec2:i-156",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-156->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-157",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-157"
+  },
+  {
+   "from_key": "ec2:i-157",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-157->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-158",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-158"
+  },
+  {
+   "from_key": "ec2:i-158",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-158->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-159",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-159"
+  },
+  {
+   "from_key": "ec2:i-159",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-159->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-160",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-160"
+  },
+  {
+   "from_key": "ec2:i-160",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-160->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-161",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-161"
+  },
+  {
+   "from_key": "ec2:i-161",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-161->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-162",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-162"
+  },
+  {
+   "from_key": "ec2:i-162",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-162->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-163",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-163"
+  },
+  {
+   "from_key": "ec2:i-163",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-163->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-164",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-164"
+  },
+  {
+   "from_key": "ec2:i-164",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-164->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-165",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-165"
+  },
+  {
+   "from_key": "ec2:i-165",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-165->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-166",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-166"
+  },
+  {
+   "from_key": "ec2:i-166",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-166->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-167",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-167"
+  },
+  {
+   "from_key": "ec2:i-167",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-167->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-168",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-168"
+  },
+  {
+   "from_key": "ec2:i-168",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-168->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-169",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-169"
+  },
+  {
+   "from_key": "ec2:i-169",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-169->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-170",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-170"
+  },
+  {
+   "from_key": "ec2:i-170",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-170->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-171",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-171"
+  },
+  {
+   "from_key": "ec2:i-171",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-171->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-172",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-172"
+  },
+  {
+   "from_key": "ec2:i-172",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-172->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-173",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-173"
+  },
+  {
+   "from_key": "ec2:i-173",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-173->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-174",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-174"
+  },
+  {
+   "from_key": "ec2:i-174",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-174->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-175",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-175"
+  },
+  {
+   "from_key": "ec2:i-175",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-175->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-176",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-176"
+  },
+  {
+   "from_key": "ec2:i-176",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-176->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-177",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-177"
+  },
+  {
+   "from_key": "ec2:i-177",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-177->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-178",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-178"
+  },
+  {
+   "from_key": "ec2:i-178",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-178->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-179",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-179"
+  },
+  {
+   "from_key": "ec2:i-179",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-179->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-180",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-180"
+  },
+  {
+   "from_key": "ec2:i-180",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-180->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-181",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-181"
+  },
+  {
+   "from_key": "ec2:i-181",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-181->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-182",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-182"
+  },
+  {
+   "from_key": "ec2:i-182",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-182->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-183",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-183"
+  },
+  {
+   "from_key": "ec2:i-183",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-183->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-184",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-184"
+  },
+  {
+   "from_key": "ec2:i-184",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-184->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-185",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-185"
+  },
+  {
+   "from_key": "ec2:i-185",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-185->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-186",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-186"
+  },
+  {
+   "from_key": "ec2:i-186",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-186->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-187",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-187"
+  },
+  {
+   "from_key": "ec2:i-187",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-187->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-188",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-188"
+  },
+  {
+   "from_key": "ec2:i-188",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-188->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-189",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-189"
+  },
+  {
+   "from_key": "ec2:i-189",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-189->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-190",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-190"
+  },
+  {
+   "from_key": "ec2:i-190",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-190->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-191",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-191"
+  },
+  {
+   "from_key": "ec2:i-191",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-191->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-192",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-192"
+  },
+  {
+   "from_key": "ec2:i-192",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-192->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-193",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-193"
+  },
+  {
+   "from_key": "ec2:i-193",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-193->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-194",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-194"
+  },
+  {
+   "from_key": "ec2:i-194",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-194->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-195",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-195"
+  },
+  {
+   "from_key": "ec2:i-195",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-195->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-196",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-196"
+  },
+  {
+   "from_key": "ec2:i-196",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-196->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-197",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-197"
+  },
+  {
+   "from_key": "ec2:i-197",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-197->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-198",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-198"
+  },
+  {
+   "from_key": "ec2:i-198",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-198->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-199",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-199"
+  },
+  {
+   "from_key": "ec2:i-199",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-199->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-200",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-200"
+  },
+  {
+   "from_key": "ec2:i-200",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-200->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-201",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-201"
+  },
+  {
+   "from_key": "ec2:i-201",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-201->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-202",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-202"
+  },
+  {
+   "from_key": "ec2:i-202",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-202->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-203",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-203"
+  },
+  {
+   "from_key": "ec2:i-203",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-203->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-204",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-204"
+  },
+  {
+   "from_key": "ec2:i-204",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-204->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-205",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-205"
+  },
+  {
+   "from_key": "ec2:i-205",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-205->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-206",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-206"
+  },
+  {
+   "from_key": "ec2:i-206",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-206->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-207",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-207"
+  },
+  {
+   "from_key": "ec2:i-207",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-207->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-208",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-208"
+  },
+  {
+   "from_key": "ec2:i-208",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-208->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-209",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-209"
+  },
+  {
+   "from_key": "ec2:i-209",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-209->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-210",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-210"
+  },
+  {
+   "from_key": "ec2:i-210",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-210->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-211",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-211"
+  },
+  {
+   "from_key": "ec2:i-211",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-211->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-212",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-212"
+  },
+  {
+   "from_key": "ec2:i-212",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-212->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-213",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-213"
+  },
+  {
+   "from_key": "ec2:i-213",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-213->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-214",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-214"
+  },
+  {
+   "from_key": "ec2:i-214",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-214->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-215",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-215"
+  },
+  {
+   "from_key": "ec2:i-215",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-215->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-216",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-216"
+  },
+  {
+   "from_key": "ec2:i-216",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-216->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-217",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-217"
+  },
+  {
+   "from_key": "ec2:i-217",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-217->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-218",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-218"
+  },
+  {
+   "from_key": "ec2:i-218",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-218->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-219",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-219"
+  },
+  {
+   "from_key": "ec2:i-219",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-219->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-220",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-220"
+  },
+  {
+   "from_key": "ec2:i-220",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-220->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-221",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-221"
+  },
+  {
+   "from_key": "ec2:i-221",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-221->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-222",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-222"
+  },
+  {
+   "from_key": "ec2:i-222",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-222->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-223",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-223"
+  },
+  {
+   "from_key": "ec2:i-223",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-223->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-224",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-224"
+  },
+  {
+   "from_key": "ec2:i-224",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-224->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-225",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-225"
+  },
+  {
+   "from_key": "ec2:i-225",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-225->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-226",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-226"
+  },
+  {
+   "from_key": "ec2:i-226",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-226->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-227",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-227"
+  },
+  {
+   "from_key": "ec2:i-227",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-227->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-228",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-228"
+  },
+  {
+   "from_key": "ec2:i-228",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-228->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-229",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-229"
+  },
+  {
+   "from_key": "ec2:i-229",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-229->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-230",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-230"
+  },
+  {
+   "from_key": "ec2:i-230",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-230->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-231",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-231"
+  },
+  {
+   "from_key": "ec2:i-231",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-231->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-232",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-232"
+  },
+  {
+   "from_key": "ec2:i-232",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-232->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-233",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-233"
+  },
+  {
+   "from_key": "ec2:i-233",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-233->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-234",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-234"
+  },
+  {
+   "from_key": "ec2:i-234",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-234->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-235",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-235"
+  },
+  {
+   "from_key": "ec2:i-235",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-235->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-236",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-236"
+  },
+  {
+   "from_key": "ec2:i-236",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-236->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-237",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-237"
+  },
+  {
+   "from_key": "ec2:i-237",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-237->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-238",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-238"
+  },
+  {
+   "from_key": "ec2:i-238",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-238->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-239",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-239"
+  },
+  {
+   "from_key": "ec2:i-239",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-239->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-240",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-240"
+  },
+  {
+   "from_key": "ec2:i-240",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-240->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-241",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-241"
+  },
+  {
+   "from_key": "ec2:i-241",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-241->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-242",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-242"
+  },
+  {
+   "from_key": "ec2:i-242",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-242->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-243",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-243"
+  },
+  {
+   "from_key": "ec2:i-243",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-243->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-244",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-244"
+  },
+  {
+   "from_key": "ec2:i-244",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-244->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-245",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-245"
+  },
+  {
+   "from_key": "ec2:i-245",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-245->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-246",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-246"
+  },
+  {
+   "from_key": "ec2:i-246",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-246->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-247",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-247"
+  },
+  {
+   "from_key": "ec2:i-247",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-247->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-248",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-248"
+  },
+  {
+   "from_key": "ec2:i-248",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-248->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-249",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-249"
+  },
+  {
+   "from_key": "ec2:i-249",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-249->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-250",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-250"
+  },
+  {
+   "from_key": "ec2:i-250",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-250->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-251",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-251"
+  },
+  {
+   "from_key": "ec2:i-251",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-251->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-252",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-252"
+  },
+  {
+   "from_key": "ec2:i-252",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-252->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-253",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-253"
+  },
+  {
+   "from_key": "ec2:i-253",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-253->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-254",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-254"
+  },
+  {
+   "from_key": "ec2:i-254",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-254->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-255",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-255"
+  },
+  {
+   "from_key": "ec2:i-255",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-255->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-256",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-256"
+  },
+  {
+   "from_key": "ec2:i-256",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-256->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-257",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-257"
+  },
+  {
+   "from_key": "ec2:i-257",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-257->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-258",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-258"
+  },
+  {
+   "from_key": "ec2:i-258",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-258->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-259",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-259"
+  },
+  {
+   "from_key": "ec2:i-259",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-259->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-260",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-260"
+  },
+  {
+   "from_key": "ec2:i-260",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-260->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-261",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-261"
+  },
+  {
+   "from_key": "ec2:i-261",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-261->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-262",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-262"
+  },
+  {
+   "from_key": "ec2:i-262",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-262->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-263",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-263"
+  },
+  {
+   "from_key": "ec2:i-263",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-263->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-264",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-264"
+  },
+  {
+   "from_key": "ec2:i-264",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-264->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-265",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-265"
+  },
+  {
+   "from_key": "ec2:i-265",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-265->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-266",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-266"
+  },
+  {
+   "from_key": "ec2:i-266",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-266->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-267",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-267"
+  },
+  {
+   "from_key": "ec2:i-267",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-267->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-268",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-268"
+  },
+  {
+   "from_key": "ec2:i-268",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-268->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-269",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-269"
+  },
+  {
+   "from_key": "ec2:i-269",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-269->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-270",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-270"
+  },
+  {
+   "from_key": "ec2:i-270",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-270->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-271",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-271"
+  },
+  {
+   "from_key": "ec2:i-271",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-271->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-272",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-272"
+  },
+  {
+   "from_key": "ec2:i-272",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-272->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-273",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-273"
+  },
+  {
+   "from_key": "ec2:i-273",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-273->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-274",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-274"
+  },
+  {
+   "from_key": "ec2:i-274",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-274->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-275",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-275"
+  },
+  {
+   "from_key": "ec2:i-275",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-275->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-276",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-276"
+  },
+  {
+   "from_key": "ec2:i-276",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-276->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-277",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-277"
+  },
+  {
+   "from_key": "ec2:i-277",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-277->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-278",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-278"
+  },
+  {
+   "from_key": "ec2:i-278",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-278->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-279",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-279"
+  },
+  {
+   "from_key": "ec2:i-279",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-279->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-280",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-280"
+  },
+  {
+   "from_key": "ec2:i-280",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-280->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-281",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-281"
+  },
+  {
+   "from_key": "ec2:i-281",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-281->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-282",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-282"
+  },
+  {
+   "from_key": "ec2:i-282",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-282->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-283",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-283"
+  },
+  {
+   "from_key": "ec2:i-283",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-283->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-284",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-284"
+  },
+  {
+   "from_key": "ec2:i-284",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-284->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-285",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-285"
+  },
+  {
+   "from_key": "ec2:i-285",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-285->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-286",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-286"
+  },
+  {
+   "from_key": "ec2:i-286",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-286->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-287",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-287"
+  },
+  {
+   "from_key": "ec2:i-287",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-287->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-288",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-288"
+  },
+  {
+   "from_key": "ec2:i-288",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-288->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-289",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-289"
+  },
+  {
+   "from_key": "ec2:i-289",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-289->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-290",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-290"
+  },
+  {
+   "from_key": "ec2:i-290",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-290->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-291",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-291"
+  },
+  {
+   "from_key": "ec2:i-291",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-291->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-292",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-292"
+  },
+  {
+   "from_key": "ec2:i-292",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-292->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-293",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-293"
+  },
+  {
+   "from_key": "ec2:i-293",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-293->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-294",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-294"
+  },
+  {
+   "from_key": "ec2:i-294",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-294->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-295",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-295"
+  },
+  {
+   "from_key": "ec2:i-295",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-295->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-296",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-296"
+  },
+  {
+   "from_key": "ec2:i-296",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-296->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-297",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-297"
+  },
+  {
+   "from_key": "ec2:i-297",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-297->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-298",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-298"
+  },
+  {
+   "from_key": "ec2:i-298",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-298->iam-role:shared"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-299",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-299"
+  },
+  {
+   "from_key": "ec2:i-299",
+   "to_key": "iam-role:shared",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-299->iam-role:shared"
+  }
+ ]
+}

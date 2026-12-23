@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "public_access_block.block_public_acls": "KNOWN",
+     "public_access_block.block_public_policy": "KNOWN",
+     "public_access_block.ignore_public_acls": "KNOWN",
+     "public_access_block.restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_access_block": {
+       "block_public_acls": true,
+       "block_public_policy": false,
+       "ignore_public_acls": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "public_access_block.block_public_acls": "KNOWN",
+     "public_access_block.block_public_policy": "KNOWN",
+     "public_access_block.ignore_public_acls": "KNOWN",
+     "public_access_block.restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_access_block": {
+       "block_public_acls": true,
+       "block_public_policy": true,
+       "ignore_public_acls": true,
+       "restrict_public_buckets": true
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_private": false,
+     "source": "aws"
+    },
+    "field_states": {
+     "public_access_block.block_public_acls": "KNOWN",
+     "public_access_block.block_public_policy": "KNOWN",
+     "public_access_block.ignore_public_acls": "KNOWN",
+     "public_access_block.restrict_public_buckets": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_access_block": {
+       "block_public_acls": false,
+       "block_public_policy": false,
+       "ignore_public_acls": false,
+       "restrict_public_buckets": false
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_01",
+ "policy_id": "S3-01"
+}

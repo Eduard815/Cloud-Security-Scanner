@@ -1,0 +1,2175 @@
+{
+ "baseline": "policies/catalog/baseline.default.json",
+ "cases": [
+  {
+   "case_id": "az2-023",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-NSG-02",
+   "policy_version": 1,
+   "reason": "everything from Internet",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "*"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "*",
+       "source_prefixes": [
+        "0.0.0.0/0"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "everything from Internet",
+    "native_id": "az2-023-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-013",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-STG-04",
+   "policy_version": 1,
+   "reason": "network rules unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {
+     "network_default_action": "Forbidden"
+    },
+    "name": "network rules unreadable",
+    "native_id": "az2-013-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-038",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-KV-02",
+   "policy_version": 1,
+   "reason": "public endpoint, firewall denies",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Deny",
+     "public_network_access": "Enabled",
+     "purge_protection": true,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public endpoint, firewall denies",
+    "native_id": "az2-038-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-025",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-VM-01",
+   "policy_version": 1,
+   "reason": "private VM without public IP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "private VM without public IP",
+    "native_id": "az2-025-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-010",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-04",
+   "policy_version": 1,
+   "reason": "private account open to all networks",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Allow",
+     "public_network_access": "Enabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "private account open to all networks",
+    "native_id": "az2-010-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-009",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-03",
+   "policy_version": 1,
+   "reason": "unset version recorded as documented default TLS 1.0",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_0",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "unset version recorded as documented default TLS 1.0",
+    "native_id": "az2-009-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-029",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-VM-02",
+   "policy_version": 1,
+   "reason": "ssh keys only",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "ssh keys only",
+    "native_id": "az2-029-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-046",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-SQL-02",
+   "policy_version": 1,
+   "reason": "TLS 1.2",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.2",
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "TLS 1.2",
+    "native_id": "az2-046-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-048",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-SQL-02",
+   "policy_version": 1,
+   "reason": "TLS 1.0",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.0",
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "TLS 1.0",
+    "native_id": "az2-048-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-033",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-VM-03",
+   "policy_version": 1,
+   "reason": "encryption at host off (documented default)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": false,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "encryption at host off (documented default)",
+    "native_id": "az2-033-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-028",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-VM-01",
+   "policy_version": 1,
+   "reason": "declared public web VM",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": true
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "public"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public web VM",
+    "native_id": "az2-028-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-032",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-VM-03",
+   "policy_version": 1,
+   "reason": "encryption at host on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "encryption at host on",
+    "native_id": "az2-032-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-018",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "port range covering RDP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "3000-4000"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "*"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "port range covering RDP",
+    "native_id": "az2-018-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-041",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-KV-02",
+   "policy_version": 1,
+   "reason": "network rules unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "public_network_access": "Disabled",
+     "purge_protection": true,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "network rules unknown",
+    "native_id": "az2-041-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": [
+     "network_default_action"
+    ]
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-014",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-STG-05",
+   "policy_version": 1,
+   "reason": "shared key disabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "shared key disabled",
+    "native_id": "az2-014-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-024",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-NSG-02",
+   "policy_version": 1,
+   "reason": "full port range from Any",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "0-65535"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "Any"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "full port range from Any",
+    "native_id": "az2-024-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-015",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-05",
+   "policy_version": 1,
+   "reason": "shared key allowed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": true,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "shared key allowed",
+    "native_id": "az2-015-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-047",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-SQL-02",
+   "policy_version": 1,
+   "reason": "TLS 1.3",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.3",
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "TLS 1.3",
+    "native_id": "az2-047-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-030",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-VM-02",
+   "policy_version": 1,
+   "reason": "password authentication on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": false,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "password authentication on",
+    "native_id": "az2-030-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-019",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "udp only",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "22"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Udp",
+       "source_prefixes": [
+        "Internet"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "udp only",
+    "native_id": "az2-019-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-035",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-KV-01",
+   "policy_version": 1,
+   "reason": "purge protection never enabled (documented default)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "purge_protection": false,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "purge protection never enabled (documented default)",
+    "native_id": "az2-035-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-007",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-STG-03",
+   "policy_version": 1,
+   "reason": "TLS 1.2",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "TLS 1.2",
+    "native_id": "az2-007-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-040",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-KV-02",
+   "policy_version": 1,
+   "reason": "declared public",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Allow",
+     "public_network_access": "Enabled",
+     "purge_protection": true,
+     "tags": {
+      "cspm:visibility": "public"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public",
+    "native_id": "az2-040-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-021",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "rules unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {},
+    "field_errors": {
+     "security_rules": "Forbidden"
+    },
+    "name": "rules unreadable",
+    "native_id": "az2-021-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-017",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "ssh from Internet",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "22"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "Internet"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "ssh from Internet",
+    "native_id": "az2-017-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-026",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-VM-01",
+   "policy_version": 1,
+   "reason": "private VM with public IP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": true
+     },
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "private VM with public IP",
+    "native_id": "az2-026-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-051",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "https_only"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-APP-01",
+   "policy_version": 1,
+   "reason": "HTTPS only",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "https_only": true,
+     "name": "app",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "HTTPS only",
+    "native_id": "az2-051-site",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.web.site",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.web.site"
+  },
+  {
+   "case_id": "az2-001",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-STG-01",
+   "policy_version": 1,
+   "reason": "public blobs disabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public blobs disabled",
+    "native_id": "az2-001-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-031",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "encryption_at_host"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-VM-02",
+   "policy_version": 1,
+   "reason": "Windows VM",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "network": {
+      "public_ip": false
+     },
+     "os_type": "Windows",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "Windows VM",
+    "native_id": "az2-031-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-042",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-SQL-01",
+   "policy_version": 1,
+   "reason": "public endpoint off",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.2",
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public endpoint off",
+    "native_id": "az2-042-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-045",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-SQL-01",
+   "policy_version": 1,
+   "reason": "declared public",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.2",
+     "name": "sql",
+     "public_network_access": "Enabled",
+     "tags": {
+      "cspm:visibility": "public"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public",
+    "native_id": "az2-045-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-050",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-SQL-02",
+   "policy_version": 1,
+   "reason": "never set: no single documented meaning",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "never set: no single documented meaning",
+    "native_id": "az2-050-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": [
+     "minimal_tls_version"
+    ]
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-012",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-STG-04",
+   "policy_version": 1,
+   "reason": "undeclared account",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Allow",
+     "public_network_access": "Enabled",
+     "resource_group": "rg",
+     "tags": {
+      "owner": "web"
+     }
+    },
+    "field_errors": {},
+    "name": "undeclared account",
+    "native_id": "az2-012-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-027",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "os_type",
+    "password_authentication_disabled",
+    "encryption_at_host"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-VM-01",
+   "policy_version": 1,
+   "reason": "NIC outside the collected scope",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption_at_host": true,
+     "name": "vm",
+     "os_type": "Linux",
+     "password_authentication_disabled": true,
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "NIC outside the collected scope",
+    "native_id": "az2-027-vm",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.compute.vm",
+    "unknown": [
+     "network.public_ip"
+    ]
+   },
+   "source": "azure",
+   "type": "azure.compute.vm"
+  },
+  {
+   "case_id": "az2-034",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-KV-01",
+   "policy_version": 1,
+   "reason": "purge protection on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "purge_protection": true,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "purge protection on",
+    "native_id": "az2-034-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-049",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-SQL-02",
+   "policy_version": 1,
+   "reason": "no minimum",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "None",
+     "name": "sql",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "no minimum",
+    "native_id": "az2-049-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-037",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-KV-02",
+   "policy_version": 1,
+   "reason": "private vault",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "purge_protection": true,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "private vault",
+    "native_id": "az2-037-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-039",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "purge_protection",
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-KV-02",
+   "policy_version": 1,
+   "reason": "open to all networks",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Allow",
+     "public_network_access": "Enabled",
+     "purge_protection": true,
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "open to all networks",
+    "native_id": "az2-039-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-008",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-03",
+   "policy_version": 1,
+   "reason": "TLS 1.1",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_1",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "TLS 1.1",
+    "native_id": "az2-008-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-002",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-01",
+   "policy_version": 1,
+   "reason": "public blobs allowed on private account",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": true,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public blobs allowed on private account",
+    "native_id": "az2-002-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-043",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-SQL-01",
+   "policy_version": 1,
+   "reason": "public endpoint on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.2",
+     "name": "sql",
+     "public_network_access": "Enabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public endpoint on",
+    "native_id": "az2-043-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-004",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-STG-01",
+   "policy_version": 1,
+   "reason": "property never set on old account",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "property never set on old account",
+    "native_id": "az2-004-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": [
+     "allow_blob_public_access"
+    ]
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-036",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "network_default_action"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-KV-01",
+   "policy_version": 1,
+   "reason": "vault properties denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kv",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {
+     "purge_protection": "Forbidden"
+    },
+    "name": "vault properties denied",
+    "native_id": "az2-036-vault",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.keyvault.vault",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.keyvault.vault"
+  },
+  {
+   "case_id": "az2-052",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "https_only"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-APP-01",
+   "policy_version": 1,
+   "reason": "HTTP allowed (documented default)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "https_only": false,
+     "name": "app",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "HTTP allowed (documented default)",
+    "native_id": "az2-052-site",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.web.site",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.web.site"
+  },
+  {
+   "case_id": "az2-053",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "UNKNOWN",
+   "policy_id": "AZ-APP-01",
+   "policy_version": 1,
+   "reason": "site properties denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "app",
+     "tags": {}
+    },
+    "field_errors": {
+     "https_only": "Forbidden"
+    },
+    "name": "site properties denied",
+    "native_id": "az2-053-site",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.web.site",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.web.site"
+  },
+  {
+   "case_id": "az2-044",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_network_access",
+    "minimal_tls_version"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-SQL-01",
+   "policy_version": 1,
+   "reason": "secured by perimeter (not disabled)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "minimal_tls_version": "1.2",
+     "name": "sql",
+     "public_network_access": "SecuredByPerimeter",
+     "tags": {
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "secured by perimeter (not disabled)",
+    "native_id": "az2-044-server",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.sql.server",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.sql.server"
+  },
+  {
+   "case_id": "az2-011",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-STG-04",
+   "policy_version": 1,
+   "reason": "public endpoint behind network rules",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Enabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "public endpoint behind network rules",
+    "native_id": "az2-011-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-016",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "ssh from the vnet only",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "22"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "10.0.0.0/8"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "ssh from the vnet only",
+    "native_id": "az2-016-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-003",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "AZ-STG-01",
+   "policy_version": 1,
+   "reason": "declared public website",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": true,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "public"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public website",
+    "native_id": "az2-003-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-005",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-STG-02",
+   "policy_version": 1,
+   "reason": "https only",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": true,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "https only",
+    "native_id": "az2-005-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  },
+  {
+   "case_id": "az2-022",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-NSG-02",
+   "policy_version": 1,
+   "reason": "https only from Internet",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Allow",
+       "destination_ports": [
+        "443"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "Internet"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "https only from Internet",
+    "native_id": "az2-022-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-020",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "security_rules"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "AZ-NSG-01",
+   "policy_version": 1,
+   "reason": "deny rule",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "security_rules": [
+      {
+       "access": "Deny",
+       "destination_ports": [
+        "22"
+       ],
+       "direction": "Inbound",
+       "name": "r",
+       "priority": 100,
+       "protocol": "Tcp",
+       "source_prefixes": [
+        "Internet"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "deny rule",
+    "native_id": "az2-020-nsg",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.network.nsg",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.network.nsg"
+  },
+  {
+   "case_id": "az2-006",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "allow_blob_public_access",
+    "https_only",
+    "minimum_tls_version",
+    "public_network_access",
+    "network_default_action",
+    "allow_shared_key_access"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "AZ-STG-02",
+   "policy_version": 1,
+   "reason": "http allowed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "allow_blob_public_access": false,
+     "allow_shared_key_access": false,
+     "https_only": false,
+     "minimum_tls_version": "TLS1_2",
+     "name": "s",
+     "network_default_action": "Deny",
+     "public_network_access": "Disabled",
+     "resource_group": "rg",
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "http allowed",
+    "native_id": "az2-006-account",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "azure",
+    "region": "westeurope",
+    "scope_id": "00000000-0000-4000-8000-00000000eva1",
+    "type": "azure.storage.account",
+    "unknown": []
+   },
+   "source": "azure",
+   "type": "azure.storage.account"
+  }
+ ],
+ "excluded_from_metrics": [],
+ "frozen": true,
+ "oracle": "lab/generate/make_azure_eval_set_v2.py (independent Python re-implementation of the rule text)",
+ "seed": 20261214,
+ "version": "eval-set-azure-v2"
+}

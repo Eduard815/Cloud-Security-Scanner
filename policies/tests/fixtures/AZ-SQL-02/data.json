@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "minimal_tls_version": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "minimal_tls_version": "1.0"
+     },
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "minimal_tls_version": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "minimal_tls_version": "1.2"
+     },
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "minimal_tls_version": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.keyvault.vault",
+     "type": "azure.keyvault.vault"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.sql.az_sql_02",
+ "policy_id": "AZ-SQL-02"
+}

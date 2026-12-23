@@ -1,0 +1,43 @@
+{
+ "case_id": "path-001",
+ "snapshot_fixture": "lab/fixtures/paths/web-to-customer-data.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "ec2:i-web01",
+    "iam-role:web-role",
+    "s3:customer-data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  },
+  {
+   "nodes": [
+    "external",
+    "ec2:i-web02",
+    "iam-role:web-role",
+    "s3:customer-data"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  }
+ ],
+ "expected_choke_points": [
+  "iam-role:web-role"
+ ],
+ "must_not_find": [
+  {
+   "any_path_to": "s3:public-assets"
+  }
+ ],
+ "expect_truncated": false
+}

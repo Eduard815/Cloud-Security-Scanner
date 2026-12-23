@@ -1,0 +1,29 @@
+{
+ "case_id": "path-012",
+ "snapshot_fixture": "lab/fixtures/paths/iam-cap.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "ec2:i-1",
+    "iam-role:a",
+    "iam-role:b",
+    "s3:s"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "MAY_ASSUME",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "MEDIUM"
+  }
+ ],
+ "expected_choke_points": [
+  "ec2:i-1",
+  "iam-role:a",
+  "iam-role:b"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

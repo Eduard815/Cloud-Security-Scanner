@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ownership.object_ownership": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ownership": {
+       "object_ownership": "ObjectWriter"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ownership.object_ownership": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ownership": {
+       "object_ownership": "BucketOwnerEnforced"
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ownership.object_ownership": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.account_public_access_block",
+     "type": "aws.s3.account_public_access_block"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_06",
+ "policy_id": "S3-06"
+}

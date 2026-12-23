@@ -1,0 +1,26 @@
+{
+ "case_id": "path-003",
+ "snapshot_fixture": "lab/fixtures/paths/unknown-exposure.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "ec2:i-app",
+    "iam-role:app",
+    "rds:orders"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "LOW"
+  }
+ ],
+ "expected_choke_points": [
+  "ec2:i-app",
+  "iam-role:app"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

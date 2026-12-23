@@ -1,0 +1,166 @@
+# CI on every pull request and push to main. No cloud credentials, no terraform apply.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with: {fetch-depth: 0}
+      - uses: gitleaks/gitleaks-action@v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  go:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.4.0
+        with: {go-version-file: go.mod}
+      - name: gofmt
+        run: test -z "$(gofmt -l ./cmd ./internal ./policies ./lab ./migrations ./tests)"
+      - run: go vet ./...
+      - uses: golangci/golangci-lint-action@v8.0.0
+        with: {version: v2.15.0}
+      - name: unit, contract and rego tests (opa test runs in-process)
+        run: go test -race -count=1 ./...
+      - name: generated artifacts are current
+        run: |
+          go run ./cmd/cspm catalog --format json > /tmp/catalog.json
+          diff -u policies/catalog/catalog.json /tmp/catalog.json
+          python3 policies/tests/make_fixtures.py && git diff --exit-code policies/tests/fixtures
+          python3 lab/generate/make_azure_fixture.py && git diff --exit-code lab/fixtures/azure
+          python3 lab/generate/make_ext_eval_sets.py && git diff --exit-code lab/expected
+          for g in make_eval_set_v2 make_eval_set_v3 make_k8s_eval_set_v2 make_k8s_eval_set_v3 make_azure_eval_set_v2; do
+            python3 lab/generate/$g.py && git diff --exit-code lab/expected
+          done
+      - name: frozen evaluation sets unchanged and evaluated (V, E1 Kubernetes, E2 Azure, C1)
+        run: |
+          for s in eval-set-v1 eval-set-v2 eval-set-v3 eval-set-k8s-v1 eval-set-k8s-v2 eval-set-k8s-v3 eval-set-azure-v1 eval-set-azure-v2; do
+            go run ./cmd/cspm eval --set lab/expected/$s.json --out /tmp/$s.json
+          done
+      - name: TerraGoat labels frozen
+        run: |
+          (cd lab/external/terragoat && sha256sum -c labels.sha256 && sha256sum -c labels-v2.sha256)
+      - name: labelled path graphs
+        run: go run ./cmd/cspm paths
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+
+  integration:
+    runs-on: ubuntu-24.04
+    needs: go
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.4.0
+        with: {go-version-file: go.mod}
+      - name: terraform and provider mirror for the remediation runner (verified against SHA256SUMS)
+        run: python3 scripts/fetch_terraform.py
+      - name: PostgreSQL and Neo4j via Testcontainers (fails instead of skipping without Docker)
+        env: {CSPM_REQUIRE_DOCKER: "true"}
+        run: |
+          export PATH="$PWD/.tools/terraform/linux:$PATH" CSPM_TF_PROVIDER_MIRROR="$PWD/.tools/tf-mirror" TF_PLUGIN_CACHE_DIR="$RUNNER_TEMP/tf-cache"
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          go test -tags integration -count=1 -v ./tests/integration/...
+      - name: AWS collector against the Moto emulator (not live AWS)
+        env: {CSPM_REQUIRE_DOCKER: "true"}
+        run: go test -tags emulator -count=1 -v ./tests/emulator/
+
+  # E1 lab: Kubernetes Goat in a local kind cluster with a pods=0 quota (no vulnerable
+  # container runs), the read-only scanner identity, the live tests and the frozen labels.
+  kubernetes-lab:
+    runs-on: ubuntu-24.04
+    needs: go
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.4.0
+        with: {go-version-file: go.mod}
+      - name: kind v0.27.0 and Kubernetes Goat at the pinned commit (verified)
+        run: python3 scripts/fetch_lab_tools.py kind goat
+      - name: Goat manifests against the frozen labels, version 2 (offline)
+        run: go run ./cmd/cspm labels --labels lab/external/kubernetes-goat/labels-v2.json --root .tools/external/kubernetes-goat --strict
+      - name: kind lab up (no pods may run outside kube-system)
+        run: python3 scripts/kind_lab.py up
+      - name: live collector tests and the same labels against the cluster
+        run: |
+          CSPM_LIVE_KUBECONFIG="$PWD/.tools/kube/cspm-scanner.kubeconfig" go test -tags live -count=1 -v -run Kubernetes ./tests/integration/
+          go run ./cmd/cspm labels --labels lab/external/kubernetes-goat/labels-v2.json --kube-context cspm-scanner@cspm-lab \
+            --kubeconfig .tools/kube/cspm-scanner.kubeconfig --namespaces default,secure-middleware,big-monolith,kube-system --strict
+      - if: always()
+        run: python3 scripts/kind_lab.py down
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: web}}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.3.0
+        with: {node-version-file: web/.nvmrc, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:api
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    runs-on: ubuntu-24.04
+    needs: [go, web]
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.4.0
+        with: {go-version-file: go.mod}
+      - uses: actions/setup-node@v4.3.0
+        with: {node-version-file: web/.nvmrc}
+      - name: lab repository and terraform provider mirror for remediation
+        # The worker runs as uid 10001; git worktree add writes into the clone's .git.
+        run: |
+          python3 lab/generate/make_lab_repo.py
+          chmod -R a+rwX infra/compose/repos/golden-web
+          python3 scripts/fetch_terraform.py
+      - name: start the stack (Neo4j profile, remediation on the lab repository)
+        env:
+          CSPM_NEO4J_URL: neo4j://neo4j:7687
+          CSPM_ALLOWED_REPOS: lab/golden-web
+          CSPM_REPOS: lab/golden-web=/repos/golden-web
+        run: |
+          export CSPM_TF_MIRROR_DIR="$PWD/.tools/tf-mirror"
+          go run ./cmd/cspm bootstrap --dir infra/compose
+          docker compose -f infra/compose/docker-compose.yml --profile graph up -d --build --wait
+      - name: playwright
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          export CSPM_E2E_TOKEN="$(grep ^CSPM_OPERATOR_TOKEN= ../infra/compose/.env | cut -d= -f2-)"
+          CSPM_E2E_EXPECT_VALIDATED=1 npx playwright test
+      - if: failure()
+        run: docker compose -f infra/compose/docker-compose.yml --profile graph logs --no-color | tail -300
+
+  images:
+    runs-on: ubuntu-24.04
+    needs: [go, web]
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: build images
+        run: |
+          docker build -f infra/docker/go.Dockerfile --build-arg BIN=api -t cspm/api:ci .
+          docker build -f infra/docker/go.Dockerfile --build-arg BIN=mcp -t cspm/mcp:ci .
+          docker build -f infra/docker/worker.Dockerfile -t cspm/worker:ci .
+          docker build -f infra/docker/web.Dockerfile -t cspm/web:ci .
+      - name: trivy (fail on critical)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: {scan-type: fs, scan-ref: ., severity: CRITICAL, exit-code: "1", ignore-unfixed: true}
+      - name: trivy images
+        run: |
+          for i in api mcp worker web; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.65.0 image --severity CRITICAL --exit-code 1 --ignore-unfixed cspm/$i:ci
+          done

@@ -1,0 +1,152 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "approved_admin_subjects": [
+      "Group:system:masters"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "role_ref": "KNOWN",
+     "subjects": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRoleBinding",
+      "role_ref": {
+       "kind": "ClusterRole",
+       "name": "cluster-admin"
+      },
+      "subjects": [
+       {
+        "kind": "ServiceAccount",
+        "name": "ci",
+        "namespace": "build"
+       }
+      ]
+     },
+     "key": "fixture:k8s.role_binding",
+     "type": "k8s.role_binding"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "approved_admin_subjects": [
+      "Group:system:masters"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "role_ref": "KNOWN",
+     "subjects": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRoleBinding",
+      "role_ref": {
+       "kind": "ClusterRole",
+       "name": "cluster-admin"
+      },
+      "subjects": [
+       {
+        "kind": "Group",
+        "name": "system:masters",
+        "namespace": ""
+       }
+      ]
+     },
+     "key": "fixture:k8s.role_binding",
+     "type": "k8s.role_binding"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "approved_admin_subjects": [
+      "Group:system:masters"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "role_ref": "KNOWN",
+     "subjects": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRoleBinding",
+      "role_ref": {
+       "kind": "ClusterRole",
+       "name": "cluster-admin"
+      },
+      "subjects": []
+     },
+     "key": "fixture:k8s.role_binding",
+     "type": "k8s.role_binding"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "approved_admin_subjects": [
+      "Group:system:masters"
+     ],
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "builtin": "KNOWN",
+     "role_ref": "KNOWN",
+     "subjects": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "builtin": false,
+      "kind": "ClusterRoleBinding",
+      "role_ref": {
+       "kind": "ClusterRole",
+       "name": "view"
+      },
+      "subjects": [
+       {
+        "kind": "User",
+        "name": "dev",
+        "namespace": ""
+       }
+      ]
+     },
+     "key": "fixture:k8s.role_binding",
+     "type": "k8s.role_binding"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.rbac.k8s_09",
+ "policy_id": "K8S-09"
+}

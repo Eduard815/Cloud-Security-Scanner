@@ -1,0 +1,4838 @@
+{
+ "baseline": "policies/catalog/baseline.default.json",
+ "cases": [
+  {
+   "case_id": "k8s3-047",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-02",
+   "policy_version": 2,
+   "reason": "ephemeral container with escalation unset",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "ephemeral": true,
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "debug",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "ephemeral container with escalation unset",
+    "native_id": "k8s3-047-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-076",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "no tag (latest)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "nginx",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "no tag (latest)",
+    "native_id": "k8s3-076-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-058",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-11",
+   "policy_version": 1,
+   "reason": "log collector in kube-system",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [
+      "/var/log"
+     ],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "log collector in kube-system",
+    "native_id": "k8s3-058-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "kube-system",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-050",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-04",
+   "policy_version": 2,
+   "reason": "ephemeral container without limits",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "ephemeral": true,
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": false,
+       "limits_memory": false,
+       "name": "debug",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "ephemeral container without limits",
+    "native_id": "k8s3-050-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-052",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "SETPCAP and MAC_OVERRIDE added",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "SETPCAP",
+        "MAC_OVERRIDE"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "SETPCAP and MAC_OVERRIDE added",
+    "native_id": "k8s3-052-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-033",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "rules",
+    "builtin"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "wildcard verbs on secrets",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "Role",
+     "rules": [
+      {
+       "api_groups": [
+        ""
+       ],
+       "resources": [
+        "secrets"
+       ],
+       "verbs": [
+        "*"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "wildcard verbs on secrets",
+    "native_id": "k8s3-033-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-054",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "rules",
+    "builtin"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "custom wildcard role in kube-system",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "Role",
+     "rules": [
+      {
+       "api_groups": [
+        ""
+       ],
+       "resources": [
+        "*"
+       ],
+       "verbs": [
+        "*"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "custom wildcard role in kube-system",
+    "native_id": "k8s3-054-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "kube-system",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-011",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-03",
+   "policy_version": 1,
+   "reason": "container user 0 overrides pod user",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": 0
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": 1000
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "container user 0 overrides pod user",
+    "native_id": "k8s3-011-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-056",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-11",
+   "policy_version": 1,
+   "reason": "docker socket mounted",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [
+      "/var/run/docker.sock"
+     ],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "docker socket mounted",
+    "native_id": "k8s3-056-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-051",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "NET_RAW added",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "NET_RAW"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "NET_RAW added",
+    "native_id": "k8s3-051-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-007",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-02",
+   "policy_version": 2,
+   "reason": "escalation disabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "escalation disabled",
+    "native_id": "k8s3-007-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-001",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "hardened container",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "hardened container",
+    "native_id": "k8s3-001-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-008",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-02",
+   "policy_version": 2,
+   "reason": "privileged overrides disabled escalation",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": true,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "privileged overrides disabled escalation",
+    "native_id": "k8s3-008-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-048",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-03",
+   "policy_version": 1,
+   "reason": "ephemeral container without non-root",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "ephemeral": true,
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "debug",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "ephemeral container without non-root",
+    "native_id": "k8s3-048-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-080",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "hosts",
+    "tls_sections",
+    "tls_hosts"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-16",
+   "policy_version": 1,
+   "reason": "TLS for its host",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "hosts": [
+      "shop.example"
+     ],
+     "tags": {
+      "owner": "web"
+     },
+     "tls_hosts": [
+      "shop.example"
+     ],
+     "tls_sections": 1
+    },
+    "field_errors": {},
+    "name": "TLS for its host",
+    "native_id": "k8s3-080-ingress",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.ingress",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.ingress"
+  },
+  {
+   "case_id": "k8s3-041",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network_policies"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "egress-only deny",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "shop",
+     "network_policies": [
+      {
+       "egress_rules": 0,
+       "ingress_rules": 0,
+       "name": "deny",
+       "policy_types": [
+        "Egress"
+       ],
+       "selects_all_pods": true
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "egress-only deny",
+    "native_id": "k8s3-041-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-078",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "latest tag",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "redis:latest",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "latest tag",
+    "native_id": "k8s3-078-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-020",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "ptrace capability",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "SYS_PTRACE"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "ptrace capability",
+    "native_id": "k8s3-020-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-002",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "privileged sidecar",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "sidecar",
+       "privileged": true,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "privileged sidecar",
+    "native_id": "k8s3-002-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-074",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "version tag behind a registry port",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local:5000/shop/api:2.3.1",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "version tag behind a registry port",
+    "native_id": "k8s3-074-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-038",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "role_ref",
+    "builtin"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-09",
+   "policy_version": 1,
+   "reason": "subjects unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRoleBinding",
+     "role_ref": {
+      "kind": "ClusterRole",
+      "name": "cluster-admin"
+     }
+    },
+    "field_errors": {
+     "subjects": "Forbidden"
+    },
+    "name": "subjects unreadable",
+    "native_id": "k8s3-038-role_binding",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role_binding",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role_binding"
+  },
+  {
+   "case_id": "k8s3-026",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "load balancer, one unapproved range",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [
+      "10.20.0.0/16",
+      "198.51.100.0/24"
+     ],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "LoadBalancer",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "load balancer, one unapproved range",
+    "native_id": "k8s3-026-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-057",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-11",
+   "policy_version": 1,
+   "reason": "node root mounted",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [
+      "/"
+     ],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "node root mounted",
+    "native_id": "k8s3-057-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-003",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "privileged init container",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": true,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "init",
+       "privileged": true,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      },
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "privileged init container",
+    "native_id": "k8s3-003-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-023",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "node port",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "NodePort",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "node port",
+    "native_id": "k8s3-023-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-067",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "container overrides with Unconfined",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": "Unconfined"
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": true,
+      "run_as_user": null,
+      "seccomp_profile": "RuntimeDefault"
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "container overrides with Unconfined",
+    "native_id": "k8s3-067-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-059",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-11",
+   "policy_version": 1,
+   "reason": "volumes not recorded",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "volumes not recorded",
+    "native_id": "k8s3-059-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": [
+     "host_path_volumes"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-060",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-12",
+   "policy_version": 1,
+   "reason": "no host port",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "no host port",
+    "native_id": "k8s3-060-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-055",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-11",
+   "policy_version": 1,
+   "reason": "no hostPath",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "no hostPath",
+    "native_id": "k8s3-055-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-031",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "rules",
+    "builtin"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "built-in cluster-admin",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": true,
+     "kind": "ClusterRole",
+     "rules": [
+      {
+       "api_groups": [
+        "*"
+       ],
+       "resources": [
+        "*"
+       ],
+       "verbs": [
+        "*"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "built-in cluster-admin",
+    "native_id": "k8s3-031-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-040",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network_policies"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "no network policy",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "shop",
+     "network_policies": []
+    },
+    "field_errors": {},
+    "name": "no network policy",
+    "native_id": "k8s3-040-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-028",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "external IP on ClusterIP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [
+      "203.0.113.7"
+     ],
+     "load_balancer_source_ranges": [],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "ClusterIP",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "external IP on ClusterIP",
+    "native_id": "k8s3-028-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-042",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network_policies"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "select-all policy that allows ingress",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "shop",
+     "network_policies": [
+      {
+       "egress_rules": 0,
+       "ingress_rules": 1,
+       "name": "deny",
+       "policy_types": [
+        "Ingress"
+       ],
+       "selects_all_pods": true
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "select-all policy that allows ingress",
+    "native_id": "k8s3-042-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-021",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "all capabilities",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "ALL"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "all capabilities",
+    "native_id": "k8s3-021-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-073",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "os",
+    "host_path_volumes"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-14",
+   "policy_version": 1,
+   "reason": "Windows pod",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "iis",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "os": "windows",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "Windows pod",
+    "native_id": "k8s3-073-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-039",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network_policies"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "default deny present",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "shop",
+     "network_policies": [
+      {
+       "egress_rules": 0,
+       "ingress_rules": 0,
+       "name": "deny",
+       "policy_types": [
+        "Ingress"
+       ],
+       "selects_all_pods": true
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "default deny present",
+    "native_id": "k8s3-039-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-015",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-04",
+   "policy_version": 2,
+   "reason": "init container without limits",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": true,
+       "limits_cpu": false,
+       "limits_memory": false,
+       "name": "init",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      },
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "init container without limits",
+    "native_id": "k8s3-015-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-081",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "hosts",
+    "tls_sections",
+    "tls_hosts"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-16",
+   "policy_version": 1,
+   "reason": "admin host without TLS",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "hosts": [
+      "shop.example",
+      "admin.example"
+     ],
+     "tags": {
+      "owner": "web"
+     },
+     "tls_hosts": [
+      "shop.example"
+     ],
+     "tls_sections": 1
+    },
+    "field_errors": {},
+    "name": "admin host without TLS",
+    "native_id": "k8s3-081-ingress",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.ingress",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.ingress"
+  },
+  {
+   "case_id": "k8s3-083",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "hosts",
+    "tls_sections",
+    "tls_hosts"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-16",
+   "policy_version": 1,
+   "reason": "catch-all rule with a TLS section without hosts",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "hosts": [
+      ""
+     ],
+     "tags": {
+      "owner": "web"
+     },
+     "tls_hosts": [],
+     "tls_sections": 1
+    },
+    "field_errors": {},
+    "name": "catch-all rule with a TLS section without hosts",
+    "native_id": "k8s3-083-ingress",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.ingress",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.ingress"
+  },
+  {
+   "case_id": "k8s3-036",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "role_ref",
+    "subjects",
+    "builtin"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-09",
+   "policy_version": 1,
+   "reason": "built-in binding",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": true,
+     "kind": "ClusterRoleBinding",
+     "role_ref": {
+      "kind": "ClusterRole",
+      "name": "cluster-admin"
+     },
+     "subjects": [
+      {
+       "kind": "User",
+       "name": "alice",
+       "namespace": ""
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "built-in binding",
+    "native_id": "k8s3-036-role_binding",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role_binding",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role_binding"
+  },
+  {
+   "case_id": "k8s3-027",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "declared public node port",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "NodePort",
+     "tags": {
+      "cspm:visibility": "public"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public node port",
+    "native_id": "k8s3-027-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-079",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "unpinned image in kube-system",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "nginx",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "unpinned image in kube-system",
+    "native_id": "k8s3-079-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "kube-system",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-024",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "load balancer open to all",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "LoadBalancer",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "load balancer open to all",
+    "native_id": "k8s3-024-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-061",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-12",
+   "policy_version": 1,
+   "reason": "metrics on a host port",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "host_ports": [
+        9100
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "metrics",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "metrics on a host port",
+    "native_id": "k8s3-061-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-065",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "container Localhost",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": "Localhost"
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "container Localhost",
+    "native_id": "k8s3-065-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-064",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "pod RuntimeDefault",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": true,
+      "run_as_user": null,
+      "seccomp_profile": "RuntimeDefault"
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "pod RuntimeDefault",
+    "native_id": "k8s3-064-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-044",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network_policies"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "system namespace",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "kube-system",
+     "network_policies": []
+    },
+    "field_errors": {},
+    "name": "system namespace",
+    "native_id": "k8s3-044-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-025",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "load balancer, approved range",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [
+      "10.20.0.0/16"
+     ],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "LoadBalancer",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "load balancer, approved range",
+    "native_id": "k8s3-025-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-075",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "digest",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "nginx@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "digest",
+    "native_id": "k8s3-075-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-084",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "hosts"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-16",
+   "policy_version": 1,
+   "reason": "TLS not recorded",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "hosts": [
+      "shop.example"
+     ],
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "TLS not recorded",
+    "native_id": "k8s3-084-ingress",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.ingress",
+    "unknown": [
+     "tls_hosts",
+     "tls_sections"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.ingress"
+  },
+  {
+   "case_id": "k8s3-017",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-05",
+   "policy_version": 1,
+   "reason": "host network",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": true,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "host network",
+    "native_id": "k8s3-017-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-013",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-04",
+   "policy_version": 2,
+   "reason": "limits set",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "limits set",
+    "native_id": "k8s3-013-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-082",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "hosts",
+    "tls_sections",
+    "tls_hosts"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-16",
+   "policy_version": 1,
+   "reason": "no TLS section",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "hosts": [
+      "shop.example"
+     ],
+     "tags": {
+      "owner": "web"
+     },
+     "tls_hosts": [],
+     "tls_sections": 0
+    },
+    "field_errors": {},
+    "name": "no TLS section",
+    "native_id": "k8s3-082-ingress",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.ingress",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.ingress"
+  },
+  {
+   "case_id": "k8s3-045",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "privileged ephemeral container",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "ephemeral": true,
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "debug",
+       "privileged": true,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "privileged ephemeral container",
+    "native_id": "k8s3-045-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-004",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "privileged agent in kube-system",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": true,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "privileged agent in kube-system",
+    "native_id": "k8s3-004-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "kube-system",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-072",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-14",
+   "policy_version": 1,
+   "reason": "explicitly writable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": false,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "explicitly writable",
+    "native_id": "k8s3-072-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-005",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-01",
+   "policy_version": 1,
+   "reason": "pod template unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "pod template unreadable",
+    "native_id": "k8s3-005-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": [
+     "containers"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-019",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "narrow capability",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "NET_BIND_SERVICE"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "narrow capability",
+    "native_id": "k8s3-019-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-049",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-04",
+   "policy_version": 2,
+   "reason": "init container without memory limit",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": true,
+       "limits_cpu": true,
+       "limits_memory": false,
+       "name": "init",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      },
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "init container without memory limit",
+    "native_id": "k8s3-049-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-022",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "service_type",
+    "load_balancer_source_ranges",
+    "external_ips"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-07",
+   "policy_version": 1,
+   "reason": "internal service",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "external_ips": [],
+     "load_balancer_source_ranges": [],
+     "ports": [],
+     "selector": {
+      "app": "x"
+     },
+     "service_type": "ClusterIP",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "internal service",
+    "native_id": "k8s3-022-service",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.service",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.service"
+  },
+  {
+   "case_id": "k8s3-029",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "rules",
+    "builtin"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "read pods",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRole",
+     "rules": [
+      {
+       "api_groups": [
+        ""
+       ],
+       "resources": [
+        "pods"
+       ],
+       "verbs": [
+        "get",
+        "list"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "read pods",
+    "native_id": "k8s3-029-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-010",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-03",
+   "policy_version": 1,
+   "reason": "pod enforces non-root",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": true,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "pod enforces non-root",
+    "native_id": "k8s3-010-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-070",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-14",
+   "policy_version": 1,
+   "reason": "read-only root",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": true,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "read-only root",
+    "native_id": "k8s3-070-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-062",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-12",
+   "policy_version": 1,
+   "reason": "collected before host ports were recorded",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "collected before host ports were recorded",
+    "native_id": "k8s3-062-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-053",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "os"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-06",
+   "policy_version": 2,
+   "reason": "Windows pod with a capability",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [
+        "NET_ADMIN"
+       ],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "os": "windows",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "Windows pod with a capability",
+    "native_id": "k8s3-053-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-014",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-04",
+   "policy_version": 2,
+   "reason": "memory limit missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": false,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "memory limit missing",
+    "native_id": "k8s3-014-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-032",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "builtin"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "aggregated role in a manifest",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aggregated": true,
+     "builtin": false,
+     "kind": "ClusterRole"
+    },
+    "field_errors": {},
+    "name": "aggregated role in a manifest",
+    "native_id": "k8s3-032-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": [
+     "rules"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-006",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-02",
+   "policy_version": 2,
+   "reason": "escalation unset (API default: allowed)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "escalation unset (API default: allowed)",
+    "native_id": "k8s3-006-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-037",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "role_ref",
+    "subjects",
+    "builtin"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-09",
+   "policy_version": 1,
+   "reason": "view role",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRoleBinding",
+     "role_ref": {
+      "kind": "ClusterRole",
+      "name": "view"
+     },
+     "subjects": [
+      {
+       "kind": "User",
+       "name": "alice",
+       "namespace": ""
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "view role",
+    "native_id": "k8s3-037-role_binding",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role_binding",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role_binding"
+  },
+  {
+   "case_id": "k8s3-077",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-15",
+   "policy_version": 1,
+   "reason": "registry port, no tag",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local:5000/shop/api",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "registry port, no tag",
+    "native_id": "k8s3-077-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-012",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-03",
+   "policy_version": 1,
+   "reason": "explicit non-zero user",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": 1000
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "explicit non-zero user",
+    "native_id": "k8s3-012-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-034",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "role_ref",
+    "subjects",
+    "builtin"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-09",
+   "policy_version": 1,
+   "reason": "masters group",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRoleBinding",
+     "role_ref": {
+      "kind": "ClusterRole",
+      "name": "cluster-admin"
+     },
+     "subjects": [
+      {
+       "kind": "Group",
+       "name": "system:masters",
+       "namespace": ""
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "masters group",
+    "native_id": "k8s3-034-role_binding",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role_binding",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role_binding"
+  },
+  {
+   "case_id": "k8s3-071",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-14",
+   "policy_version": 1,
+   "reason": "sidecar writable (unset)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": true,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      },
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "sidecar",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "sidecar writable (unset)",
+    "native_id": "k8s3-071-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-009",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-03",
+   "policy_version": 1,
+   "reason": "user left to the image",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "user left to the image",
+    "native_id": "k8s3-009-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-030",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "rules",
+    "builtin"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-08",
+   "policy_version": 2,
+   "reason": "wildcard resources",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRole",
+     "rules": [
+      {
+       "api_groups": [
+        "apps"
+       ],
+       "resources": [
+        "*"
+       ],
+       "verbs": [
+        "get"
+       ]
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "wildcard resources",
+    "native_id": "k8s3-030-role",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role"
+  },
+  {
+   "case_id": "k8s3-018",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-05",
+   "policy_version": 1,
+   "reason": "host IPC unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "host IPC unknown",
+    "native_id": "k8s3-018-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": [
+     "host_ipc"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-069",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "pod security unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {
+     "pod_security": "Forbidden"
+    },
+    "name": "pod security unreadable",
+    "native_id": "k8s3-069-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-043",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "UNKNOWN",
+   "policy_id": "K8S-10",
+   "policy_version": 1,
+   "reason": "policy list denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "shop"
+    },
+    "field_errors": {},
+    "name": "policy list denied",
+    "native_id": "k8s3-043-namespace",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.namespace",
+    "unknown": [
+     "network_policies"
+    ]
+   },
+   "source": "kubernetes",
+   "type": "k8s.namespace"
+  },
+  {
+   "case_id": "k8s3-068",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "os",
+    "host_path_volumes"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "Windows pod",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "iis",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "os": "windows",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "Windows pod",
+    "native_id": "k8s3-068-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-066",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-13",
+   "policy_version": 1,
+   "reason": "seccomp unset (Unconfined)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "host_ports": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "seccomp unset (Unconfined)",
+    "native_id": "k8s3-066-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-035",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "role_ref",
+    "subjects",
+    "builtin"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "K8S-09",
+   "policy_version": 1,
+   "reason": "CI service account",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "builtin": false,
+     "kind": "ClusterRoleBinding",
+     "role_ref": {
+      "kind": "ClusterRole",
+      "name": "cluster-admin"
+     },
+     "subjects": [
+      {
+       "kind": "ServiceAccount",
+       "name": "ci",
+       "namespace": "build"
+      }
+     ]
+    },
+    "field_errors": {},
+    "name": "CI service account",
+    "native_id": "k8s3-035-role_binding",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "global",
+    "scope_id": "eval/cluster",
+    "type": "k8s.role_binding",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.role_binding"
+  },
+  {
+   "case_id": "k8s3-063",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "host_path_volumes"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-12",
+   "policy_version": 1,
+   "reason": "DNS in kube-system",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "host_ports": [
+        53
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_path_volumes": [],
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null,
+      "seccomp_profile": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "DNS in kube-system",
+    "native_id": "k8s3-063-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "kube-system",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-016",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "K8S-05",
+   "policy_version": 1,
+   "reason": "isolated pod",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": false,
+       "capabilities_add": [],
+       "capabilities_drop": [
+        "ALL"
+       ],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "app",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": true,
+       "run_as_user": 10001
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "isolated pod",
+    "native_id": "k8s3-016-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  },
+  {
+   "case_id": "k8s3-046",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "containers",
+    "pod_security",
+    "host_network",
+    "host_pid",
+    "host_ipc",
+    "os"
+   ],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "K8S-02",
+   "policy_version": 2,
+   "reason": "Windows pod (Linux-only setting)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "containers": [
+      {
+       "allow_privilege_escalation": null,
+       "capabilities_add": [],
+       "capabilities_drop": [],
+       "image": "registry.local/app:1.0",
+       "init": false,
+       "limits_cpu": true,
+       "limits_memory": true,
+       "name": "iis",
+       "privileged": null,
+       "read_only_root_filesystem": null,
+       "run_as_non_root": null,
+       "run_as_user": null
+      }
+     ],
+     "host_ipc": false,
+     "host_network": false,
+     "host_pid": false,
+     "kind": "Deployment",
+     "os": "windows",
+     "pod_security": {
+      "run_as_non_root": null,
+      "run_as_user": null
+     },
+     "tags": {
+      "owner": "team"
+     }
+    },
+    "field_errors": {},
+    "name": "Windows pod (Linux-only setting)",
+    "native_id": "k8s3-046-workload",
+    "observed_at": "2026-12-14T00:00:00Z",
+    "operation": "eval",
+    "provider": "kubernetes",
+    "region": "shop",
+    "scope_id": "eval/cluster",
+    "type": "k8s.workload",
+    "unknown": []
+   },
+   "source": "kubernetes",
+   "type": "k8s.workload"
+  }
+ ],
+ "excluded_from_metrics": [],
+ "frozen": true,
+ "oracle": "lab/generate/make_k8s_eval_set_v3.py (independent Python re-implementation of the rule text)",
+ "seed": 20261215,
+ "version": "eval-set-k8s-v3"
+}

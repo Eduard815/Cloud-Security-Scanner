@@ -1,0 +1,6163 @@
+{
+ "baseline": "policies/catalog/baseline.default.json",
+ "cases": [
+  {
+   "case_id": "ev1-070",
+   "context_overrides": {
+    "refs_inventory_complete": true,
+    "unresolved_refs": []
+   },
+   "coverage_rule": false,
+   "evidence_paths": [
+    "links.subnet",
+    "links.security_groups"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-07",
+   "policy_version": 1,
+   "reason": "references resolve",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "references resolve",
+    "native_id": "ev1-070-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-105",
+   "context_overrides": {},
+   "coverage_rule": true,
+   "evidence_paths": [
+    "attached_policy_arns",
+    "inline_policies"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-06",
+   "policy_version": 1,
+   "reason": "inline inventory denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {
+     "inline_policies": "AccessDenied"
+    },
+    "name": "inline inventory denied",
+    "native_id": "ev1-105-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-064",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress",
+    "egress"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-05",
+   "policy_version": 1,
+   "reason": "blank egress description",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "0.0.0.0/0"
+       ],
+       "cidr_ipv6": [],
+       "description": "  ",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "blank egress description",
+    "native_id": "ev1-064-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-021",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "versioning.status"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-04",
+   "policy_version": 1,
+   "reason": "suspended is not enabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Suspended"
+     }
+    },
+    "field_errors": {},
+    "name": "suspended is not enabled",
+    "native_id": "ev1-021-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-026",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encryption.sse_algorithm",
+    "encryption.source"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-05",
+   "policy_version": 1,
+   "reason": "KMS",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "explicit",
+      "sse_algorithm": "aws:kms"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "KMS",
+    "native_id": "ev1-026-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-117",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "backup_retention_period"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "RDS-03",
+   "policy_version": 1,
+   "reason": "retention computed in plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "retention computed in plan",
+    "native_id": "ev1-117-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-117",
+    "scope_id": "eval/ws",
+    "type": "aws.rds.instance",
+    "unknown": [
+     "backup_retention_period"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-059",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "ingress unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [],
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "ingress unknown",
+    "native_id": "ev1-059-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": [
+     "ingress"
+    ]
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-103",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "IAM-05",
+   "policy_version": 1,
+   "reason": "terraform plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "s3:GetObject",
+        "Effect": "Allow",
+        "Resource": "arn:aws:s3:::b/*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "terraform plan",
+    "native_id": "ev1-103-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-103",
+    "scope_id": "eval/ws",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "terraform",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-006",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "declared public bucket",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:visibility": "public",
+      "owner": "web"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "declared public bucket",
+    "native_id": "ev1-006-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-110",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "storage_encrypted"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-02",
+   "policy_version": 1,
+   "reason": "encrypted storage",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "encrypted storage",
+    "native_id": "ev1-110-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-071",
+   "context_overrides": {
+    "refs_inventory_complete": true,
+    "unresolved_refs": [
+     "sg-1"
+    ]
+   },
+   "coverage_rule": false,
+   "evidence_paths": [
+    "links.subnet",
+    "links.security_groups"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-07",
+   "policy_version": 1,
+   "reason": "security group missing from complete inventory",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "security group missing from complete inventory",
+    "native_id": "ev1-071-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-050",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encrypted"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-03",
+   "policy_version": 1,
+   "reason": "encrypted volume",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encrypted": true,
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "encrypted volume",
+    "native_id": "ev1-050-volume",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.volume",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.volume"
+  },
+  {
+   "case_id": "ev1-055",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "IPv4 open to the internet",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "0.0.0.0/0"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "IPv4 open to the internet",
+    "native_id": "ev1-055-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-007",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "undeclared bucket",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "owner": "x"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "undeclared bucket",
+    "native_id": "ev1-007-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-046",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "IMDS disabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "disabled",
+      "http_tokens": "optional"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "IMDS disabled",
+    "native_id": "ev1-046-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-045",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint",
+    "metadata_options.http_tokens"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "IMDSv1 allowed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "optional"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "IMDSv1 allowed",
+    "native_id": "ev1-045-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-040",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network.public_ip"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-01",
+   "policy_version": 1,
+   "reason": "private instance without public IP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "private instance without public IP",
+    "native_id": "ev1-040-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-093",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "foreign account with external id",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Condition": {
+         "StringEquals": {
+          "sts:ExternalId": "x"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::999988887777:root"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "foreign account with external id",
+    "native_id": "ev1-093-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-029",
+   "context_overrides": {
+    "allowed_s3_encryption": [
+     "aws:kms"
+    ]
+   },
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encryption.sse_algorithm",
+    "encryption.source"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-05",
+   "policy_version": 1,
+   "reason": "baseline requires KMS",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "baseline requires KMS",
+    "native_id": "ev1-029-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-100",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "default_version_id",
+    "document"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-05",
+   "policy_version": 1,
+   "reason": "default version readable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "s3:GetObject",
+        "Effect": "Allow",
+        "Resource": "arn:aws:s3:::b/*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "default version readable",
+    "native_id": "ev1-100-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-112",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "storage_encrypted"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "RDS-02",
+   "policy_version": 1,
+   "reason": "encryption unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "encryption unknown",
+    "native_id": "ev1-112-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": [
+     "storage_encrypted"
+    ]
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-127",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "is_multi_region_trail"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "CT-02",
+   "policy_version": 1,
+   "reason": "multi-region",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "multi-region",
+    "native_id": "ev1-127-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-002",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "restrict_public_buckets off",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": false
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "restrict_public_buckets off",
+    "native_id": "ev1-002-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-096",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "trust policy unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "trust policy unknown",
+    "native_id": "ev1-096-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": [
+     "trust_policy"
+    ]
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-013",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "block_public_acls",
+    "ignore_public_acls",
+    "block_public_policy",
+    "restrict_public_buckets"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-02",
+   "policy_version": 1,
+   "reason": "account BPA unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {},
+    "field_errors": {
+     "block_public_acls": "AccessDenied",
+     "block_public_policy": "AccessDenied",
+     "ignore_public_acls": "AccessDenied",
+     "restrict_public_buckets": "AccessDenied"
+    },
+    "name": "account BPA unreadable",
+    "native_id": "ev1-013-account_public_access_block",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.account_public_access_block",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.account_public_access_block"
+  },
+  {
+   "case_id": "ev1-116",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "backup_retention_period"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-03",
+   "policy_version": 1,
+   "reason": "long retention",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 35,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "long retention",
+    "native_id": "ev1-116-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-075",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "inline admin policy",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [
+      {
+       "document": {
+        "Statement": [
+         {
+          "Action": "*",
+          "Effect": "Allow",
+          "Resource": "*"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "all"
+      }
+     ],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "inline admin policy",
+    "native_id": "ev1-075-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-065",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress",
+    "egress"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-05",
+   "policy_version": 1,
+   "reason": "no rules at all",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [],
+     "ingress": [],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "no rules at all",
+    "native_id": "ev1-065-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-066",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress",
+    "egress"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-05",
+   "policy_version": 1,
+   "reason": "egress unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "ingress": [],
+     "tags": {}
+    },
+    "field_errors": {
+     "egress": "AccessDenied"
+    },
+    "name": "egress unreadable",
+    "native_id": "ev1-066-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-118",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "deletion_protection"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-04",
+   "policy_version": 1,
+   "reason": "critical with deletion protection",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "critical with deletion protection",
+    "native_id": "ev1-118-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-061",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "two private ranges",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "192.168.4.0/24"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      },
+      {
+       "cidr_ipv4": [
+        "172.31.0.0/16"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "two private ranges",
+    "native_id": "ev1-061-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-060",
+   "context_overrides": {
+    "approved_ingress_cidrs": []
+   },
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "no baseline",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "203.0.113.0/24"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "no baseline",
+    "native_id": "ev1-060-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-086",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "permissions_boundary_arn"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-02",
+   "policy_version": 1,
+   "reason": "workload role with boundary",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/workload/",
+     "permissions_boundary_arn": "arn:aws:iam::111122223333:policy/b",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "workload role with boundary",
+    "native_id": "ev1-086-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-115",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "backup_retention_period"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-03",
+   "policy_version": 1,
+   "reason": "backups disabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 0,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "backups disabled",
+    "native_id": "ev1-115-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-129",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "CT-02",
+   "policy_version": 1,
+   "reason": "not designated",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": false,
+     "log_file_validation_enabled": true,
+     "name": "team-trail"
+    },
+    "field_errors": {},
+    "name": "not designated",
+    "native_id": "ev1-129-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-069",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-06",
+   "policy_version": 1,
+   "reason": "tags unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     }
+    },
+    "field_errors": {},
+    "name": "tags unknown",
+    "native_id": "ev1-069-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": [
+     "tags"
+    ]
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-052",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encrypted"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-03",
+   "policy_version": 1,
+   "reason": "root device encryption computed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "root device encryption computed",
+    "native_id": "ev1-052-volume",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-052",
+    "scope_id": "eval/ws",
+    "type": "aws.ec2.volume",
+    "unknown": [
+     "encrypted"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.ec2.volume"
+  },
+  {
+   "case_id": "ev1-120",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "RDS-04",
+   "policy_version": 1,
+   "reason": "not critical",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": false,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "not critical",
+    "native_id": "ev1-120-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-072",
+   "context_overrides": {
+    "refs_inventory_complete": false,
+    "unresolved_refs": [
+     "sg-1"
+    ]
+   },
+   "coverage_rule": false,
+   "evidence_paths": [
+    "links.subnet",
+    "links.security_groups"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-07",
+   "policy_version": 1,
+   "reason": "EC2 inventory partial",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "EC2 inventory partial",
+    "native_id": "ev1-072-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-078",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "service wildcard is not global",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [
+      {
+       "document": {
+        "Statement": [
+         {
+          "Action": "s3:*",
+          "Effect": "Allow",
+          "Resource": "*"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "s3"
+      }
+     ],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "service wildcard is not global",
+    "native_id": "ev1-078-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-109",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "RDS-01",
+   "policy_version": 1,
+   "reason": "undeclared database",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": true,
+     "storage_encrypted": true,
+     "tags": {
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "undeclared database",
+    "native_id": "ev1-109-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-124",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "is_logging"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "CT-01",
+   "policy_version": 1,
+   "reason": "designated trail stopped",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": false,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "designated trail stopped",
+    "native_id": "ev1-124-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-073",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "EC2-07",
+   "policy_version": 1,
+   "reason": "terraform plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "terraform plan",
+    "native_id": "ev1-073-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-073",
+    "scope_id": "eval/ws",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "terraform",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-010",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "terraform: BPA not managed in plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "terraform: BPA not managed in plan",
+    "native_id": "ev1-010-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-010",
+    "scope_id": "eval/ws",
+    "type": "aws.s3.bucket",
+    "unknown": [
+     "public_access_block"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-024",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "S3-04",
+   "policy_version": 1,
+   "reason": "not critical",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "x"
+     },
+     "versioning": {
+      "status": "Disabled"
+     }
+    },
+    "field_errors": {},
+    "name": "not critical",
+    "native_id": "ev1-024-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-087",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "IAM-02",
+   "policy_version": 1,
+   "reason": "boundary not required",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "boundary not required",
+    "native_id": "ev1-087-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-031",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ownership.object_ownership"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-06",
+   "policy_version": 1,
+   "reason": "ACLs enabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "ObjectWriter"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "ACLs enabled",
+    "native_id": "ev1-031-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-038",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-07",
+   "policy_version": 1,
+   "reason": "tags unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {
+     "tags": "AccessDenied"
+    },
+    "name": "tags unreadable",
+    "native_id": "ev1-038-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-128",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "is_multi_region_trail"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "CT-02",
+   "policy_version": 1,
+   "reason": "single region",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": false,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "single region",
+    "native_id": "ev1-128-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-015",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "policy_status.is_public"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-03",
+   "policy_version": 1,
+   "reason": "policy not public",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "policy not public",
+    "native_id": "ev1-015-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-108",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "publicly_accessible"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "RDS-01",
+   "policy_version": 1,
+   "reason": "public flag unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {
+     "publicly_accessible": "AccessDenied"
+    },
+    "name": "public flag unreadable",
+    "native_id": "ev1-108-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-037",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-07",
+   "policy_version": 1,
+   "reason": "owner tag empty",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "owner": ""
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag empty",
+    "native_id": "ev1-037-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-056",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "IPv6 open to the internet",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [],
+       "cidr_ipv6": [
+        "::/0"
+       ],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "IPv6 open to the internet",
+    "native_id": "ev1-056-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-097",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-04",
+   "policy_version": 1,
+   "reason": "owner tag present",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag present",
+    "native_id": "ev1-097-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-018",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "S3-03",
+   "policy_version": 1,
+   "reason": "public bucket by design",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": true
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:visibility": "public"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "public bucket by design",
+    "native_id": "ev1-018-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-104",
+   "context_overrides": {},
+   "coverage_rule": true,
+   "evidence_paths": [
+    "attached_policy_arns",
+    "inline_policies"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-06",
+   "policy_version": 1,
+   "reason": "inventory complete",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "inventory complete",
+    "native_id": "ev1-104-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-121",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-05",
+   "policy_version": 1,
+   "reason": "owner tag present",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag present",
+    "native_id": "ev1-121-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-011",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "block_public_acls",
+    "ignore_public_acls",
+    "block_public_policy",
+    "restrict_public_buckets"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-02",
+   "policy_version": 1,
+   "reason": "account BPA complete",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "block_public_acls": true,
+     "block_public_policy": true,
+     "ignore_public_acls": true,
+     "restrict_public_buckets": true
+    },
+    "field_errors": {},
+    "name": "account BPA complete",
+    "native_id": "ev1-011-account_public_access_block",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.account_public_access_block",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.account_public_access_block"
+  },
+  {
+   "case_id": "ev1-047",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint",
+    "metadata_options.http_tokens"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "metadata options computed in plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "metadata options computed in plan",
+    "native_id": "ev1-047-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-047",
+    "scope_id": "eval/ws",
+    "type": "aws.ec2.instance",
+    "unknown": [
+     "metadata_options"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-054",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "ingress inside approved ranges",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "10.1.0.0/16"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "ingress inside approved ranges",
+    "native_id": "ev1-054-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-005",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "BPA read denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {
+     "public_access_block.block_public_policy": "AccessDenied"
+    },
+    "name": "BPA read denied",
+    "native_id": "ev1-005-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-014",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "block_public_acls",
+    "ignore_public_acls",
+    "block_public_policy",
+    "restrict_public_buckets"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-02",
+   "policy_version": 1,
+   "reason": "account BPA not configured",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "block_public_acls": false,
+     "block_public_policy": false,
+     "ignore_public_acls": false,
+     "restrict_public_buckets": false
+    },
+    "field_errors": {},
+    "name": "account BPA not configured",
+    "native_id": "ev1-014-account_public_access_block",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.account_public_access_block",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.account_public_access_block"
+  },
+  {
+   "case_id": "ev1-102",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "IAM-05",
+   "policy_version": 1,
+   "reason": "AWS-managed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": true,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "s3:GetObject",
+        "Effect": "Allow",
+        "Resource": "arn:aws:s3:::b/*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "AWS-managed",
+    "native_id": "ev1-102-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-095",
+   "context_overrides": {
+    "allowed_trust_principal_types": [
+     "Service",
+     "AWS"
+    ]
+   },
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "same account allowed by baseline",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111122223333:root"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "same account allowed by baseline",
+    "native_id": "ev1-095-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-003",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "no flag on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": false,
+      "block_public_policy": false,
+      "ignore_public_acls": false,
+      "restrict_public_buckets": false
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "no flag on",
+    "native_id": "ev1-003-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-090",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "service principal",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "service principal",
+    "native_id": "ev1-090-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-036",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-07",
+   "policy_version": 1,
+   "reason": "owner tag missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:visibility": "private"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag missing",
+    "native_id": "ev1-036-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-049",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint",
+    "metadata_options.http_tokens"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "metadata options denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {
+     "metadata_options.http_endpoint": "AccessDenied",
+     "metadata_options.http_tokens": "AccessDenied"
+    },
+    "name": "metadata options denied",
+    "native_id": "ev1-049-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-019",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "policy_status.is_public"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-03",
+   "policy_version": 1,
+   "reason": "policy status denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {
+     "policy_status.is_public": "AccessDenied"
+    },
+    "name": "policy status denied",
+    "native_id": "ev1-019-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-063",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress",
+    "egress"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-05",
+   "policy_version": 1,
+   "reason": "ingress rule without description",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "ingress rule without description",
+    "native_id": "ev1-063-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-039",
+   "context_overrides": {
+    "require_owner_tag": false
+   },
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "S3-07",
+   "policy_version": 1,
+   "reason": "not required by baseline",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {},
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "not required by baseline",
+    "native_id": "ev1-039-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-114",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "backup_retention_period"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-03",
+   "policy_version": 1,
+   "reason": "retention too short",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 1,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "retention too short",
+    "native_id": "ev1-114-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-126",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "CT-01",
+   "policy_version": 1,
+   "reason": "not the designated trail",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": false,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "team-trail"
+    },
+    "field_errors": {},
+    "name": "not the designated trail",
+    "native_id": "ev1-126-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-042",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network.public_ip"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-01",
+   "policy_version": 1,
+   "reason": "public IP unknown (computed in plan)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "public IP unknown (computed in plan)",
+    "native_id": "ev1-042-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-042",
+    "scope_id": "eval/ws",
+    "type": "aws.ec2.instance",
+    "unknown": [
+     "network.public_ip"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-035",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-07",
+   "policy_version": 1,
+   "reason": "owner tag present",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag present",
+    "native_id": "ev1-035-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-001",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "private bucket, all four flags on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "private bucket, all four flags on",
+    "native_id": "ev1-001-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-032",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ownership.object_ownership"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-06",
+   "policy_version": 1,
+   "reason": "ownership controls absent",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "NOT_CONFIGURED"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "ownership controls absent",
+    "native_id": "ev1-032-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-033",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ownership.object_ownership"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-06",
+   "policy_version": 1,
+   "reason": "ownership not observable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "ownership not observable",
+    "native_id": "ev1-033-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-033",
+    "scope_id": "eval/ws",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "terraform",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-053",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encrypted"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-03",
+   "policy_version": 1,
+   "reason": "string instead of bool",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encrypted": "false",
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "string instead of bool",
+    "native_id": "ev1-053-volume",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.volume",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.volume"
+  },
+  {
+   "case_id": "ev1-088",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "permissions_boundary_arn"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-02",
+   "policy_version": 1,
+   "reason": "boundary unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/workload/",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {
+     "permissions_boundary_arn": "AccessDenied"
+    },
+    "name": "boundary unreadable",
+    "native_id": "ev1-088-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-022",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "versioning.status"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-04",
+   "policy_version": 1,
+   "reason": "never enabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Disabled"
+     }
+    },
+    "field_errors": {},
+    "name": "never enabled",
+    "native_id": "ev1-022-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-099",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-04",
+   "policy_version": 1,
+   "reason": "tags denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {
+     "tags": "AccessDenied"
+    },
+    "name": "tags denied",
+    "native_id": "ev1-099-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-025",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encryption.sse_algorithm",
+    "encryption.source"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-05",
+   "policy_version": 1,
+   "reason": "AWS default SSE-S3 is encryption",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "AWS default SSE-S3 is encryption",
+    "native_id": "ev1-025-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-091",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "anyone may assume",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": "*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "anyone may assume",
+    "native_id": "ev1-091-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-028",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encryption.sse_algorithm",
+    "encryption.source"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-05",
+   "policy_version": 1,
+   "reason": "encryption unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {
+     "encryption.source": "AccessDenied",
+     "encryption.sse_algorithm": "AccessDenied"
+    },
+    "name": "encryption unreadable",
+    "native_id": "ev1-028-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-044",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint",
+    "metadata_options.http_tokens"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "IMDSv2 required",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "IMDSv2 required",
+    "native_id": "ev1-044-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-098",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-04",
+   "policy_version": 1,
+   "reason": "owner tag missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {},
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag missing",
+    "native_id": "ev1-098-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-004",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "BPA not observed",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "BPA not observed",
+    "native_id": "ev1-004-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-023",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "versioning.status"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-04",
+   "policy_version": 1,
+   "reason": "versioning unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     }
+    },
+    "field_errors": {},
+    "name": "versioning unknown",
+    "native_id": "ev1-023-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-106",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "publicly_accessible"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-01",
+   "policy_version": 1,
+   "reason": "private database not public",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "private database not public",
+    "native_id": "ev1-106-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-020",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "versioning.status"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-04",
+   "policy_version": 1,
+   "reason": "critical, versioning enabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "critical, versioning enabled",
+    "native_id": "ev1-020-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-085",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "permissions_boundary_arn"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-02",
+   "policy_version": 1,
+   "reason": "workload role without boundary",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/workload/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "workload role without boundary",
+    "native_id": "ev1-085-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-101",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "default_version_id",
+    "document"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-05",
+   "policy_version": 1,
+   "reason": "default version document denied",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v3"
+    },
+    "field_errors": {
+     "document": "AccessDenied"
+    },
+    "name": "default version document denied",
+    "native_id": "ev1-101-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-119",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "deletion_protection"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-04",
+   "policy_version": 1,
+   "reason": "critical without deletion protection",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": false,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "critical without deletion protection",
+    "native_id": "ev1-119-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-041",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "network.public_ip"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-01",
+   "policy_version": 1,
+   "reason": "private instance with public IP",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": true
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "private instance with public IP",
+    "native_id": "ev1-041-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-125",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "is_logging"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "CT-01",
+   "policy_version": 1,
+   "reason": "status unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {
+     "is_logging": "AccessDenied"
+    },
+    "name": "status unreadable",
+    "native_id": "ev1-125-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-107",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "publicly_accessible"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-01",
+   "policy_version": 1,
+   "reason": "private database publicly accessible",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": true,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "private database publicly accessible",
+    "native_id": "ev1-107-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-089",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "permissions_boundary_arn"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-02",
+   "policy_version": 1,
+   "reason": "required by tag, missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "cspm:require-boundary": "true",
+      "owner": "x"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "required by tag, missing",
+    "native_id": "ev1-089-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-012",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "block_public_acls",
+    "ignore_public_acls",
+    "block_public_policy",
+    "restrict_public_buckets"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-02",
+   "policy_version": 1,
+   "reason": "account BPA partial",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "block_public_acls": true,
+     "block_public_policy": false,
+     "ignore_public_acls": true,
+     "restrict_public_buckets": true
+    },
+    "field_errors": {},
+    "name": "account BPA partial",
+    "native_id": "ev1-012-account_public_access_block",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.account_public_access_block",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.account_public_access_block"
+  },
+  {
+   "case_id": "ev1-132",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "log_file_validation_enabled"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "CT-03",
+   "policy_version": 1,
+   "reason": "validation unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "validation unknown",
+    "native_id": "ev1-132-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": [
+     "log_file_validation_enabled"
+    ]
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-092",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "foreign account",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::999988887777:root"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "foreign account",
+    "native_id": "ev1-092-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-017",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "policy_status.is_public"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-03",
+   "policy_version": 1,
+   "reason": "policy status unknown",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "policy status unknown",
+    "native_id": "ev1-017-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-062",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress",
+    "egress"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-05",
+   "policy_version": 1,
+   "reason": "every rule described",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "every rule described",
+    "native_id": "ev1-062-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-027",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encryption.sse_algorithm",
+    "encryption.source"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-05",
+   "policy_version": 1,
+   "reason": "algorithm outside baseline",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "explicit",
+      "sse_algorithm": "NONE"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "algorithm outside baseline",
+    "native_id": "ev1-027-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-122",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-05",
+   "policy_version": 1,
+   "reason": "owner tag missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:visibility": "private"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag missing",
+    "native_id": "ev1-122-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-008",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "flag with wrong type",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": "true",
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "flag with wrong type",
+    "native_id": "ev1-008-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-130",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "log_file_validation_enabled"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "CT-03",
+   "policy_version": 1,
+   "reason": "validation on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "validation on",
+    "native_id": "ev1-130-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-048",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "metadata_options.http_endpoint",
+    "metadata_options.http_tokens"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "EC2-02",
+   "policy_version": 1,
+   "reason": "tokens unknown with endpoint enabled",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "tokens unknown with endpoint enabled",
+    "native_id": "ev1-048-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-051",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "encrypted"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-03",
+   "policy_version": 1,
+   "reason": "unencrypted volume",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encrypted": false,
+     "tags": {}
+    },
+    "field_errors": {},
+    "name": "unencrypted volume",
+    "native_id": "ev1-051-volume",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.volume",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.volume"
+  },
+  {
+   "case_id": "ev1-081",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "aws_managed",
+    "document"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "narrow customer policy",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "s3:GetObject",
+        "Effect": "Allow",
+        "Resource": "arn:aws:s3:::b/*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "narrow customer policy",
+    "native_id": "ev1-081-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-076",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "inline admin policy (arrays)",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [
+      {
+       "document": {
+        "Statement": [
+         {
+          "Action": [
+           "*"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+           "*"
+          ]
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "all"
+      }
+     ],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "inline admin policy (arrays)",
+    "native_id": "ev1-076-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-057",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "only security-group sources",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [
+        "sg-2"
+       ],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "only security-group sources",
+    "native_id": "ev1-057-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-113",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "backup_retention_period"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "RDS-03",
+   "policy_version": 1,
+   "reason": "retention meets minimum",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "retention meets minimum",
+    "native_id": "ev1-113-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-074",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "role without policies",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "role without policies",
+    "native_id": "ev1-074-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-034",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ownership.object_ownership"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-06",
+   "policy_version": 1,
+   "reason": "owner preferred",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerPreferred"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "owner preferred",
+    "native_id": "ev1-034-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-080",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "aws_managed",
+    "document"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "customer policy grants *:*",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "*",
+        "Effect": "Allow",
+        "Resource": "*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "customer policy grants *:*",
+    "native_id": "ev1-080-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-084",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "aws_managed",
+    "document"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "policy document unknown in plan",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false
+    },
+    "field_errors": {},
+    "name": "policy document unknown in plan",
+    "native_id": "ev1-084-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-084",
+    "scope_id": "eval/ws",
+    "type": "aws.iam.policy",
+    "unknown": [
+     "document"
+    ]
+   },
+   "source": "terraform",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-083",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "aws_managed",
+    "document"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "deny-all is not an allow",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": false,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "*",
+        "Effect": "Deny",
+        "Resource": "*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "deny-all is not an allow",
+    "native_id": "ev1-083-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-111",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "storage_encrypted"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "RDS-02",
+   "policy_version": 1,
+   "reason": "unencrypted storage",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "backup_retention_period": 7,
+     "deletion_protection": true,
+     "publicly_accessible": false,
+     "storage_encrypted": false,
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "db"
+     }
+    },
+    "field_errors": {},
+    "name": "unencrypted storage",
+    "native_id": "ev1-111-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.rds.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.rds.instance"
+  },
+  {
+   "case_id": "ev1-123",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "is_logging"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "CT-01",
+   "policy_version": 1,
+   "reason": "designated trail logging",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": true,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "designated trail logging",
+    "native_id": "ev1-123-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  },
+  {
+   "case_id": "ev1-068",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-06",
+   "policy_version": 1,
+   "reason": "owner tag missing",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "Name": "x"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag missing",
+    "native_id": "ev1-068-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-067",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "tags"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "EC2-06",
+   "policy_version": 1,
+   "reason": "owner tag present",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": false
+     },
+     "tags": {
+      "cspm:visibility": "private",
+      "owner": "app"
+     }
+    },
+    "field_errors": {},
+    "name": "owner tag present",
+    "native_id": "ev1-067-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-077",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "AdministratorAccess attached",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [
+      "arn:aws:iam::aws:policy/AdministratorAccess"
+     ],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "AdministratorAccess attached",
+    "native_id": "ev1-077-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-030",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ownership.object_ownership"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-06",
+   "policy_version": 1,
+   "reason": "bucket owner enforced",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "bucket owner enforced",
+    "native_id": "ev1-030-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-058",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "ingress"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "EC2-04",
+   "policy_version": 1,
+   "reason": "range wider than approved",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "egress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/8"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_ipv4": [
+        "10.0.0.0/7"
+       ],
+       "cidr_ipv6": [],
+       "description": "d",
+       "from_port": 443,
+       "protocol": "tcp",
+       "source_security_group_ids": [],
+       "to_port": 443
+      }
+     ],
+     "tags": {
+      "owner": "net"
+     }
+    },
+    "field_errors": {},
+    "name": "range wider than approved",
+    "native_id": "ev1-058-security_group",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.security_group",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.security_group"
+  },
+  {
+   "case_id": "ev1-079",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "inline_policies",
+    "attached_policy_arns"
+   ],
+   "expected_status": "UNKNOWN",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "inline policies unreadable",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+         "Service": "ec2.amazonaws.com"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {
+     "inline_policies": "AccessDenied"
+    },
+    "name": "inline policies unreadable",
+    "native_id": "ev1-079-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-016",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "policy_status.is_public"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "S3-03",
+   "policy_version": 1,
+   "reason": "policy public on private bucket",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": true
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "policy public on private bucket",
+    "native_id": "ev1-016-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-082",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "IAM-01",
+   "policy_version": 1,
+   "reason": "AWS-managed policy",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "aws_managed": true,
+     "default_version_id": "v1",
+     "document": {
+      "Statement": [
+       {
+        "Action": "*",
+        "Effect": "Allow",
+        "Resource": "*"
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "AWS-managed policy",
+    "native_id": "ev1-082-policy",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.policy",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.policy"
+  },
+  {
+   "case_id": "ev1-094",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "trust_policy"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "IAM-03",
+   "policy_version": 1,
+   "reason": "federated without condition",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "attached_policy_arns": [],
+     "inline_policies": [],
+     "path": "/",
+     "permissions_boundary_arn": "",
+     "role_name": "r",
+     "tags": {
+      "owner": "app"
+     },
+     "trust_policy": {
+      "Statement": [
+       {
+        "Action": "sts:AssumeRoleWithWebIdentity",
+        "Effect": "Allow",
+        "Principal": {
+         "Federated": "arn:aws:iam::111122223333:oidc-provider/x"
+        }
+       }
+      ],
+      "Version": "2012-10-17"
+     }
+    },
+    "field_errors": {},
+    "name": "federated without condition",
+    "native_id": "ev1-094-role",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.iam.role",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.iam.role"
+  },
+  {
+   "case_id": "ev1-009",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "public_access_block.block_public_acls",
+    "public_access_block.ignore_public_acls",
+    "public_access_block.block_public_policy",
+    "public_access_block.restrict_public_buckets"
+   ],
+   "expected_status": "PASS",
+   "policy_id": "S3-01",
+   "policy_version": 1,
+   "reason": "terraform: flags on",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "encryption": {
+      "source": "aws_default",
+      "sse_algorithm": "AES256"
+     },
+     "name": "b",
+     "ownership": {
+      "object_ownership": "BucketOwnerEnforced"
+     },
+     "policy_status": {
+      "is_public": false
+     },
+     "public_access_block": {
+      "block_public_acls": true,
+      "block_public_policy": true,
+      "ignore_public_acls": true,
+      "restrict_public_buckets": true
+     },
+     "tags": {
+      "cspm:criticality": "critical",
+      "cspm:visibility": "private",
+      "owner": "data"
+     },
+     "versioning": {
+      "status": "Enabled"
+     }
+    },
+    "field_errors": {},
+    "name": "terraform: flags on",
+    "native_id": "ev1-009-bucket",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "terraform",
+    "region": "eu-central-1",
+    "resource_key": "terraform:eval/ws:ev1-009",
+    "scope_id": "eval/ws",
+    "type": "aws.s3.bucket",
+    "unknown": []
+   },
+   "source": "terraform",
+   "type": "aws.s3.bucket"
+  },
+  {
+   "case_id": "ev1-043",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [],
+   "expected_status": "NOT_APPLICABLE",
+   "policy_id": "EC2-01",
+   "policy_version": 1,
+   "reason": "undeclared web instance",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "links": {
+      "security_groups": [
+       "aws:111122223333:eu-central-1:aws.ec2.security_group:sg-1"
+      ],
+      "subnet": "aws:111122223333:eu-central-1:aws.ec2.subnet:s-1"
+     },
+     "metadata_options": {
+      "http_endpoint": "enabled",
+      "http_tokens": "required"
+     },
+     "network": {
+      "public_ip": true
+     },
+     "tags": {
+      "owner": "web"
+     }
+    },
+    "field_errors": {},
+    "name": "undeclared web instance",
+    "native_id": "ev1-043-instance",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.ec2.instance",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.ec2.instance"
+  },
+  {
+   "case_id": "ev1-131",
+   "context_overrides": {},
+   "coverage_rule": false,
+   "evidence_paths": [
+    "log_file_validation_enabled"
+   ],
+   "expected_status": "FAIL",
+   "policy_id": "CT-03",
+   "policy_version": 1,
+   "reason": "validation off",
+   "record": {
+    "collector": "eval",
+    "data": {
+     "is_logging": true,
+     "is_multi_region_trail": true,
+     "log_file_validation_enabled": false,
+     "name": "org-trail"
+    },
+    "field_errors": {},
+    "name": "validation off",
+    "native_id": "ev1-131-trail",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "operation": "eval",
+    "provider": "aws",
+    "region": "eu-central-1",
+    "scope_id": "111122223333",
+    "type": "aws.cloudtrail.trail",
+    "unknown": []
+   },
+   "source": "aws",
+   "type": "aws.cloudtrail.trail"
+  }
+ ],
+ "excluded_from_metrics": [
+  "COVER-01",
+  "IAM-06"
+ ],
+ "frozen": true,
+ "oracle": "lab/generate/make_eval_set.py (independent Python re-implementation of Annex A1)",
+ "seed": 20261208,
+ "version": "eval-set-v1"
+}

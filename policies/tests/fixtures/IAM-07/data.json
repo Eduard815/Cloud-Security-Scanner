@@ -1,0 +1,107 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "min_password_length": 14,
+     "min_password_reuse_prevention": 24,
+     "source": "aws"
+    },
+    "field_states": {
+     "exists": "KNOWN",
+     "minimum_password_length": "KNOWN",
+     "password_reuse_prevention": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "exists": true,
+      "minimum_password_length": 8,
+      "password_reuse_prevention": 24
+     },
+     "key": "fixture:aws.iam.password_policy",
+     "type": "aws.iam.password_policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "min_password_length": 14,
+     "min_password_reuse_prevention": 24,
+     "source": "aws"
+    },
+    "field_states": {
+     "exists": "KNOWN",
+     "minimum_password_length": "KNOWN",
+     "password_reuse_prevention": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "exists": true,
+      "minimum_password_length": 14,
+      "password_reuse_prevention": 24
+     },
+     "key": "fixture:aws.iam.password_policy",
+     "type": "aws.iam.password_policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "min_password_length": 14,
+     "min_password_reuse_prevention": 24,
+     "source": "aws"
+    },
+    "field_states": {
+     "exists": "KNOWN",
+     "minimum_password_length": "KNOWN",
+     "password_reuse_prevention": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "exists": true,
+      "minimum_password_length": 14
+     },
+     "key": "fixture:aws.iam.password_policy",
+     "type": "aws.iam.password_policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "exists": "KNOWN",
+     "minimum_password_length": "KNOWN",
+     "password_reuse_prevention": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "exists": false,
+      "minimum_password_length": 0,
+      "password_reuse_prevention": 0
+     },
+     "key": "fixture:aws.iam.password_policy",
+     "type": "aws.iam.password_policy"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.iam.iam_07",
+ "policy_id": "IAM-07"
+}

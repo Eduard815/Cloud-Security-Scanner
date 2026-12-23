@@ -1,0 +1,67 @@
+{
+ "case_id": "path-012",
+ "description": "Even with every relation marked OBSERVED, a path through IAM relations is capped at MEDIUM.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "iam-role:a",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:a"
+  },
+  {
+   "key": "iam-role:b",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:b"
+  },
+  {
+   "key": "s3:s",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:s",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "iam-role:a",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->iam-role:a"
+  },
+  {
+   "from_key": "iam-role:a",
+   "to_key": "iam-role:b",
+   "kind": "MAY_ASSUME",
+   "state": "OBSERVED",
+   "evidence_ref": "iam-role:a->iam-role:b"
+  },
+  {
+   "from_key": "iam-role:b",
+   "to_key": "s3:s",
+   "kind": "POLICY_GRANTS",
+   "state": "OBSERVED",
+   "evidence_ref": "iam-role:b->s3:s"
+  }
+ ]
+}

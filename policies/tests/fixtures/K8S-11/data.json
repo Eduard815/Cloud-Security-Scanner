@@ -1,0 +1,221 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "containers": "KNOWN",
+     "host_ipc": "KNOWN",
+     "host_network": "KNOWN",
+     "host_path_volumes": "KNOWN",
+     "host_pid": "KNOWN",
+     "os": "KNOWN",
+     "pod_security": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "containers": [
+       {
+        "allow_privilege_escalation": null,
+        "capabilities_add": [],
+        "capabilities_drop": [],
+        "host_ports": [],
+        "image": "registry.local/app:1.0",
+        "init": false,
+        "limits_cpu": true,
+        "limits_memory": true,
+        "name": "app",
+        "privileged": null,
+        "read_only_root_filesystem": null,
+        "run_as_non_root": null,
+        "run_as_user": null,
+        "seccomp_profile": null
+       }
+      ],
+      "host_ipc": false,
+      "host_network": false,
+      "host_path_volumes": [
+       "/var/run/docker.sock"
+      ],
+      "host_pid": false,
+      "pod_security": {
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     },
+     "key": "fixture:k8s.workload",
+     "type": "k8s.workload"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "containers": "KNOWN",
+     "host_ipc": "KNOWN",
+     "host_network": "KNOWN",
+     "host_path_volumes": "KNOWN",
+     "host_pid": "KNOWN",
+     "os": "KNOWN",
+     "pod_security": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "containers": [
+       {
+        "allow_privilege_escalation": null,
+        "capabilities_add": [],
+        "capabilities_drop": [],
+        "host_ports": [],
+        "image": "registry.local/app:1.0",
+        "init": false,
+        "limits_cpu": true,
+        "limits_memory": true,
+        "name": "app",
+        "privileged": null,
+        "read_only_root_filesystem": null,
+        "run_as_non_root": null,
+        "run_as_user": null,
+        "seccomp_profile": null
+       }
+      ],
+      "host_ipc": false,
+      "host_network": false,
+      "host_path_volumes": [],
+      "host_pid": false,
+      "pod_security": {
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     },
+     "key": "fixture:k8s.workload",
+     "type": "k8s.workload"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": false
+    },
+    "field_states": {
+     "containers": "KNOWN",
+     "host_ipc": "KNOWN",
+     "host_network": "KNOWN",
+     "host_path_volumes": "UNKNOWN",
+     "host_pid": "KNOWN",
+     "pod_security": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "containers": [
+       {
+        "allow_privilege_escalation": null,
+        "capabilities_add": [],
+        "capabilities_drop": [],
+        "host_ports": [],
+        "image": "registry.local/app:1.0",
+        "init": false,
+        "limits_cpu": true,
+        "limits_memory": true,
+        "name": "app",
+        "privileged": null,
+        "read_only_root_filesystem": null,
+        "run_as_non_root": null,
+        "run_as_user": null,
+        "seccomp_profile": null
+       }
+      ],
+      "host_ipc": false,
+      "host_network": false,
+      "host_path_volumes": [],
+      "host_pid": false,
+      "pod_security": {
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     },
+     "key": "fixture:k8s.workload",
+     "type": "k8s.workload"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "kubernetes",
+     "system_namespace": true
+    },
+    "field_states": {
+     "containers": "KNOWN",
+     "host_ipc": "KNOWN",
+     "host_network": "KNOWN",
+     "host_path_volumes": "KNOWN",
+     "host_pid": "KNOWN",
+     "os": "KNOWN",
+     "pod_security": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "containers": [
+       {
+        "allow_privilege_escalation": null,
+        "capabilities_add": [],
+        "capabilities_drop": [],
+        "host_ports": [],
+        "image": "registry.local/app:1.0",
+        "init": false,
+        "limits_cpu": true,
+        "limits_memory": true,
+        "name": "app",
+        "privileged": null,
+        "read_only_root_filesystem": null,
+        "run_as_non_root": null,
+        "run_as_user": null,
+        "seccomp_profile": null
+       }
+      ],
+      "host_ipc": false,
+      "host_network": false,
+      "host_path_volumes": [
+       "/var/log"
+      ],
+      "host_pid": false,
+      "pod_security": {
+       "run_as_non_root": null,
+       "run_as_user": null,
+       "seccomp_profile": null
+      }
+     },
+     "key": "fixture:k8s.workload",
+     "type": "k8s.workload"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.kubernetes.workload.k8s_11",
+ "policy_id": "K8S-11"
+}

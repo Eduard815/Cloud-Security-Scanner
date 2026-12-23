@@ -1,0 +1,98 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "eks_required_log_types": [
+      "audit"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled_log_types": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "enabled_log_types": [
+       "api"
+      ]
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "eks_required_log_types": [
+      "audit"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled_log_types": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "enabled_log_types": [
+       "api",
+       "audit"
+      ]
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "eks_required_log_types": [
+      "audit"
+     ],
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled_log_types": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "enabled_log_types": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "enabled_log_types": []
+     },
+     "key": "fixture:aws.eks.cluster",
+     "type": "aws.eks.cluster"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.eks.eks_03",
+ "policy_id": "EKS-03"
+}

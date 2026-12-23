@@ -1,0 +1,80 @@
+{
+ "case_id": "path-008",
+ "description": "A route of exactly 5 relations is within the limit.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "iam-role:r1",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r1"
+  },
+  {
+   "key": "iam-role:r2",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r2"
+  },
+  {
+   "key": "iam-role:r3",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r3"
+  },
+  {
+   "key": "iam-role:r4",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:r4"
+  },
+  {
+   "key": "s3:edge",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:edge",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "iam-role:r1",
+   "kind": "EXPOSED_TO",
+   "state": "UNKNOWN",
+   "evidence_ref": "external->iam-role:r1"
+  },
+  {
+   "from_key": "iam-role:r1",
+   "to_key": "iam-role:r2",
+   "kind": "MAY_ASSUME",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r1->iam-role:r2"
+  },
+  {
+   "from_key": "iam-role:r2",
+   "to_key": "iam-role:r3",
+   "kind": "MAY_ASSUME",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r2->iam-role:r3"
+  },
+  {
+   "from_key": "iam-role:r3",
+   "to_key": "iam-role:r4",
+   "kind": "MAY_ASSUME",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r3->iam-role:r4"
+  },
+  {
+   "from_key": "iam-role:r4",
+   "to_key": "s3:edge",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:r4->s3:edge"
+  }
+ ]
+}

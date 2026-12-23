@@ -1,0 +1,108 @@
+{
+ "case_id": "path-010",
+ "description": "Three exposed instances run as one role that may read two sensitive buckets: the role cuts all six paths.",
+ "nodes": [
+  {
+   "key": "external",
+   "kind": "ExternalExposure",
+   "type": "virtual",
+   "name": "external"
+  },
+  {
+   "key": "ec2:i-1",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-1"
+  },
+  {
+   "key": "ec2:i-2",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-2"
+  },
+  {
+   "key": "ec2:i-3",
+   "kind": "Resource",
+   "type": "aws.ec2.instance",
+   "name": "ec2:i-3"
+  },
+  {
+   "key": "iam-role:batch",
+   "kind": "Identity",
+   "type": "aws.iam.role",
+   "name": "iam-role:batch"
+  },
+  {
+   "key": "s3:a",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:a",
+   "classification": "sensitive"
+  },
+  {
+   "key": "s3:b",
+   "kind": "Resource",
+   "type": "aws.s3.bucket",
+   "name": "s3:b",
+   "classification": "sensitive"
+  }
+ ],
+ "relations": [
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-1",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-1"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-2",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-2"
+  },
+  {
+   "from_key": "external",
+   "to_key": "ec2:i-3",
+   "kind": "EXPOSED_TO",
+   "state": "OBSERVED",
+   "evidence_ref": "external->ec2:i-3"
+  },
+  {
+   "from_key": "ec2:i-1",
+   "to_key": "iam-role:batch",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-1->iam-role:batch"
+  },
+  {
+   "from_key": "ec2:i-2",
+   "to_key": "iam-role:batch",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-2->iam-role:batch"
+  },
+  {
+   "from_key": "ec2:i-3",
+   "to_key": "iam-role:batch",
+   "kind": "RUNS_AS",
+   "state": "OBSERVED",
+   "evidence_ref": "ec2:i-3->iam-role:batch"
+  },
+  {
+   "from_key": "iam-role:batch",
+   "to_key": "s3:a",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:batch->s3:a"
+  },
+  {
+   "from_key": "iam-role:batch",
+   "to_key": "s3:b",
+   "kind": "POLICY_GRANTS",
+   "state": "INFERRED",
+   "evidence_ref": "iam-role:batch->s3:b"
+  }
+ ]
+}

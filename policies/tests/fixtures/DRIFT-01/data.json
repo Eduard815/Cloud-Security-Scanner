@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "baseline_confirmed": "KNOWN",
+     "field_path": "KNOWN",
+     "security_relevant": "KNOWN",
+     "state": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "baseline_confirmed": true,
+      "field_path": "versioning.status",
+      "security_relevant": true,
+      "state": "DIFFERENT"
+     },
+     "key": "fixture:cspm.drift.field",
+     "type": "cspm.drift.field"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "baseline_confirmed": "KNOWN",
+     "field_path": "KNOWN",
+     "security_relevant": "KNOWN",
+     "state": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "baseline_confirmed": true,
+      "field_path": "versioning.status",
+      "security_relevant": true,
+      "state": "MATCH"
+     },
+     "key": "fixture:cspm.drift.field",
+     "type": "cspm.drift.field"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "baseline_confirmed": "KNOWN",
+     "field_path": "KNOWN",
+     "security_relevant": "KNOWN",
+     "state": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "baseline_confirmed": true,
+      "field_path": "versioning.status",
+      "security_relevant": true,
+      "state": "UNKNOWN"
+     },
+     "key": "fixture:cspm.drift.field",
+     "type": "cspm.drift.field"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "baseline_confirmed": "KNOWN",
+     "field_path": "KNOWN",
+     "security_relevant": "KNOWN",
+     "state": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "baseline_confirmed": false,
+      "field_path": "versioning.status",
+      "security_relevant": true,
+      "state": "DIFFERENT"
+     },
+     "key": "fixture:cspm.drift.field",
+     "type": "cspm.drift.field"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.meta.drift.drift_01",
+ "policy_id": "DRIFT-01"
+}

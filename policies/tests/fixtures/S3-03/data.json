@@ -1,0 +1,95 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_status.is_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_status": {
+       "is_public": true
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_status.is_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_status": {
+       "is_public": false
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_status.is_public": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_private": false,
+     "declared_public": true,
+     "source": "aws"
+    },
+    "field_states": {
+     "policy_status.is_public": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "policy_status": {
+       "is_public": true
+      }
+     },
+     "key": "fixture:aws.s3.bucket",
+     "type": "aws.s3.bucket"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.s3.s3_03",
+ "policy_id": "S3-03"
+}

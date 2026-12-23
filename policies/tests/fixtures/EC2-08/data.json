@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ebs_encryption_by_default": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ebs_encryption_by_default": false
+     },
+     "key": "fixture:aws.ec2.account_settings",
+     "type": "aws.ec2.account_settings"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ebs_encryption_by_default": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "ebs_encryption_by_default": true
+     },
+     "key": "fixture:aws.ec2.account_settings",
+     "type": "aws.ec2.account_settings"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "ebs_encryption_by_default": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.account_settings",
+     "type": "aws.ec2.account_settings"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.ec2.vpc",
+     "type": "aws.ec2.vpc"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.ec2.ec2_08",
+ "policy_id": "EC2-08"
+}

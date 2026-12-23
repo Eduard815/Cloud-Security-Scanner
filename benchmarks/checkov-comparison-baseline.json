@@ -1,0 +1,61 @@
+{
+  "schema_version": "1",
+  "name": "checkov-comparison",
+  "description": "Comparison baseline for Checkov's test cases: Checkov has no declared intent, so every resource is treated as private and deletion protection is required everywhere. EKS control-plane logs: all five types, as CKV_AWS_37 requires. Not a recommendation.",
+  "default_visibility": "private",
+  "require_owner_tag": true,
+  "owner_tag_key": "owner",
+  "account_public_access_block_required": true,
+  "approved_ingress_cidrs": [
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+  ],
+  "allowed_s3_encryption": [
+    "AES256",
+    "aws:kms",
+    "aws:kms:dsse"
+  ],
+  "require_boundary_role_path_prefixes": [
+    "/workload/"
+  ],
+  "allowed_trust_principal_types": [
+    "Service"
+  ],
+  "trusted_account_ids": [],
+  "min_backup_retention_days": 7,
+  "deletion_protection": "all",
+  "designated_trails": [
+    "org-trail"
+  ],
+  "require_multi_region_trail": true,
+  "require_log_file_validation": true,
+  "required_collectors": [
+    "aws.s3",
+    "aws.ec2",
+    "aws.iam"
+  ],
+  "sensitive_resource_keys": [],
+  "private_resource_keys": [],
+  "critical_resource_keys": [],
+  "kubernetes_system_namespaces": [
+    "kube-system",
+    "kube-public",
+    "kube-node-lease",
+    "local-path-storage"
+  ],
+  "kubernetes_admin_subjects": [
+    "Group:system:masters",
+    "Group:kubeadm:cluster-admins"
+  ],
+  "min_password_length": 14,
+  "min_password_reuse_prevention": 24,
+  "max_access_key_age_days": 90,
+  "eks_required_log_types": [
+    "api",
+    "audit",
+    "authenticator",
+    "controllerManager",
+    "scheduler"
+  ]
+}

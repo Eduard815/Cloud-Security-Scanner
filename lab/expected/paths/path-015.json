@@ -1,0 +1,26 @@
+{
+ "case_id": "path-015",
+ "snapshot_fixture": "lab/fixtures/paths/conditional-grant.json",
+ "expected_paths": [
+  {
+   "nodes": [
+    "external",
+    "ec2:i-1",
+    "iam-role:r",
+    "s3:pii"
+   ],
+   "relations": [
+    "EXPOSED_TO",
+    "RUNS_AS",
+    "POLICY_GRANTS"
+   ],
+   "expected_confidence": "LOW"
+  }
+ ],
+ "expected_choke_points": [
+  "ec2:i-1",
+  "iam-role:r"
+ ],
+ "must_not_find": [],
+ "expect_truncated": false
+}

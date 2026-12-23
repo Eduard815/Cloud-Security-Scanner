@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "all_supported": "KNOWN",
+     "recording": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "all_supported": false,
+      "recording": true
+     },
+     "key": "fixture:aws.config.region_status",
+     "type": "aws.config.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "all_supported": "KNOWN",
+     "recording": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "all_supported": true,
+      "recording": true
+     },
+     "key": "fixture:aws.config.region_status",
+     "type": "aws.config.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {
+     "all_supported": "KNOWN",
+     "recording": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "all_supported": true
+     },
+     "key": "fixture:aws.config.region_status",
+     "type": "aws.config.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "engine_level": true,
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "source": "aws"
+    },
+    "field_states": {},
+    "resource": {
+     "attributes": {},
+     "key": "fixture:aws.guardduty.region_status",
+     "type": "aws.guardduty.region_status"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.aws.config.cfg_01",
+ "policy_id": "CFG-01"
+}

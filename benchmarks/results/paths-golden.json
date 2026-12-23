@@ -1,0 +1,187 @@
+{
+  "cases": 16,
+  "cases_passing": 16,
+  "choke_points_correct": 16,
+  "confidence_agreement": 17,
+  "labelled_paths": 17,
+  "labelled_paths_found": 17,
+  "reports": [
+    {
+      "case_id": "path-001",
+      "labelled_paths": 2,
+      "found_labelled": 2,
+      "confidence_agree": 2,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-002",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-003",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-004",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-005",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-006",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-007",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-008",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-009",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-010",
+      "labelled_paths": 6,
+      "found_labelled": 6,
+      "confidence_agree": 6,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-011",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-012",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-013",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-014",
+      "labelled_paths": 2,
+      "found_labelled": 2,
+      "confidence_agree": 2,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-015",
+      "labelled_paths": 1,
+      "found_labelled": 1,
+      "confidence_agree": 1,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    },
+    {
+      "case_id": "path-016",
+      "labelled_paths": 0,
+      "found_labelled": 0,
+      "confidence_agree": 0,
+      "unlabelled_reported": 0,
+      "choke_points_correct": true,
+      "truncation_correct": true,
+      "must_not_violations": 0,
+      "deterministic": true
+    }
+  ],
+  "unlabelled_paths_reported": 0
+}

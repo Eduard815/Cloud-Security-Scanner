@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network.public_ip": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network": {
+       "public_ip": true
+      }
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network.public_ip": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network": {
+       "public_ip": false
+      }
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "declared_private": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network.public_ip": "UNKNOWN"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "network.public_ip": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "network": {
+       "public_ip": true
+      }
+     },
+     "key": "fixture:azure.compute.vm",
+     "type": "azure.compute.vm"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.compute.az_vm_01",
+ "policy_id": "AZ-VM-01"
+}

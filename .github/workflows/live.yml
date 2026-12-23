@@ -1,0 +1,29 @@
+# Manual, read-only smoke test against an owned sandbox account. Never runs on
+# pull requests. Requires the "aws-sandbox" environment with required reviewers and
+# an OIDC role whose policy is docs/aws-coverage.md (read-only).
+name: live-smoke
+on:
+  workflow_dispatch:
+    inputs:
+      regions: {description: "comma separated regions (allow list)", required: true, default: "eu-central-1"}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    environment: aws-sandbox
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-go@v5.4.0
+        with: {go-version-file: go.mod}
+      - uses: aws-actions/configure-aws-credentials@v4.1.0
+        with:
+          role-to-assume: ${{ secrets.CSPM_SANDBOX_READONLY_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-duration-seconds: 900
+      - name: read-only collection smoke test
+        env:
+          CSPM_LIVE_ACCOUNT_ID: ${{ secrets.CSPM_SANDBOX_ACCOUNT_ID }}
+          CSPM_LIVE_REGIONS: ${{ inputs.regions }}
+        run: go test -tags live -count=1 -v ./tests/integration/ -run TestLive

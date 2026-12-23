@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expect": "FAIL",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "fail"
+  },
+  {
+   "expect": "PASS",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_network_access": "Disabled"
+     },
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "pass"
+  },
+  {
+   "expect": "UNKNOWN",
+   "input": {
+    "context": {
+     "source": "azure"
+    },
+    "field_states": {
+     "public_network_access": "ERROR"
+    },
+    "resource": {
+     "attributes": {},
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "unknown"
+  },
+  {
+   "expect": "NOT_APPLICABLE",
+   "input": {
+    "context": {
+     "declared_public": true,
+     "source": "azure"
+    },
+    "field_states": {
+     "public_network_access": "KNOWN"
+    },
+    "resource": {
+     "attributes": {
+      "public_network_access": "Enabled"
+     },
+     "key": "fixture:azure.sql.server",
+     "type": "azure.sql.server"
+    },
+    "schema_version": "1"
+   },
+   "name": "not_applicable"
+  }
+ ],
+ "package": "cspm.azure.sql.az_sql_01",
+ "policy_id": "AZ-SQL-01"
+}
