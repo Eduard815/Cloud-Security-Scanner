@@ -62,24 +62,6 @@ Taken from the running stack by `tests/e2e/demo/screenshots.ts`, following the m
 Release notes: [v1.0](docs/release-v1.0.md), [E1 Kubernetes and E2 Azure](docs/release-e1-e2.md),
 [IAM evaluator, coverage C1, independent evaluation](docs/release-c1.md).
 
-## What is verified and what is not
-
-| Area | Status |
-|---|---|
-| Unit, contract, Rego (35 Rego tests, coverage 92.6%), IAM evaluator, golden, real-plan comparison, drift, remediation, GitHub client (HTTP test server), MCP (in-memory transport), API layer, Kubernetes collector (client-go fake clientset), Azure collector (real Azure SDK against a local TLS test server) | run: `go test -race ./...` passes (39 packages, 142 test functions; 2026-12-16) |
-| UI | `npm run typecheck`, `npm run lint`, `npm run build` pass; Playwright E2E 9/9 pass (2026-12-16) against the Compose stack: every page renders, DEMO scan, drift (confirmed and unconfirmed baseline), both remediation templates VALIDATED and approved on the lab repository, a failed proposal shown as such, a Kubernetes manifest import and the Azure DEMO subscription |
-| PostgreSQL and Neo4j integration (Testcontainers), Compose stack | run: 10/10 integration tests pass (remediation with real Terraform, injection payloads, scan list contract, Kubernetes and Azure sources in one workspace); stack starts healthy with and without the Neo4j profile; backup/restore checked on a scratch database |
-| Live Kubernetes (E1) | run on a local kind cluster (Kubernetes v1.32.2) with Kubernetes Goat created under a `pods: 0` quota: `go test -tags live` 2/2 (collection complete, Secrets/ConfigMaps Forbidden, unbound namespace DENIED), live scan = offline scan on all 76 labels, persisted scans through the worker on the `kind` network |
-| Live Azure (E2) | implemented, tested through the real SDK against a local test server and on a recorded Resource Graph DEMO; **LIVE_NOT_VALIDATED** (no subscription) |
-| Remediation validation | `terraform fmt -check`, `terraform validate` and re-evaluation on fresh plans before and after the patch, in a restricted runner (providers only from a local mirror): both templates `VALIDATED` in the CLI, the integration test and the stack |
-| Live AWS | implemented and tested on typed SDK fixtures and against **Moto 5.2.7**, an open-source AWS emulator in a container (production SDK factory, real endpoints redirected only by the test transport): all 16 collectors COMPLETE, 22 + 27 expected verdicts on seeded resources, bucket policies applied by the IAM evaluator; **LIVE_NOT_VALIDATED** — an emulator is not AWS, and no sandbox account exists |
-| GitHub App publication | tested against an emulated API only; **unverified** on github.com |
-| CI, release, Trivy, SBOM, signatures | workflows in `.github/workflows`; **not part of the evidence here**: every result in this file was produced locally, before the first publication (GitHub runs are in the Actions tab) |
-| Clean checkout | V reproduced on 2026-12-14 from a clean copy of the repository files (doctor, unit, lint, build, Compose on fresh volumes, E2E 7/7, integration 9/9); E1/E2 verified in the working tree (lint, govulncheck, gitleaks, unit, integration 10/10, E2E 9/9); on 2026-12-21 a fresh git checkout passed the unit tests, the generated-artifact checks and gitleaks |
-| Demo video | not produced; real screenshots above instead |
-
-Details, commands and blockers: [PROGRESS.md](PROGRESS.md) and [TEST_MATRIX.md](TEST_MATRIX.md).
-
 ## Quickstart offline (no cloud, no Docker; Go 1.26)
 
 ```
@@ -223,12 +205,6 @@ scripts/        fetch_terraform.py, fetch_lab_tools.py, kind_lab.py, mcpinvestig
 infra/          compose/ (Compose, Prometheus, Grafana), docker/
 docs/           adr/, runbooks/, investigations/, aws-coverage.md, threat-model.md, lab-guide.md, mcp.md
 ```
-
-## What it does not do
-
-No changes to the cloud or the cluster, no merge, no reading of bucket contents, Kubernetes Secrets or
-ConfigMaps, container environments, logs or workloads, no `exec`, no scanning of foreign accounts. A potential path is not effective access or demonstrated exploitation and
-contains no attack steps. No CIS certification is claimed.
 
 ## License
 
